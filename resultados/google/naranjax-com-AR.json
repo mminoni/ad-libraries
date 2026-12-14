@@ -1,0 +1,87 @@
+{
+ "platform": "google",
+ "command": "ads",
+ "query": "naranjax.com",
+ "country": "AR",
+ "advertisers": [
+  {
+   "platform": "google",
+   "id": "AR00585821444546494465",
+   "name": "TARJETA NARANJA S.A.U.",
+   "ad_count": 900,
+   "kind": "",
+   "note": ""
+  }
+ ],
+ "advertiser": {
+  "platform": "google",
+  "id": "AR00585821444546494465",
+  "name": "TARJETA NARANJA S.A.U.",
+  "ad_count": 900,
+  "kind": "",
+  "note": ""
+ },
+ "ads": [
+  {
+   "platform": "google",
+   "advertiser": "TARJETA NARANJA S.A.U.",
+   "advertiser_id": "AR00585821444546494465",
+   "ad_id": "CR10766497204408418305",
+   "text": "La app que usás todos los días ahora te sirve para tu negocio. Empezá a cobrar con NX",
+   "title": "Cobrá con Naranja X - Pagos en el acto",
+   "link": "app.naranjax.com/",
+   "media_urls": [],
+   "first_shown": "2026-11-20",
+   "last_shown": "2026-12-14",
+   "placements": [],
+   "country": "AR",
+   "reach": null,
+   "active": true,
+   "format": "text",
+   "library_url": "https://adstransparency.google.com/advertiser/AR00585821444546494465/creative/CR10766497204408418305?region=AR"
+  },
+  {
+   "platform": "google",
+   "advertiser": "TARJETA NARANJA S.A.U.",
+   "advertiser_id": "AR00585821444546494465",
+   "ad_id": "CR05622710780056043521",
+   "text": "",
+   "title": "",
+   "link": "",
+   "media_urls": [
+    "https://tpc.googlesyndication.com/simgad/1119762240528374345"
+   ],
+   "first_shown": "2026-09-18",
+   "last_shown": "2026-12-14",
+   "placements": [],
+   "country": "AR",
+   "reach": null,
+   "active": true,
+   "format": "image",
+   "library_url": "https://adstransparency.google.com/advertiser/AR00585821444546494465/creative/CR05622710780056043521?region=AR"
+  },
+  {
+   "platform": "google",
+   "advertiser": "TARJETA NARANJA S.A.U.",
+   "advertiser_id": "AR00585821444546494465",
+   "ad_id": "CR05515596769594966017",
+   "text": "",
+   "title": "",
+   "link": "",
+   "media_urls": [
+    "https://tpc.googlesyndication.com/archive/simgad/8502466637203010127"
+   ],
+   "first_shown": "2026-09-19",
+   "last_shown": "2026-12-14",
+   "placements": [],
+   "country": "AR",
+   "reach": null,
+   "active": true,
+   "format": "image",
+   "library_url": "https://adstransparency.google.com/advertiser/AR00585821444546494465/creative/CR05515596769594966017?region=AR"
+  }
+ ],
+ "ok": true,
+ "seconds": 15.8,
+ "cmd": "ad-libraries ads google naranjax.com --country AR --limit 3"
+}

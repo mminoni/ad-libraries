@@ -1,0 +1,121 @@
+{
+ "platform": "google",
+ "command": "ads",
+ "query": "Mercado Pago",
+ "country": "AR",
+ "advertisers": [
+  {
+   "platform": "google",
+   "id": "AR10594399093218344961",
+   "name": "MERCADO PAGO INSTITUICAO DE PAGAMENTO LTDA",
+   "ad_count": 9000,
+   "kind": "",
+   "note": "BR"
+  },
+  {
+   "platform": "google",
+   "id": "AR06991099549678829569",
+   "name": "MERCADO PAGO INSTITUICAO DE PAGAMENTO LTDA",
+   "ad_count": 1000,
+   "kind": "",
+   "note": "BR"
+  },
+  {
+   "platform": "google",
+   "id": "AR07002255022855553025",
+   "name": "MERCADO PAGO INSTITUICAO DE PAGAMENTO LTDA",
+   "ad_count": 500,
+   "kind": "",
+   "note": "BR"
+  },
+  {
+   "platform": "google",
+   "id": "AR11098673857731493889",
+   "name": "MERCADO PAGO INSTITUICAO DE PAGAMENTO LTDA",
+   "ad_count": 1,
+   "kind": "",
+   "note": "BR"
+  },
+  {
+   "platform": "google",
+   "id": "AR06512109480975532033",
+   "name": "MERCADO PAGO INSTITUICAO DE PAGAMENTO LTDA",
+   "ad_count": 1,
+   "kind": "",
+   "note": "BR"
+  },
+  {
+   "platform": "google",
+   "id": "AR02233689834973560833",
+   "name": "MERCADO PAGO INSTITUICAO DE PAGAMENTO LTDA",
+   "ad_count": 1,
+   "kind": "",
+   "note": "BR"
+  },
+  {
+   "platform": "google",
+   "id": "AR17257909298114068481",
+   "name": "MERCADO PAGO INSTITUICAO DE PAGAMENTO LTDA",
+   "ad_count": 1,
+   "kind": "",
+   "note": "BR"
+  },
+  {
+   "platform": "google",
+   "id": "AR16126942841690652673",
+   "name": "MERCADO PAGO INSTITUICAO DE PAGAMENTO LTDA",
+   "ad_count": 1,
+   "kind": "",
+   "note": "BR"
+  },
+  {
+   "platform": "google",
+   "id": "AR11763517752722063361",
+   "name": "MERCADO PAGO INSTITUICAO DE PAGAMENTO LTDA",
+   "ad_count": 1,
+   "kind": "",
+   "note": "BR"
+  },
+  {
+   "platform": "google",
+   "id": "AR14096382359699980289",
+   "name": "MERCADO PAGO INSTITUICAO DE PAGAMENTO LTDA",
+   "ad_count": 1,
+   "kind": "",
+   "note": "BR"
+  }
+ ],
+ "advertiser": {
+  "platform": "google",
+  "id": "AR10594399093218344961",
+  "name": "MERCADO PAGO INSTITUICAO DE PAGAMENTO LTDA",
+  "ad_count": 9000,
+  "kind": "",
+  "note": "BR"
+ },
+ "ads": [
+  {
+   "platform": "google",
+   "advertiser": "MERCADO PAGO INSTITUICAO DE PAGAMENTO LTDA",
+   "advertiser_id": "AR10594399093218344961",
+   "ad_id": "CR10276012214083125249",
+   "text": "",
+   "title": "",
+   "link": "",
+   "media_urls": [
+    "https://s0.2mdn.net/simgad/4885055815434561487"
+   ],
+   "first_shown": "2026-12-03",
+   "last_shown": "2026-12-13",
+   "placements": [],
+   "country": "AR",
+   "reach": null,
+   "active": true,
+   "format": "image",
+   "library_url": "https://adstransparency.google.com/advertiser/AR10594399093218344961/creative/CR10276012214083125249?region=AR"
+  }
+ ],
+ "ok": true,
+ "seconds": 6.6,
+ "cmd": "ad-libraries ads google \"Mercado Pago\" --country AR --limit 3"
+}

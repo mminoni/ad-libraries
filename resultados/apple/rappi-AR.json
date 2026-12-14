@@ -1,0 +1,11 @@
+{
+ "platform": "apple",
+ "command": "ads",
+ "query": "Rappi",
+ "country": "AR",
+ "advertisers": [],
+ "ok": false,
+ "error": "SourceError: ningún anunciante coincide con 'Rappi'",
+ "seconds": 0.8,
+ "cmd": "ad-libraries ads apple Rappi --country AR --limit 5"
+}

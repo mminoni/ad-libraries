@@ -1,0 +1,161 @@
+{
+ "platform": "google",
+ "command": "ads",
+ "query": "Spotify",
+ "country": "FR",
+ "advertisers": [
+  {
+   "platform": "google",
+   "id": "AR04217635482122584065",
+   "name": "Spotify USA Inc",
+   "ad_count": 6000,
+   "kind": "",
+   "note": "US"
+  },
+  {
+   "platform": "google",
+   "id": "AR08483868321630912513",
+   "name": "Spotify India LLP",
+   "ad_count": 900,
+   "kind": "",
+   "note": "IN"
+  },
+  {
+   "platform": "google",
+   "id": "AR11935250774512107521",
+   "name": "Spotify USA Inc",
+   "ad_count": 800,
+   "kind": "",
+   "note": "US"
+  },
+  {
+   "platform": "google",
+   "id": "AR07257881683788038145",
+   "name": "Spotify USA, Inc.",
+   "ad_count": 400,
+   "kind": "",
+   "note": "US"
+  },
+  {
+   "platform": "google",
+   "id": "AR08748109613217349633",
+   "name": "Spotify USA Inc",
+   "ad_count": 15,
+   "kind": "",
+   "note": "US"
+  },
+  {
+   "platform": "google",
+   "id": "AR11322868814120484865",
+   "name": "Spotify USA Inc",
+   "ad_count": 11,
+   "kind": "",
+   "note": "US"
+  },
+  {
+   "platform": "google",
+   "id": "AR05062124424447131649",
+   "name": "Spotify USA Inc",
+   "ad_count": 6,
+   "kind": "",
+   "note": "US"
+  },
+  {
+   "platform": "google",
+   "id": "AR09179808664607784961",
+   "name": "Spotify USA Inc",
+   "ad_count": 2,
+   "kind": "",
+   "note": "US"
+  },
+  {
+   "platform": "google",
+   "id": "AR12730092514824945665",
+   "name": "Spotify",
+   "ad_count": 1,
+   "kind": "",
+   "note": "BR"
+  },
+  {
+   "platform": "google",
+   "id": "AR17196657472425689089",
+   "name": "Spotify",
+   "ad_count": 1,
+   "kind": "",
+   "note": "PL"
+  }
+ ],
+ "advertiser": {
+  "platform": "google",
+  "id": "AR04217635482122584065",
+  "name": "Spotify USA Inc",
+  "ad_count": 6000,
+  "kind": "",
+  "note": "US"
+ },
+ "ads": [
+  {
+   "platform": "google",
+   "advertiser": "Spotify USA Inc",
+   "advertiser_id": "AR04217635482122584065",
+   "ad_id": "CR13640638191600926721",
+   "text": "",
+   "title": "",
+   "link": "",
+   "media_urls": [
+    "https://tpc.googlesyndication.com/archive/simgad/16937676495727863042"
+   ],
+   "first_shown": "2026-11-18",
+   "last_shown": "2026-12-14",
+   "placements": [],
+   "country": "FR",
+   "reach": null,
+   "active": true,
+   "format": "image",
+   "library_url": "https://adstransparency.google.com/advertiser/AR04217635482122584065/creative/CR13640638191600926721?region=FR"
+  },
+  {
+   "platform": "google",
+   "advertiser": "Spotify USA Inc",
+   "advertiser_id": "AR04217635482122584065",
+   "ad_id": "CR15347273210789888001",
+   "text": "",
+   "title": "",
+   "link": "",
+   "media_urls": [
+    "https://tpc.googlesyndication.com/archive/simgad/2287892842896897466"
+   ],
+   "first_shown": "2025-07-18",
+   "last_shown": "2026-12-14",
+   "placements": [],
+   "country": "FR",
+   "reach": null,
+   "active": true,
+   "format": "image",
+   "library_url": "https://adstransparency.google.com/advertiser/AR04217635482122584065/creative/CR15347273210789888001?region=FR"
+  },
+  {
+   "platform": "google",
+   "advertiser": "Spotify USA Inc",
+   "advertiser_id": "AR04217635482122584065",
+   "ad_id": "CR08346178258600984577",
+   "text": "",
+   "title": "",
+   "link": "",
+   "media_urls": [
+    "https://tpc.googlesyndication.com/archive/simgad/11454278988928650360"
+   ],
+   "first_shown": "2024-01-15",
+   "last_shown": "2026-12-14",
+   "placements": [],
+   "country": "FR",
+   "reach": null,
+   "active": true,
+   "format": "image",
+   "library_url": "https://adstransparency.google.com/advertiser/AR04217635482122584065/creative/CR08346178258600984577?region=FR"
+  }
+ ],
+ "ok": true,
+ "seconds": 12.7,
+ "cmd": "ad-libraries ads google Spotify --country FR --limit 3"
+}

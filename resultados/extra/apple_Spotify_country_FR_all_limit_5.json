@@ -1,0 +1,43 @@
+{
+ "platform": "apple",
+ "command": "ads",
+ "query": "Spotify",
+ "country": "FR",
+ "advertisers": [
+  {
+   "platform": "apple",
+   "id": "324684583",
+   "name": "Spotify",
+   "ad_count": null,
+   "kind": "DEVELOPER",
+   "note": ""
+  },
+  {
+   "platform": "apple",
+   "id": "6811946263",
+   "name": "Spotify Stats: Music & Artists",
+   "ad_count": null,
+   "kind": "APP",
+   "note": ""
+  },
+  {
+   "platform": "apple",
+   "id": "324684580",
+   "name": "Spotify: Music and Podcasts",
+   "ad_count": null,
+   "kind": "APP",
+   "note": ""
+  }
+ ],
+ "advertiser": {
+  "platform": "apple",
+  "id": "324684583",
+  "name": "Spotify",
+  "ad_count": null,
+  "kind": "DEVELOPER",
+  "note": ""
+ },
+ "ads": [],
+ "ok": true,
+ "seconds": 1.1
+}

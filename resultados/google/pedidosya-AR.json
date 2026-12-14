@@ -1,0 +1,97 @@
+{
+ "platform": "google",
+ "command": "ads",
+ "query": "PedidosYa",
+ "country": "AR",
+ "advertisers": [
+  {
+   "platform": "google",
+   "id": "AR14402774666487791617",
+   "name": "PEDIDOSYA S.A.",
+   "ad_count": 3000,
+   "kind": "",
+   "note": "AR"
+  },
+  {
+   "platform": "google",
+   "id": "AR16627552882408816641",
+   "name": "PedidosYa Servicios S.A.",
+   "ad_count": 200,
+   "kind": "",
+   "note": "BO"
+  }
+ ],
+ "advertiser": {
+  "platform": "google",
+  "id": "AR14402774666487791617",
+  "name": "PEDIDOSYA S.A.",
+  "ad_count": 3000,
+  "kind": "",
+  "note": "AR"
+ },
+ "ads": [
+  {
+   "platform": "google",
+   "advertiser": "PEDIDOSYA S.A.",
+   "advertiser_id": "AR14402774666487791617",
+   "ad_id": "CR03664451811885973505",
+   "text": "",
+   "title": "",
+   "link": "",
+   "media_urls": [
+    "https://tpc.googlesyndication.com/archive/simgad/8667980107136519758"
+   ],
+   "first_shown": "2026-01-28",
+   "last_shown": "2026-12-14",
+   "placements": [],
+   "country": "AR",
+   "reach": null,
+   "active": true,
+   "format": "image",
+   "library_url": "https://adstransparency.google.com/advertiser/AR14402774666487791617/creative/CR03664451811885973505?region=AR"
+  },
+  {
+   "platform": "google",
+   "advertiser": "PEDIDOSYA S.A.",
+   "advertiser_id": "AR14402774666487791617",
+   "ad_id": "CR08297736018254102529",
+   "text": "",
+   "title": "",
+   "link": "",
+   "media_urls": [
+    "https://tpc.googlesyndication.com/archive/simgad/14722471758824569763"
+   ],
+   "first_shown": "2026-09-08",
+   "last_shown": "2026-12-14",
+   "placements": [],
+   "country": "AR",
+   "reach": null,
+   "active": true,
+   "format": "image",
+   "library_url": "https://adstransparency.google.com/advertiser/AR14402774666487791617/creative/CR08297736018254102529?region=AR"
+  },
+  {
+   "platform": "google",
+   "advertiser": "PEDIDOSYA S.A.",
+   "advertiser_id": "AR14402774666487791617",
+   "ad_id": "CR01684061667513597953",
+   "text": "",
+   "title": "",
+   "link": "https://www.googleadservices.com/pagead/aclk?sa=L&ai=C5w5Q5BfkV_L3FpCUpgOo0qKgD97avuJG_ZHMuaUDwI23ARABIIjJgx1gye7thsijoBmIAQGgAbOkitQDyAEJqAMByANAqgRhT9Cb8XlvI9rmDHvtDOztiYG03MpbRGP3EgsUDxPAwsIT1UNsJRaVe70al7Iq7y1yNtj4DB8p8TGjMD3MskAVls917cFmLJoAeIGyeU8mKMCoZA-0-aa3n56SZy8NtPB-YYgGAaAGLoAHtdv1K6gHgcYbqAemvhvYBwDSCAUIgAEQAQ&num=1&cid=CAASEuRoMfoJsHkc87HBzkJy9UE8xQ&sig=AOD64_0VVhsN3gbJxkywA3rOj9rzgkuhCg&client=ca-mongoogle&preview&adurl=https%3A%2F%2Fwww.pedidosya.com.ar%2Fcadenas%2Fpedidosyamarket",
+   "media_urls": [
+    "https://rr12---sn-uxaxjxougv-x1xll.googlevideo.com/videoplayback?expire=1797310753&ei=oVgga9zRE4mvpb0PlMjpUA&ip=2800:810:7e9:c:d45f:c785:7cc7:c806&id=2458df8dbff24ffa&itag=22&source=youtube&requiressl=yes&xpc=Eghovf3BOnoBAQ==&met=1797281953,&mh=7K&mm=31&mn=sn-uxaxjxougv-x1xll&ms=au&mv=m&mvi=12&pl=48&rms=au,au&susc=daps&obr=googlesyndication.com&ctier=L&mime=video/mp4&vprv=1&rqh=1&dur=30.534&lmt=1795673839891956&mt=1797281705&txp=4432534&sparams=expire,ei,ip,id,itag,source,requiressl,xpc,susc,obr,ctier,mime,vprv,rqh,dur,lmt&sig=AE0s2JYwRgIhAM8YCqJy4ZnqKvg_pcXCxoR4Cac27ArhKyu_5y5ouMuRAiEAm_WvAat6setrV70q9jbWcirAW2IsfrkFx840QPo3QTA=&lsparams=met,mh,mm,mn,ms,mv,mvi,pl,rms&lsig=APaTxxMwRgIhAItlSTWmsevTtwsB2BnXB9qwZgDK2dUwTDCX0sjja1hpAiEA9jXtMZ0Nb8HQoYO2MG_1sx3DPfBJP68Knqqcz362yJk="
+   ],
+   "first_shown": "2026-12-01",
+   "last_shown": "2026-12-14",
+   "placements": [],
+   "country": "AR",
+   "reach": null,
+   "active": true,
+   "format": "video",
+   "library_url": "https://adstransparency.google.com/advertiser/AR14402774666487791617/creative/CR01684061667513597953?region=AR"
+  }
+ ],
+ "ok": true,
+ "seconds": 14.5,
+ "cmd": "ad-libraries ads google PedidosYa --country AR --limit 3"
+}

@@ -1,0 +1,86 @@
+page: 81d430b0-30c0-4015-acc0-d3ace503262a
+Biblioteca de anuncios — https://library.tiktok.com/ads?region=FR&start_time=1794676065370&end_time=1797268065371&adv_name=spotify&adv_biz_ids=&query_type=&sort_type=last_shown_date,desc&ad_type=0&ad_status=1&ages=all&ad_reach=all&gender=ALL
+- generic
+  - link "Biblioteca de contenido comercial" [ref=e1]
+    - image
+    - StaticText "Biblioteca de contenido comercial"
+  - generic [ref=e15] clickable [cursor:pointer, onclick]
+    - generic [ref=e20] clickable [cursor:pointer, onclick]
+      - link "Biblioteca de anuncios" [ref=e27]
+  - generic [ref=e16] clickable [cursor:pointer, onclick]
+    - generic [ref=e21] clickable [cursor:pointer, onclick]
+      - link "Informe de anuncios" [ref=e28]
+  - generic [ref=e17] clickable [cursor:pointer, onclick]
+    - generic [ref=e22] clickable [cursor:pointer, onclick]
+      - link "Otro contenido comercial" [ref=e29]
+  - generic [ref=e18] clickable [cursor:pointer, onclick]
+    - generic [ref=e23] clickable [cursor:pointer, onclick]
+      - link "FAQs" [ref=e30]
+  - generic
+    - generic
+      - heading "Encontrar anuncios en TikTok" [level=1, ref=e24]
+      - generic
+        - StaticText "País objetivo del anuncio"
+        - button "País objetivo del anuncio Francia" [expanded=false, ref=e34]
+          - StaticText "Francia"
+          - image [ref=e36] clickable [cursor:pointer, onclick]
+          - image
+        - LabelText
+          - StaticText "Fecha de publicación del anuncio"
+        - button "Fecha de publicación del anuncio" [ref=e31]
+          - image
+          - StaticText "14/11/2026—14/12/2026"
+        - generic
+          - StaticText "Nombre o palabras clave del anunciante"
+          - image
+        - LabelText [ref=e32] clickable [onclick]
+          - textbox [ref=e35]: spotify
+            - StaticText "spotify"
+        - button "Buscar" [ref=e33]
+          - StaticText "Buscar"
+    - heading "Resultados de búsqueda" [level=2, ref=e4]
+    - generic
+      - StaticText "Total de anuncios:"
+      - image
+      - StaticText "0"
+      - generic
+        - button "Filtros" [ref=e25]
+          - image
+          - StaticText "Filtros"
+        - image
+        - button "Mostrado por última vez el: de más nuevo a más antiguo" [ref=e26]
+          - StaticText "Mostrado por última vez el: de más nuevo a más antiguo"
+          - image
+    - image
+    - link [ref=e5]
+      - image
+    - link "Centro de ayuda" [ref=e6]
+    - link "Términos del servicio" [ref=e7]
+    - link "Política de privacidad" [ref=e8]
+    - button "Español" [expanded=false, ref=e9]
+      - StaticText "Español"
+      - image
+    - StaticText "© 2026 TikTok"
+    - generic [ref=e10] clickable [cursor:pointer, onclick]
+      - image
+    - generic [ref=e11] clickable [cursor:pointer, onclick]
+      - image
+- dialog
+  - generic
+    - button "Close" [ref=e19]
+      - image
+    - StaticText "Selecciona 2 objetos de la misma forma:"
+  - generic [ref=e2] hint="img:3d_2385_2a62864bd9d0d93d97b01ccef5593c2885f1" clickable [cursor:pointer]
+    - image [ref=e12] hint="id:captcha-verify-image" clickable [cursor:pointer, onclick]
+  - generic
+    - link "Actualizar" [ref=e13]
+      - image
+      - StaticText "Actualizar"
+    - link "Informar de un problema" [ref=e14]
+      - image
+      - StaticText "Informar de un problema"
+  - generic [ref=e3] clickable [onclick]
+    - StaticText "Confirmar"
+
+Additional clickable DOM items (no accessibility ref; use --selector):
+- "Actualizar" [selector="#captcha_container > div > div:nth-of-type(3) > div:nth-of-type(1) > a:nth-of-type(1)"]

@@ -1,0 +1,11 @@
+{
+ "platform": "apple",
+ "command": "ads",
+ "query": "pedidosya.com.ar",
+ "country": "AR",
+ "advertisers": [],
+ "ok": false,
+ "error": "SourceError: ningún anunciante coincide con 'pedidosya.com.ar'",
+ "seconds": 0.7,
+ "cmd": "ad-libraries ads apple pedidosya.com.ar --country AR --limit 5"
+}

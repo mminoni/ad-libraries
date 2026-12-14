@@ -1,0 +1,89 @@
+{
+ "platform": "google",
+ "command": "ads",
+ "query": "mercadopago.com.ar",
+ "country": "AR",
+ "advertisers": [
+  {
+   "platform": "google",
+   "id": "AR13325780933769428993",
+   "name": "MercadoLibre SRL",
+   "ad_count": 300,
+   "kind": "",
+   "note": ""
+  }
+ ],
+ "advertiser": {
+  "platform": "google",
+  "id": "AR13325780933769428993",
+  "name": "MercadoLibre SRL",
+  "ad_count": 300,
+  "kind": "",
+  "note": ""
+ },
+ "ads": [
+  {
+   "platform": "google",
+   "advertiser": "MercadoLibre SRL",
+   "advertiser_id": "AR13325780933769428993",
+   "ad_id": "CR09659319403606441985",
+   "text": "",
+   "title": "",
+   "link": "https://852u.adj.st/credits-hub/?tool=29127694&word=MLA_MP_CREDITS_TOP_PL_MundialPrestamoUGC_Video_1080x1350_JUL26&utm_source=DV360&utm_medium=Display&utm_campaign=${CAMPAIGN_ID}&utm_term=pms-word%3A${CREATIVE_ID}&utm_id=pms-tool%3A29127694&adj_t=1fjlhx6h&adj_campaign=${CAMPAIGN_ID}&adj_adgroup=${CREATIVE_ID}&adj_redirect=https%3A%2F%2Fwww.mercadopago.com.ar%2Fhome",
+   "media_urls": [
+    "https://gcdn.2mdn.net/videoplayback?id=5131b983d65df71a&itag=18&source=web_video_ads&requiressl=yes&xpc=Eghovf3BOnoBAQ==&ei=tygfa8bkCu_1_tcPxZaRSA&susc=daps&ctier=L&mime=video/mp4&vprv=1&rqh=1&dur=40.981&lmt=1783552761480261&title=file&ext=mp4&txp=0000224&ip=0.0.0.0&ipbits=0&expire=3941652151&sparams=ip,ipbits,expire,id,itag,source,requiressl,xpc,ei,susc,ctier,mime,vprv,rqh,dur,lmt,title,ext&signature=2650F28666DB1C48B0A6804B9B81DBB3DE989C9A42DA2AD639B5EE146D94DFDF.0DBE18351C35159F9034FCC90CA73D62D8D386E0EB834F9B18E8A1C78522FF13&key=us0"
+   ],
+   "first_shown": "2026-07-09",
+   "last_shown": "2026-12-14",
+   "placements": [],
+   "country": "AR",
+   "reach": null,
+   "active": true,
+   "format": "video",
+   "library_url": "https://adstransparency.google.com/advertiser/AR13325780933769428993/creative/CR09659319403606441985?region=AR"
+  },
+  {
+   "platform": "google",
+   "advertiser": "MercadoLibre SRL",
+   "advertiser_id": "AR13325780933769428993",
+   "ad_id": "CR02577343431185530881",
+   "text": "",
+   "title": "",
+   "link": "https://852u.adj.st/credits-hub/?tool=29127694&word=MLA_MP_CREDITS_TOP_PL_CstTeleRotaMundialUGC_Video_1080x1350_JUL26&utm_source=DV360&utm_medium=Display&utm_campaign=${CAMPAIGN_ID}&utm_term=pms-word%3A${CREATIVE_ID}&utm_id=pms-tool%3A29127694&adj_t=1fjlhx6h&adj_campaign=${CAMPAIGN_ID}&adj_adgroup=${CREATIVE_ID}&adj_redirect=https%3A%2F%2Fwww.mercadopago.com.ar%2Fhome",
+   "media_urls": [
+    "https://gcdn.2mdn.net/videoplayback?id=77b83054495772b4&itag=18&source=web_video_ads&requiressl=yes&xpc=Eghovf3BOnoBAQ==&ei=tygfa63iBI35_tcPst3T8QE&susc=daps&ctier=L&mime=video/mp4&vprv=1&rqh=1&dur=40.810&lmt=1783553029157550&title=file&ext=mp4&txp=0000224&ip=0.0.0.0&ipbits=0&expire=3941652151&sparams=ip,ipbits,expire,id,itag,source,requiressl,xpc,ei,susc,ctier,mime,vprv,rqh,dur,lmt,title,ext&signature=1AF5526C6EA901ECB3F620F4C9EC43CE14C61C7082AB51C004BB1B28DB886810.7F8A1F91B1B59D0E91D3445280DC990224707FE7F704D2E0882A921F7070DFA9&key=us0"
+   ],
+   "first_shown": "2026-07-09",
+   "last_shown": "2026-12-14",
+   "placements": [],
+   "country": "AR",
+   "reach": null,
+   "active": true,
+   "format": "video",
+   "library_url": "https://adstransparency.google.com/advertiser/AR13325780933769428993/creative/CR02577343431185530881?region=AR"
+  },
+  {
+   "platform": "google",
+   "advertiser": "MercadoLibre SRL",
+   "advertiser_id": "AR13325780933769428993",
+   "ad_id": "CR17775303151901999105",
+   "text": "",
+   "title": "",
+   "link": "https://852u.adj.st/credits-hub/?tool=91884994&word=MLA_MP_CREDITS_MEDIUM_CC_CstServiciosTrendGospelAI_Video_1080x1350_SEP26&utm_source=DV360&utm_medium=Display&utm_campaign=${CAMPAIGN_ID}&utm_term=pms-word%3A${CREATIVE_ID}&utm_id=pms-tool%3A91884994&adj_t=1fjlhx6h&adj_campaign=${CAMPAIGN_ID}&adj_adgroup=${CREATIVE_ID}&adj_redirect=https%3A%2F%2Fwww.mercadopago.com.ar%2Fhome",
+   "media_urls": [
+    "https://gcdn.2mdn.net/videoplayback?id=71698762cf5139c9&itag=18&source=web_video_ads&requiressl=yes&xpc=Eghovf3BOnoBAQ==&ei=tygfa6ubCLCpmdgPjLiq6A0&susc=daps&ctier=L&mime=video/mp4&vprv=1&rqh=1&dur=53.653&lmt=1789574681875289&title=file&ext=mp4&txp=0000224&ip=0.0.0.0&ipbits=0&expire=3941652151&sparams=ip,ipbits,expire,id,itag,source,requiressl,xpc,ei,susc,ctier,mime,vprv,rqh,dur,lmt,title,ext&signature=6485B1D2E6BF9A050074159970CECB188D455EA1041CD439B2E231952EAEDA7E.A3123FB681479EE610D8410E0FCEE7B56B3C8989AA810AC4BCCF8D229272F2C5&key=us0"
+   ],
+   "first_shown": "2026-09-16",
+   "last_shown": "2026-12-14",
+   "placements": [],
+   "country": "AR",
+   "reach": null,
+   "active": true,
+   "format": "video",
+   "library_url": "https://adstransparency.google.com/advertiser/AR13325780933769428993/creative/CR17775303151901999105?region=AR"
+  }
+ ],
+ "ok": true,
+ "seconds": 16.7,
+ "cmd": "ad-libraries ads google mercadopago.com.ar --country AR --limit 3"
+}

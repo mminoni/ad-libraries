@@ -1,0 +1,281 @@
+{
+ "platform": "meta",
+ "command": "ads",
+ "query": "booking.com",
+ "country": "DE",
+ "advertisers": [
+  {
+   "platform": "meta",
+   "id": "131840030178250",
+   "name": "Booking.com",
+   "ad_count": 19,
+   "kind": "",
+   "note": "19 de 21 anuncios de la muestra en DE"
+  },
+  {
+   "platform": "meta",
+   "id": "113019730215476",
+   "name": "CruiseBooking",
+   "ad_count": 2,
+   "kind": "",
+   "note": "2 de 21 anuncios de la muestra en DE"
+  },
+  {
+   "platform": "meta",
+   "id": "331604936927956",
+   "name": "WiniaryBookings",
+   "ad_count": 0,
+   "kind": "",
+   "note": "typeahead; sin anuncios en la muestra"
+  },
+  {
+   "platform": "meta",
+   "id": "1245480635313452",
+   "name": "Eticketsy booking",
+   "ad_count": 0,
+   "kind": "",
+   "note": "typeahead; sin anuncios en la muestra"
+  },
+  {
+   "platform": "meta",
+   "id": "101247161235497",
+   "name": "BookingDentist",
+   "ad_count": 0,
+   "kind": "",
+   "note": "typeahead; sin anuncios en la muestra"
+  },
+  {
+   "platform": "meta",
+   "id": "132198513317684",
+   "name": "Booking Senior Portugal",
+   "ad_count": 0,
+   "kind": "",
+   "note": "typeahead; sin anuncios en la muestra"
+  },
+  {
+   "platform": "meta",
+   "id": "395502174163137",
+   "name": "Bassgeflüster Booking",
+   "ad_count": 0,
+   "kind": "",
+   "note": "typeahead; sin anuncios en la muestra"
+  },
+  {
+   "platform": "meta",
+   "id": "115653846930495",
+   "name": "Resos - The Restaurant Booking System",
+   "ad_count": 0,
+   "kind": "",
+   "note": "typeahead; sin anuncios en la muestra"
+  },
+  {
+   "platform": "meta",
+   "id": "113383778484508",
+   "name": "TunisieBooking Europe",
+   "ad_count": 0,
+   "kind": "",
+   "note": "typeahead; sin anuncios en la muestra"
+  },
+  {
+   "platform": "meta",
+   "id": "106567761823793",
+   "name": "Booking Surgery",
+   "ad_count": 0,
+   "kind": "",
+   "note": "typeahead; sin anuncios en la muestra"
+  },
+  {
+   "platform": "meta",
+   "id": "328419500618",
+   "name": "EconomyBookings.com",
+   "ad_count": 0,
+   "kind": "",
+   "note": "typeahead; sin anuncios en la muestra"
+  },
+  {
+   "platform": "meta",
+   "id": "111409541473833",
+   "name": "BookingHost",
+   "ad_count": 0,
+   "kind": "",
+   "note": "typeahead; sin anuncios en la muestra"
+  },
+  {
+   "platform": "meta",
+   "id": "104956449323511",
+   "name": "Booking Hotels・Cheap Hotel App",
+   "ad_count": 0,
+   "kind": "",
+   "note": "typeahead; sin anuncios en la muestra"
+  },
+  {
+   "platform": "meta",
+   "id": "214686655364327",
+   "name": "way.food",
+   "ad_count": 0,
+   "kind": "",
+   "note": "typeahead; sin anuncios en la muestra"
+  },
+  {
+   "platform": "meta",
+   "id": "115257304781032",
+   "name": "Cheap Hotels",
+   "ad_count": 0,
+   "kind": "",
+   "note": "typeahead; sin anuncios en la muestra"
+  }
+ ],
+ "advertiser": {
+  "platform": "meta",
+  "id": "131840030178250",
+  "name": "Booking.com",
+  "ad_count": 19,
+  "kind": "",
+  "note": "19 de 21 anuncios de la muestra en DE"
+ },
+ "ads": [
+  {
+   "platform": "meta",
+   "advertiser": "Booking.com",
+   "advertiser_id": "131840030178250",
+   "ad_id": "1568983211690149",
+   "text": "With free cancellation, you can stay flexible. Book the perfect stay with peace of mind.",
+   "title": "Superior Family Apartment Loti",
+   "link": "https://www.booking.com/hotel/hr/superior-family-apartment-loti.html",
+   "media_urls": [
+    "https://scontent.faep31-1.fna.fbcdn.net/v/t39.35426-6/741365888_3428807637293138_5976320498398623033_n.jpg?stp=dst-jpg_s600x600_tt6&_nc_cat=107&_nc_map=urlgen_bucketless&ccb=1-7&_nc_sid=c53f8f&_nc_ohc=V8i29inEwE0Q7kNvwHjnOeS&_nc_oc=AdpIFuit01RdRzkmFPRuM8lHjjWre05OiZLw9D6JQSJ2x9ULVbrENx4ep_TdLpmBoiEY8XmMLXYBy8efkNHr9Xfh&_nc_zt=14&_nc_ht=scontent.faep31-1.fna&_nc_gid=Fe1TmnDHMADGW9QtU7VYgA&_nc_ss=7a389&oh=00_AQXmLlnTZC8MnzGkW9N5Z-rMwFxGTiuK8Zwg0TGB6N39yg&oe=6B26136E",
+    "https://scontent.faep31-1.fna.fbcdn.net/v/t39.35426-6/741464791_1343053650597643_7840712618521706226_n.jpg?stp=dst-jpg_s600x600_tt6&_nc_cat=111&_nc_map=urlgen_bucketless&ccb=1-7&_nc_sid=c53f8f&_nc_ohc=2YvQI3C_IFEQ7kNvwHkZVju&_nc_oc=AdrKedKm9ggGpn-WQzDo0csOKscIpmoCDWc9d2WSu5vyAejHLYKfhiNDw1U5lGEz0gcmhuKHGy2jdhleQ9iMOOSd&_nc_zt=14&_nc_ht=scontent.faep31-1.fna&_nc_gid=Fe1TmnDHMADGW9QtU7VYgA&_nc_ss=7a389&oh=00_AQU2fV-LDOjGhrZX31xSJr9lM4aZzY30O8mW9Mdik97dhw&oe=6B25EF52",
+    "https://scontent.flpg4-1.fna.fbcdn.net/v/t39.35426-6/742331223_1735571107632926_9142074578892986977_n.jpg?stp=dst-jpg_s600x600_tt6&_nc_cat=110&_nc_map=urlgen_bucketless&ccb=1-7&_nc_sid=c53f8f&_nc_ohc=jz96DRWOXj8Q7kNvwGy5Tsg&_nc_oc=AdoX1KwUsziNLuSQDhy3gt90x-pU49dDnsdgBlT5lUZoNoOuEI2pKcQERKLFgKk-l4rtAB5SGW9qgKGQI85gYge6&_nc_zt=14&_nc_ht=scontent.flpg4-1.fna&_nc_gid=Fe1TmnDHMADGW9QtU7VYgA&_nc_ss=7a389&oh=00_AQUs-D8sCULIZ--kzIHBKON7pQ3LiHN_AozNi8HfJwtsMw&oe=6B2601F7",
+    "https://scontent.fepa5-1.fna.fbcdn.net/v/t39.35426-6/741395785_5488929237999792_1466001790823361653_n.jpg?stp=dst-jpg_s600x600_tt6&_nc_cat=104&_nc_map=urlgen_bucketless&ccb=1-7&_nc_sid=c53f8f&_nc_ohc=LT8nSKy70ngQ7kNvwF8BSGf&_nc_oc=AdqS285hW_qyufA16DkeDOkqsnR1ZkgHHftDGSaCUV1S7D2L7Ojra5K-j6JbmolP_24CKgudY4g-jrmu-RZzTbzZ&_nc_zt=14&_nc_ht=scontent.fepa5-1.fna&_nc_gid=Fe1TmnDHMADGW9QtU7VYgA&_nc_ss=7a389&oh=00_AQWaMwiZSWsyg9VPAx3Y1nZy3T2sw5jiiOrR356o_HhltQ&oe=6B25E923",
+    "https://scontent.faep31-1.fna.fbcdn.net/v/t39.35426-6/741082418_1700946604516563_4780372053587275149_n.jpg?stp=dst-jpg_s600x600_tt6&_nc_cat=105&_nc_map=urlgen_bucketless&ccb=1-7&_nc_sid=c53f8f&_nc_ohc=VjgE63Klx4wQ7kNvwFQ1eu4&_nc_oc=AdrFMhzuD8nR6Hcq6GoeXPER9Ah8HZFgsS_i1oDY-BuTiNiZc1EhNrbLi9FlE7_u36AwjvANQ7GUn5Uaw8eDhNjH&_nc_zt=14&_nc_ht=scontent.faep31-1.fna&_nc_gid=Fe1TmnDHMADGW9QtU7VYgA&_nc_ss=7a389&oh=00_AQXzd09WhgsEPI8sENnawgbtlpCegMUWzWh6Si_Af69BcQ&oe=6B2604FE",
+    "https://scontent.faep31-1.fna.fbcdn.net/v/t39.35426-6/742172881_2185690048946660_6567985259093168125_n.jpg?stp=dst-jpg_s600x600_tt6&_nc_cat=103&_nc_map=urlgen_bucketless&ccb=1-7&_nc_sid=c53f8f&_nc_ohc=5y2VCHfmNAYQ7kNvwFMwzbG&_nc_oc=AdpU5wSgr86_pXaLSFg6pD0sUwuhdi8McNLgl_5WVVrhU17GQfU2Rm2Joxn7WlTHPnaS9lbXd58O8dduTJGVsxdr&_nc_zt=14&_nc_ht=scontent.faep31-1.fna&_nc_gid=Fe1TmnDHMADGW9QtU7VYgA&_nc_ss=7a389&oh=00_AQXHZpE8C9NFlx4bWfHfDnd6YKOAvqjmkgtJfVCas2z7iw&oe=6B25DD7A"
+   ],
+   "first_shown": "2026-07-23",
+   "last_shown": "2026-12-14",
+   "placements": [
+    "FACEBOOK",
+    "INSTAGRAM"
+   ],
+   "country": "DE",
+   "reach": 2876827,
+   "active": true,
+   "format": "DPA",
+   "library_url": "https://www.facebook.com/ads/library/?id=1568983211690149"
+  },
+  {
+   "platform": "meta",
+   "advertiser": "Booking.com",
+   "advertiser_id": "131840030178250",
+   "ad_id": "1072407992187192",
+   "text": "With free cancellation, you can stay flexible. Book the perfect stay with peace of mind.",
+   "title": "Шикарные апартаменты рядом с Атакентом, Ботаническим садом, КазНУ, Esentai Mall и Mega Center",
+   "link": "https://www.booking.com/hotel/kz/zhk-orken-almaty1.html",
+   "media_urls": [
+    "https://scontent.fepa5-1.fna.fbcdn.net/v/t39.35426-6/745343149_1583260436834283_3757991639712009860_n.jpg?stp=dst-jpg_s600x600_tt6&_nc_cat=111&_nc_map=urlgen_bucketless&ccb=1-7&_nc_sid=c53f8f&_nc_ohc=FOoi_hggVuoQ7kNvwEGQvcF&_nc_oc=AdpY0hg6uZ2lTNHNOLhpDtOnBo7N8HbhV_Dtk6j5XzK8xfnfSJkfMxrOGjCtK9-SPN2vbc-MUWJ8JlLKJQROLUqC&_nc_zt=14&_nc_ht=scontent.fepa5-1.fna&_nc_gid=Fe1TmnDHMADGW9QtU7VYgA&_nc_ss=7a389&oh=00_AQWa2sp6Bedl4krLZzW5aqpvYRqxRafCkHogUd50KhAHnA&oe=6B25EC95",
+    "https://scontent.faep31-1.fna.fbcdn.net/v/t39.35426-6/745487777_1045981371261586_5919631613668343760_n.jpg?stp=dst-jpg_s600x600_tt6&_nc_cat=109&_nc_map=urlgen_bucketless&ccb=1-7&_nc_sid=c53f8f&_nc_ohc=MvdLSPrfCz8Q7kNvwGWCpmo&_nc_oc=AdryzFRCoGppBXCyMtKVp2BdAl1ZmmGyl177ZLNLs1XGaeKf1vZrq2TyH3XXp7oqaLiSnMGS07-TxPR5EJ4rUCoV&_nc_zt=14&_nc_ht=scontent.faep31-1.fna&_nc_gid=Fe1TmnDHMADGW9QtU7VYgA&_nc_ss=7a389&oh=00_AQWIB7myLodlmbLKXQb9djJiCMHMcDnBR63M73RooLjwgA&oe=6B25FB9A",
+    "https://scontent.fepa4-1.fna.fbcdn.net/v/t39.35426-6/745374128_1059355053447121_9139352079233763502_n.jpg?stp=dst-jpg_s600x600_tt6&_nc_cat=101&_nc_map=urlgen_bucketless&ccb=1-7&_nc_sid=c53f8f&_nc_ohc=gwWKIyWY0A4Q7kNvwEhpsn0&_nc_oc=AdpSmCvk7okVd4lP_ClaQg9JNZjukX202FMWP4GgBpypogYyCa9JHMd18CslAExgdU-A2UM6oFJRdRLMFeXciZ-q&_nc_zt=14&_nc_ht=scontent.fepa4-1.fna&_nc_gid=Fe1TmnDHMADGW9QtU7VYgA&_nc_ss=7a389&oh=00_AQVt0gyPoEFVmLepAB74R6SiTis_4uWbqsB8cQRXnSt-WQ&oe=6B260984",
+    "https://scontent.faep31-1.fna.fbcdn.net/v/t39.35426-6/745546184_1520641099859415_2298354473732614838_n.jpg?stp=dst-jpg_s600x600_tt6&_nc_cat=102&_nc_map=urlgen_bucketless&ccb=1-7&_nc_sid=c53f8f&_nc_ohc=dQJcqZpHkh0Q7kNvwFPp-HZ&_nc_oc=Adr7Drm2cn1MjVUjxmjJhOL3oN8HdsCuVd4nrvojYE4VL2LITLKTNgyZXOwTMpuZT4_VTEIx52G5hvrU9RWK6_nJ&_nc_zt=14&_nc_ht=scontent.faep31-1.fna&_nc_gid=Fe1TmnDHMADGW9QtU7VYgA&_nc_ss=7a389&oh=00_AQUGuLmKmWNkju7GQxbhjXHfPwujFk5sZf1Xf1azQVS8wg&oe=6B25FE16",
+    "https://scontent.fepa4-1.fna.fbcdn.net/v/t39.35426-6/744872067_1331811935784853_8341773253202661766_n.jpg?stp=dst-jpg_s600x600_tt6&_nc_cat=111&_nc_map=urlgen_bucketless&ccb=1-7&_nc_sid=c53f8f&_nc_ohc=P_jP9Bt1iAcQ7kNvwHs97OJ&_nc_oc=AdoCPh7RR-oljKGPwnCxmP1BgLRHXuZPGKmcjXpmw3ioMYCPHX2j4q4a8kQ0_db8YA99aNU3XMpv2dwJzXFK0VwB&_nc_zt=14&_nc_ht=scontent.fepa4-1.fna&_nc_gid=Fe1TmnDHMADGW9QtU7VYgA&_nc_ss=7a389&oh=00_AQXoP2E4urkm3AOl9QjFryp3OFYEY3Jvw1i06k5Baqf0yQ&oe=6B25ED62",
+    "https://scontent.fepa5-1.fna.fbcdn.net/v/t39.35426-6/746824150_1570945417727988_9202192716616844697_n.jpg?stp=dst-jpg_s600x600_tt6&_nc_cat=104&_nc_map=urlgen_bucketless&ccb=1-7&_nc_sid=c53f8f&_nc_ohc=SzhiW7n9tzQQ7kNvwGi6D1a&_nc_oc=Adpj6sFVGawNql5jPbz6RvuJ6l_HEMzPfY9M_OrqhZtMk8vE66j6eOerxlK9vlv4stZ8SrZT6KCIjuVZ7JutWNx_&_nc_zt=14&_nc_ht=scontent.fepa5-1.fna&_nc_gid=Fe1TmnDHMADGW9QtU7VYgA&_nc_ss=7a389&oh=00_AQXIIV732EdWBwrIwsqY0ZCP1B4dJ7arfCKrRZSbRkmMxA&oe=6B2606FB"
+   ],
+   "first_shown": "2026-09-03",
+   "last_shown": "2026-12-14",
+   "placements": [
+    "FACEBOOK",
+    "INSTAGRAM"
+   ],
+   "country": "DE",
+   "reach": 4348680,
+   "active": true,
+   "format": "DPA",
+   "library_url": "https://www.facebook.com/ads/library/?id=1072407992187192"
+  },
+  {
+   "platform": "meta",
+   "advertiser": "Booking.com",
+   "advertiser_id": "131840030178250",
+   "ad_id": "1423804223242405",
+   "text": "With free cancellation, you can stay flexible. Book the perfect stay with peace of mind.",
+   "title": "Шикарные апартаменты рядом с Атакентом, Ботаническим садом, КазНУ, Esentai Mall и Mega Center",
+   "link": "https://www.booking.com/hotel/kz/zhk-orken-almaty1.html",
+   "media_urls": [
+    "https://scontent.flpg4-1.fna.fbcdn.net/v/t39.35426-6/740400550_1036358855531778_5305950954296078725_n.jpg?stp=dst-jpg_s600x600_tt6&_nc_cat=103&_nc_map=urlgen_bucketless&ccb=1-7&_nc_sid=c53f8f&_nc_ohc=X32NM3EvrngQ7kNvwHL0oJC&_nc_oc=AdpWr7mOUBIa9hJXFSlgImHJd-yvDN6MpvIj6TBRw_4axa1Bn3U13FAWkAImEvUZH1C7MsjgzNiOfmhPcFNx9rQC&_nc_zt=14&_nc_ht=scontent.flpg4-1.fna&_nc_gid=Fe1TmnDHMADGW9QtU7VYgA&_nc_ss=7a389&oh=00_AQUkBNTfCgXcJBiEmnXG0t91vuQxLaY2MJ3qgwVFjEPTLQ&oe=6B260298",
+    "https://scontent.faep31-1.fna.fbcdn.net/v/t39.35426-6/740461949_1039207641917131_4739992618315967718_n.jpg?stp=dst-jpg_s600x600_tt6&_nc_cat=104&_nc_map=urlgen_bucketless&ccb=1-7&_nc_sid=c53f8f&_nc_ohc=XBBti8Ot9GQQ7kNvwG309zw&_nc_oc=AdrpH2JATpp1e0uF5Rq7VKU3Hm9blBOzbgjsYn5jmsqkbxEWFq8lK9siJDWfUJP-SvmY-NNpc67D3BNEKOl3lQuz&_nc_zt=14&_nc_ht=scontent.faep31-1.fna&_nc_gid=Fe1TmnDHMADGW9QtU7VYgA&_nc_ss=7a389&oh=00_AQXwRzGDEH9LGwt-WXnLDHpSscHUQ1UX--oawuGEc7OhWg&oe=6B25E4B3",
+    "https://scontent.faep31-1.fna.fbcdn.net/v/t39.35426-6/741827919_1351642326379658_4839868069097708808_n.jpg?stp=dst-jpg_s600x600_tt6&_nc_cat=109&_nc_map=urlgen_bucketless&ccb=1-7&_nc_sid=c53f8f&_nc_ohc=5Ahcuc4R9Z0Q7kNvwG2XSsQ&_nc_oc=Adqr3PkJqTtZdz0Yl-r4w8JZOWBuW5FZ6wfpkBv3Km82XLkxDm-iDRk57CDSjDPXrRHUkj6Zd3scpr2A-lTPRYsf&_nc_zt=14&_nc_ht=scontent.faep31-1.fna&_nc_gid=Fe1TmnDHMADGW9QtU7VYgA&_nc_ss=7a389&oh=00_AQUsbdyCRZgX8uxAbgn1JKbmTxds_8rEcd685kRp8twTXA&oe=6B260963",
+    "https://scontent.faep33-1.fna.fbcdn.net/v/t39.35426-6/741235245_1601938918220653_3095025202596311251_n.jpg?stp=dst-jpg_s600x600_tt6&_nc_cat=110&_nc_map=urlgen_bucketless&ccb=1-7&_nc_sid=c53f8f&_nc_ohc=7-kk6KvNgB4Q7kNvwHSr-24&_nc_oc=AdqLWZ2UPspm6smpfYuBZllE5kCBRO2W1WmHx-9HkrvThkIFtqB3hhTDQWh87CGUNVVU1koolCXtnOrxffV8z91M&_nc_zt=14&_nc_ht=scontent.faep33-1.fna&_nc_gid=Fe1TmnDHMADGW9QtU7VYgA&_nc_ss=7a389&oh=00_AQVqfyNSoxIz_I84vY3xJFS49p_YmMwH1I18leutH3DEYQ&oe=6B260AF5",
+    "https://scontent.faep33-1.fna.fbcdn.net/v/t39.35426-6/740880749_1062649292755471_5061848545397788970_n.jpg?stp=dst-jpg_s600x600_tt6&_nc_cat=103&_nc_map=urlgen_bucketless&ccb=1-7&_nc_sid=c53f8f&_nc_ohc=30RUp4hVJPMQ7kNvwGSOiGA&_nc_oc=AdqRC7UD0RZmrtbM2a3P2FHaV1IiCVEobYUy32S9SanhkISbj5m4wEAZQ3vgx3RJcYmoe1JEfUpdasvWyLVdcKq7&_nc_zt=14&_nc_ht=scontent.faep33-1.fna&_nc_gid=Fe1TmnDHMADGW9QtU7VYgA&_nc_ss=7a389&oh=00_AQXCayYfQGEvoN4cW4He3XRnTnmVU2p7Kj1KWfdEh2U9ZA&oe=6B25FB13",
+    "https://scontent.faep33-1.fna.fbcdn.net/v/t39.35426-6/740197160_1033233105834968_3388801105156123517_n.jpg?stp=dst-jpg_s600x600_tt6&_nc_cat=111&_nc_map=urlgen_bucketless&ccb=1-7&_nc_sid=c53f8f&_nc_ohc=nTfbaY0tf_UQ7kNvwGlz4ED&_nc_oc=Adq6QLBnzplMDbDFGtRuMvHsQD26odWi-nd007t3trI2QpO-8j3GkFOqBpIREFBQ3LLzK6PWsxo6j_ueNmPoLMqG&_nc_zt=14&_nc_ht=scontent.faep33-1.fna&_nc_gid=Fe1TmnDHMADGW9QtU7VYgA&_nc_ss=7a389&oh=00_AQVZjwC4S6UP1zkXGz703r_7j2vNWNknUm4txc_u3fG0zg&oe=6B25E85A"
+   ],
+   "first_shown": "2026-10-30",
+   "last_shown": "2026-12-14",
+   "placements": [
+    "FACEBOOK",
+    "INSTAGRAM"
+   ],
+   "country": "DE",
+   "reach": 6266156,
+   "active": true,
+   "format": "DPA",
+   "library_url": "https://www.facebook.com/ads/library/?id=1423804223242405"
+  },
+  {
+   "platform": "meta",
+   "advertiser": "Booking.com",
+   "advertiser_id": "131840030178250",
+   "ad_id": "2046367839376250",
+   "text": "With free cancellation, you can stay flexible. Book the perfect stay with peace of mind.",
+   "title": "Selecta Casa Esmerdo",
+   "link": "https://www.booking.com/hotel/es/selecta-los-almendros.html",
+   "media_urls": [
+    "https://scontent.fepa4-1.fna.fbcdn.net/v/t39.35426-6/886810574_1445286437153274_948915348531735618_n.jpg?stp=dst-jpg_s600x600_tt6&_nc_cat=107&_nc_map=urlgen_bucketless&ccb=1-7&_nc_sid=c53f8f&_nc_ohc=W_x_bdE9OeoQ7kNvwH3qIgq&_nc_oc=AdowFm8KINM1TJxVprwJYvDHUq1qPyacfCGrL_Pdo7cOg8MTamRR1IEsl9bvEvGZBa-oGEOW36xVczh4h108g4MI&_nc_zt=14&_nc_ht=scontent.fepa4-1.fna&_nc_gid=Fe1TmnDHMADGW9QtU7VYgA&_nc_ss=7a389&oh=00_AQUp3k-r_wEDx5OzhPcJfRZOsZzIPWAEsrHjSL6pB-Av_Q&oe=6B25E678",
+    "https://scontent.fepa5-1.fna.fbcdn.net/v/t39.35426-6/887902915_1459479422954511_349853506343633814_n.jpg?stp=dst-jpg_s600x600_tt6&_nc_cat=109&_nc_map=urlgen_bucketless&ccb=1-7&_nc_sid=c53f8f&_nc_ohc=--1vhrL3HpEQ7kNvwH6zbYy&_nc_oc=AdrVEPWA9C9DnMuRz9E1AqMd8iMHiDYijJoNFFQUMXtgTK1LVXfKGgtuZBy0FA8IK0i3NN3RG4pCB2uqdigHwWuP&_nc_zt=14&_nc_ht=scontent.fepa5-1.fna&_nc_gid=Fe1TmnDHMADGW9QtU7VYgA&_nc_ss=7a389&oh=00_AQWEMysmFiGLxPy1YqdmWLg6KY9zLBZDJIe15FVUJwDr-A&oe=6B2601BE",
+    "https://scontent.faep33-1.fna.fbcdn.net/v/t39.35426-6/887033710_1686482886327800_9000504989975535958_n.jpg?stp=dst-jpg_s600x600_tt6&_nc_cat=104&_nc_map=urlgen_bucketless&ccb=1-7&_nc_sid=c53f8f&_nc_ohc=ZO8M2nBbkMMQ7kNvwHdq_cr&_nc_oc=Adrr2dSoZlCZKJYvb6UkAQ4xO4xv57Mikwtvbp-w-SSTszEs7kUNeNBc0fqqP9nuPzqVZDGCKPTKBYDsvEC2E8PN&_nc_zt=14&_nc_ht=scontent.faep33-1.fna&_nc_gid=Fe1TmnDHMADGW9QtU7VYgA&_nc_ss=7a389&oh=00_AQUIv7jmYaQeuoWDab5K3KWktY_TfqbiFhfntUqjXtALOw&oe=6B26139A",
+    "https://scontent.flpg4-1.fna.fbcdn.net/v/t39.35426-6/887033674_1413964634054160_2979143346530707049_n.jpg?stp=dst-jpg_s600x600_tt6&_nc_cat=102&_nc_map=urlgen_bucketless&ccb=1-7&_nc_sid=c53f8f&_nc_ohc=JT6nWbqNd1kQ7kNvwFBLlHH&_nc_oc=AdpYL78rjrItpAACXc-3RbQHYRQASvue2vyZQuc52ImYO8JbwC0M4q7jukNGDHPE2cyNP6zRGqa0MhbhFo-ncp_F&_nc_zt=14&_nc_ht=scontent.flpg4-1.fna&_nc_gid=Fe1TmnDHMADGW9QtU7VYgA&_nc_ss=7a389&oh=00_AQXbucJCjuspEjyOEUacdHZcv7vGLfr3pjgadHBYrIu15A&oe=6B25DDE2",
+    "https://scontent.faep33-1.fna.fbcdn.net/v/t39.35426-6/886795372_2216628515945187_7503125469179906647_n.jpg?stp=dst-jpg_s600x600_tt6&_nc_cat=100&_nc_map=urlgen_bucketless&ccb=1-7&_nc_sid=c53f8f&_nc_ohc=tbsBtGB_ZsMQ7kNvwFBsBI5&_nc_oc=Adp8S5QbdhO8apK-IjQLEhBpZa0RO4lfOmzltATUbfizws-I9Wo8XFOvGOBJ8dEYdIv7vgtOMGsV_26KYmA9BLiV&_nc_zt=14&_nc_ht=scontent.faep33-1.fna&_nc_gid=Fe1TmnDHMADGW9QtU7VYgA&_nc_ss=7a389&oh=00_AQWDBm7miIv6Mn69Igg-GEYGmQAUEMZHRw4qNZZbSrVW7A&oe=6B25F0BB",
+    "https://scontent.flpg4-1.fna.fbcdn.net/v/t39.35426-6/890459332_1795222031801671_8121622581408538217_n.jpg?stp=dst-jpg_s600x600_tt6&_nc_cat=103&_nc_map=urlgen_bucketless&ccb=1-7&_nc_sid=c53f8f&_nc_ohc=wrD_RHKfyRsQ7kNvwFF_DMC&_nc_oc=AdrAcejuRBYaQpCQdPeNxzsqPA9S1F01kADi8xC3X4cuvaH47iW4DgSVlCgE64DCILra9QbIHbrDoLYzjlCGH-te&_nc_zt=14&_nc_ht=scontent.flpg4-1.fna&_nc_gid=Fe1TmnDHMADGW9QtU7VYgA&_nc_ss=7a389&oh=00_AQWj6tAxmCAYStNMOIl06A-FauE3Dw6K4BoovvmZohsFBg&oe=6B25FD29"
+   ],
+   "first_shown": "2026-11-05",
+   "last_shown": "2026-12-14",
+   "placements": [
+    "FACEBOOK",
+    "INSTAGRAM"
+   ],
+   "country": "DE",
+   "reach": 3057482,
+   "active": true,
+   "format": "DPA",
+   "library_url": "https://www.facebook.com/ads/library/?id=2046367839376250"
+  },
+  {
+   "platform": "meta",
+   "advertiser": "Booking.com",
+   "advertiser_id": "131840030178250",
+   "ad_id": "1397155013491445",
+   "text": "With free cancellation, you can stay flexible. Book the perfect stay with peace of mind.",
+   "title": "Il Campo di Nonno Giò",
+   "link": "https://www.booking.com/hotel/it/il-campo-di-nonno-gio.html",
+   "media_urls": [
+    "https://scontent.fepa4-1.fna.fbcdn.net/v/t39.35426-6/926873810_1453403426354612_6456341257160648058_n.jpg?stp=dst-jpg_s600x600_tt6&_nc_cat=104&_nc_map=urlgen_bucketless&ccb=1-7&_nc_sid=c53f8f&_nc_ohc=N4ZsiwiiAjwQ7kNvwGMVzjn&_nc_oc=AdpJF47Xm0wacgBsMkDhq-se0ACFFSh12DPXQUXDPMTszssQiDsBRURBUF2w0zOuTAnKNkWHj7CNrhUvYnpswA51&_nc_zt=14&_nc_ht=scontent.fepa4-1.fna&_nc_gid=Fe1TmnDHMADGW9QtU7VYgA&_nc_ss=7a389&oh=00_AQXBz7c5ZEprPNf91uCw-9oMtMITWr4k6spNHmtJV8wH5Q&oe=6B25DF6F",
+    "https://scontent.fepa5-1.fna.fbcdn.net/v/t39.35426-6/924919524_2023353321678136_840889075481146172_n.jpg?stp=dst-jpg_s600x600_tt6&_nc_cat=101&_nc_map=urlgen_bucketless&ccb=1-7&_nc_sid=c53f8f&_nc_ohc=Gs4qu_OQ5hMQ7kNvwFYbY-o&_nc_oc=AdqSZWGrGtmULuk8CJggzxy03yw5h8P3MLH9zO2bYPv_FMAIs7J1JhgrZ2NnaGuxj_37nrUvtlRSkm-I3IJBKhgL&_nc_zt=14&_nc_ht=scontent.fepa5-1.fna&_nc_gid=Fe1TmnDHMADGW9QtU7VYgA&_nc_ss=7a389&oh=00_AQVtjkz_YFvTwjGdO06A2qOQhL4W_irPiLGyjtdRF1mvUg&oe=6B25FD97",
+    "https://scontent.flpg4-1.fna.fbcdn.net/v/t39.35426-6/927504940_1676833797176223_2172467936893650924_n.jpg?stp=dst-jpg_s600x600_tt6&_nc_cat=103&_nc_map=urlgen_bucketless&ccb=1-7&_nc_sid=c53f8f&_nc_ohc=hBEegSrjn7YQ7kNvwF0Q1DB&_nc_oc=AdrYK3Q_0qU9DrDF1o9L3ZGMkhosc4m02_k4dDoQOzgclhAEpky53_F6kIR1LfRhGByvRPkM_lkVtsY8iEL5BE47&_nc_zt=14&_nc_ht=scontent.flpg4-1.fna&_nc_gid=Fe1TmnDHMADGW9QtU7VYgA&_nc_ss=7a389&oh=00_AQUYQ__A1YmXsk4RCz-QmtEs_B-DLnbXMAKUIfBLYv4VPw&oe=6B25F57D",
+    "https://scontent.flpg4-1.fna.fbcdn.net/v/t39.35426-6/921752001_1193831842974831_1695660455344819110_n.jpg?stp=dst-jpg_s600x600_tt6&_nc_cat=106&_nc_map=urlgen_bucketless&ccb=1-7&_nc_sid=c53f8f&_nc_ohc=O7fnTRGRkgoQ7kNvwFpxDyY&_nc_oc=AdoiIxs90iPwFcndfL_p0R9z98MJJcw4sN5EVBcwsiedfMN4B04ZDybACSU8a0cw3sm2KJ2_UPZIQY7mKkxPrUHH&_nc_zt=14&_nc_ht=scontent.flpg4-1.fna&_nc_gid=Fe1TmnDHMADGW9QtU7VYgA&_nc_ss=7a389&oh=00_AQXjCcrGrm-qY9a_wnzZ5j3Zv3dvz4QpCSTcemDa0QO-EQ&oe=6B26068C",
+    "https://scontent.faep31-1.fna.fbcdn.net/v/t39.35426-6/931296616_1539419534623292_87183104663950093_n.jpg?stp=dst-jpg_s600x600_tt6&_nc_cat=104&_nc_map=urlgen_bucketless&ccb=1-7&_nc_sid=c53f8f&_nc_ohc=B_MZJQvsifMQ7kNvwFfIkWV&_nc_oc=Adql9QQiutHZMB9JZPtlcpqEtOQVoXeaO5HQJeghCRreve0Ny4GCsTjCei6ErhMLMiz8dM71Vaah5jWJsHqsLesN&_nc_zt=14&_nc_ht=scontent.faep31-1.fna&_nc_gid=Fe1TmnDHMADGW9QtU7VYgA&_nc_ss=7a389&oh=00_AQUBf9idaroaungH68I7i-1ZR9WJJcMujyWyn0uRkYLMBQ&oe=6B260F5C",
+    "https://scontent.faep33-1.fna.fbcdn.net/v/t39.35426-6/925637510_1687324912787448_6424755374008851206_n.jpg?stp=dst-jpg_s600x600_tt6&_nc_cat=111&_nc_map=urlgen_bucketless&ccb=1-7&_nc_sid=c53f8f&_nc_ohc=iOhL9A3au_wQ7kNvwGH-mxX&_nc_oc=Adq5SBY8cNwp7HtfZWHQIL7PhBUa99SE4rArztoO2tglrwk4LZ4QQB5FUjXxZ9r0gO0TDNITxc5SvSpgO-Ear8bb&_nc_zt=14&_nc_ht=scontent.faep33-1.fna&_nc_gid=Fe1TmnDHMADGW9QtU7VYgA&_nc_ss=7a389&oh=00_AQXrR_ECm-QJ8kTWdW1GOMnMwqaR438gMb40xnRXygqz_A&oe=6B25EB53"
+   ],
+   "first_shown": "2026-12-03",
+   "last_shown": "2026-12-14",
+   "placements": [
+    "FACEBOOK",
+    "INSTAGRAM"
+   ],
+   "country": "DE",
+   "reach": 2766483,
+   "active": true,
+   "format": "DPA",
+   "library_url": "https://www.facebook.com/ads/library/?id=1397155013491445"
+  }
+ ],
+ "ok": true,
+ "seconds": 17.6,
+ "cmd": "ad-libraries ads meta booking.com --country DE --limit 5"
+}

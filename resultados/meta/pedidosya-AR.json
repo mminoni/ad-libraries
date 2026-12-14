@@ -1,0 +1,351 @@
+{
+ "platform": "meta",
+ "command": "ads",
+ "query": "PedidosYa",
+ "country": "AR",
+ "advertisers": [
+  {
+   "platform": "meta",
+   "id": "122623507778526",
+   "name": "PedidosYa",
+   "ad_count": 15,
+   "kind": "",
+   "note": "15 de 30 anuncios de la muestra en AR"
+  },
+  {
+   "platform": "meta",
+   "id": "1606981949623311",
+   "name": "PedidosYa",
+   "ad_count": 4,
+   "kind": "",
+   "note": "4 de 30 anuncios de la muestra en AR"
+  },
+  {
+   "platform": "meta",
+   "id": "110689967310133",
+   "name": "Pedidos Ya",
+   "ad_count": 0,
+   "kind": "",
+   "note": "typeahead; sin anuncios en la muestra"
+  },
+  {
+   "platform": "meta",
+   "id": "167615284995530",
+   "name": "PedidosYa - PE",
+   "ad_count": 0,
+   "kind": "",
+   "note": "typeahead; sin anuncios en la muestra"
+  },
+  {
+   "platform": "meta",
+   "id": "331318901642510",
+   "name": "PedidosYa Ecuador",
+   "ad_count": 0,
+   "kind": "",
+   "note": "typeahead; sin anuncios en la muestra"
+  },
+  {
+   "platform": "meta",
+   "id": "1424635044526912",
+   "name": "PedidosYa Bolivia",
+   "ad_count": 0,
+   "kind": "",
+   "note": "typeahead; sin anuncios en la muestra"
+  },
+  {
+   "platform": "meta",
+   "id": "103070458527388",
+   "name": "PedidosYa Guatemala",
+   "ad_count": 0,
+   "kind": "",
+   "note": "typeahead; sin anuncios en la muestra"
+  },
+  {
+   "platform": "meta",
+   "id": "101840662008079",
+   "name": "PedidosYa Nicaragua",
+   "ad_count": 0,
+   "kind": "",
+   "note": "typeahead; sin anuncios en la muestra"
+  },
+  {
+   "platform": "meta",
+   "id": "105782848237337",
+   "name": "PedidosYa Costa Rica",
+   "ad_count": 0,
+   "kind": "",
+   "note": "typeahead; sin anuncios en la muestra"
+  },
+  {
+   "platform": "meta",
+   "id": "321450978026153",
+   "name": "PedidosYa Republica Dominicana",
+   "ad_count": 0,
+   "kind": "",
+   "note": "typeahead; sin anuncios en la muestra"
+  },
+  {
+   "platform": "meta",
+   "id": "274968219365831",
+   "name": "PedidosYa Panamá",
+   "ad_count": 0,
+   "kind": "",
+   "note": "typeahead; sin anuncios en la muestra"
+  },
+  {
+   "platform": "meta",
+   "id": "110746460722852",
+   "name": "PedidosYa Venezuela",
+   "ad_count": 0,
+   "kind": "",
+   "note": "typeahead; sin anuncios en la muestra"
+  },
+  {
+   "platform": "meta",
+   "id": "105570374917275",
+   "name": "PedidosYa El Salvador",
+   "ad_count": 0,
+   "kind": "",
+   "note": "typeahead; sin anuncios en la muestra"
+  },
+  {
+   "platform": "meta",
+   "id": "486534568200504",
+   "name": "PedidosYa",
+   "ad_count": 0,
+   "kind": "",
+   "note": "typeahead; sin anuncios en la muestra"
+  },
+  {
+   "platform": "meta",
+   "id": "1555821414664408",
+   "name": "Coca-Cola",
+   "ad_count": 3,
+   "kind": "",
+   "note": "3 de 30 anuncios de la muestra en AR"
+  },
+  {
+   "platform": "meta",
+   "id": "308279409265822",
+   "name": "Valente Argentina",
+   "ad_count": 2,
+   "kind": "",
+   "note": "2 de 30 anuncios de la muestra en AR"
+  },
+  {
+   "platform": "meta",
+   "id": "420958428238275",
+   "name": "Mayorista Omega",
+   "ad_count": 1,
+   "kind": "",
+   "note": "1 de 30 anuncios de la muestra en AR"
+  },
+  {
+   "platform": "meta",
+   "id": "216143308403569",
+   "name": "Aquarius",
+   "ad_count": 1,
+   "kind": "",
+   "note": "1 de 30 anuncios de la muestra en AR"
+  },
+  {
+   "platform": "meta",
+   "id": "1209659685565067",
+   "name": "Next Moment",
+   "ad_count": 1,
+   "kind": "",
+   "note": "1 de 30 anuncios de la muestra en AR"
+  },
+  {
+   "platform": "meta",
+   "id": "592389640632468",
+   "name": "Innova Indsutrias Sucursal Paternal",
+   "ad_count": 1,
+   "kind": "",
+   "note": "1 de 30 anuncios de la muestra en AR"
+  },
+  {
+   "platform": "meta",
+   "id": "1189719254234783",
+   "name": "La Palabra de Kato",
+   "ad_count": 1,
+   "kind": "",
+   "note": "1 de 30 anuncios de la muestra en AR"
+  },
+  {
+   "platform": "meta",
+   "id": "253082428078149",
+   "name": "bonÀrea es",
+   "ad_count": 1,
+   "kind": "",
+   "note": "1 de 30 anuncios de la muestra en AR"
+  },
+  {
+   "platform": "meta",
+   "id": "1131779426693813",
+   "name": "Ya Pedidos",
+   "ad_count": 0,
+   "kind": "",
+   "note": "typeahead; sin anuncios en la muestra"
+  }
+ ],
+ "advertiser": {
+  "platform": "meta",
+  "id": "122623507778526",
+  "name": "PedidosYa",
+  "ad_count": 15,
+  "kind": "",
+  "note": "15 de 30 anuncios de la muestra en AR"
+ },
+ "ads": [
+  {
+   "platform": "meta",
+   "advertiser": "PedidosYa",
+   "advertiser_id": "122623507778526",
+   "ad_id": "2246458959439143",
+   "text": "Mitad de precio. Doble felicidad 🍦\n1 kg de helado Grido con 50% OFF + 30% OFF con el código QUIEROPROMO y envío gratis.",
+   "title": "Pedí lo que quieras",
+   "link": "http://play.google.com/store/apps/details?id=com.pedidosya",
+   "media_urls": [
+    "https://video.fepa4-1.fna.fbcdn.net/o1/v/t2/f2/m366/AQOGNdARD9-DhXAUC3pdN_hFgxYbmB8F82D5k3uLBKbKhoqddXbkhoOj31SlPWvwiVNZK1at_NMU9OpP1DLo3vcAyw1M-rOBd-H2U23Wypyo0w.mp4?_nc_cat=103&_nc_oc=Adq1ja0O2Q40fGUuliqpw_tzbowvP2HDhe-6hMrSUuVCytzXSfs1iCpFsWavSMN-byH5t0D7P0PEbZ1MJ8YtFV7c&_nc_sid=b66105&_nc_ht=video.fepa4-1.fna.fbcdn.net&_nc_ohc=C8SwiUl1w7QQ7kNvwHNFFIH&efg=eyJ2ZW5jb2RlX3RhZyI6Inhwdl9wcm9ncmVzc2l2ZS5WSV9VU0VDQVNFX1BST0RVQ1RfVFlQRS4uQzMuNzIwLmRhc2hfaDI2NC1iYXNpYy1nZW4yXzcyMHAiLCJ4cHZfYXNzZXRfaWQiOjE1MzExNzQ5MDgxOTM3NDQsImFzc2V0X2FnZV9kYXlzIjoxNDQsInZpX3VzZWNhc2VfaWQiOjEwMTM5LCJkdXJhdGlvbl9zIjoxMywidXJsZ2VuX3NvdXJjZSI6Ind3dyJ9&ccb=17-1&vs=c9dbe409a73c95c9&_nc_vs=HBksFQIYRWZiX2VwaGVtZXJhbC9GNDQ2RjZFNUU2NkE0MEREMjRCODMwQjNDQzcwQjQ5NF9tdF8xX3ZpZGVvX2Rhc2hpbml0Lm1wNBUAAsgBEgAVAhhAZmJfcGVybWFuZW50L0ExNDk1Q0M2MTE3MzBDMjYxRDM4QzQ0MEMxRjE1NUFFX2F1ZGlvX2Rhc2hpbml0Lm1wNBUCAsgBEgAoABgAGwOIB3VzZV9vaWwBMRJwcm9ncmVzc2l2ZV9yZWNpcGUBMRJjb3B5X3NhbXBsZV9ncm91cHMBMRUAACagr--Hjqa4BRUCKAJDMywXQCt3S8an754YGWRhc2hfaDI2NC1iYXNpYy1nZW4yXzcyMHARAHUAZbaeAQA&_nc_gid=uTmfQYwtAmqAOYeVwkfImg&_nc_map=urlgen_bucketless&_nc_zt=28&_nc_enc=UzaQnWVdCKh16gzea2UFz2EuiRhT9uwL-nWa_OxedHLhPy2XrC2WGbv51l5MaOvwg26GfDTehnLNOqfSQSljkyWmqnn2nd2551WAKB2cTXnuFeRl8cupLORChPs&oh=00_AQXQFoZKSyAcUIiYoOi5VpeZT_84nLfuM6h1vkT77lHl5Q&oe=6B25EFF1",
+    "https://scontent.faep31-1.fna.fbcdn.net/v/t39.35426-6/751898137_1369813618433327_8443942966597631850_n.jpg?_nc_cat=100&_nc_map=urlgen_bucketless&ccb=1-7&_nc_sid=c53f8f&_nc_ohc=Mt3n0b_k-NAQ7kNvwFQq7Sy&_nc_oc=AdoljZQu0cK3gF6Wrx0fTi7uoK6YJ0x03FZDnsxTvwPRUGlX1j8XJUYgHh_o49zZmNhpwpGWnPys_GCO_OPKUt-e&_nc_zt=14&_nc_ht=scontent.faep31-1.fna&_nc_gid=uTmfQYwtAmqAOYeVwkfImg&_nc_ss=7a389&oh=00_AQX9I_qXhYc0u4vUwA3RsGq2m7pNKTJu4U4167qLrS531g&oe=6B25E664",
+    "https://video.fepa4-1.fna.fbcdn.net/o1/v/t2/f2/m366/AQMid8ZER3P4xQ-iHCWwAS2u16zUdpAZzqw3DzRDVJEXyJqDP_mHLUJ9t6lb-diMnv1P24E-bBApHgh_wM8YnUMk0gxnpSylG_heVBnwHA26mg.mp4?_nc_cat=110&_nc_oc=AdrCnKXDqvkLNrrIpMTx0n4djg3Qs25mvkjNIXqZcFK_bY4fUHoTsziucXWDAEBvm5qEnv9AXadUMwsuOs04F_nA&_nc_sid=b66105&_nc_ht=video.fepa4-1.fna.fbcdn.net&_nc_ohc=deSk5bePyyMQ7kNvwH-P34U&efg=eyJ2ZW5jb2RlX3RhZyI6Inhwdl9wcm9ncmVzc2l2ZS5WSV9VU0VDQVNFX1BST0RVQ1RfVFlQRS4uQzMuNzIwLmRhc2hfaDI2NC1iYXNpYy1nZW4yXzcyMHAiLCJ4cHZfYXNzZXRfaWQiOjE3NjczMjU5OTEwNjc5ODUsImFzc2V0X2FnZV9kYXlzIjoxNDQsInZpX3VzZWNhc2VfaWQiOjEwMTM5LCJkdXJhdGlvbl9zIjoxMywidXJsZ2VuX3NvdXJjZSI6Ind3dyJ9&ccb=17-1&vs=b3b97e222d8b8df&_nc_vs=HBksFQIYRWZiX2VwaGVtZXJhbC85MzRFODdGRjU0RkQ5MjExM0E3OUIxMjc2MzM5ODc4MF9tdF8xX3ZpZGVvX2Rhc2hpbml0Lm1wNBUAAsgBEgAVAhhAZmJfcGVybWFuZW50L0VENEU3RTA4RThBRDQzOERFRjkwMzc4MDNDM0ZCOEE2X2F1ZGlvX2Rhc2hpbml0Lm1wNBUCAsgBEgAoABgAGwOIB3VzZV9vaWwBMRJwcm9ncmVzc2l2ZV9yZWNpcGUBMRJjb3B5X3NhbXBsZV9ncm91cHMBMRUAACaihbPe9NejBhUCKAJDMywXQCuIMSbpeNUYGWRhc2hfaDI2NC1iYXNpYy1nZW4yXzcyMHARAHUAZbaeAQA&_nc_gid=uTmfQYwtAmqAOYeVwkfImg&_nc_map=urlgen_bucketless&_nc_zt=28&_nc_enc=U1pBbGXs8yVg4pL_usmkxmlFVdSWmQ5BkrbdvVVboDs0hYkcqnSw6zE4i9CkAW_E3N9wQrXMH2fLUWDZerxOVFbmY8mCkiOcFr4NyBjcR_Yhm8vnswAyJ3Svjdc&oh=00_AQWOMcYzl4WZylBKc751obpt-X0C9Ax2XMZ2_ZZqPhL9gA&oe=6B25FE0E",
+    "https://scontent.faep31-1.fna.fbcdn.net/v/t39.35426-6/752668081_37098391279808059_4144649482561353780_n.jpg?_nc_cat=105&_nc_map=urlgen_bucketless&ccb=1-7&_nc_sid=c53f8f&_nc_ohc=JeJicIHlufIQ7kNvwFUZ8tG&_nc_oc=AdpDAJKw75GlVMbRl8eIk81Z3nm5QFhCdmDwP8Xy69XHWA7s6Hpp5TW9xGdgpdsDDAG9ix366QsAYbPJXGb2CQWH&_nc_zt=14&_nc_ht=scontent.faep31-1.fna&_nc_gid=uTmfQYwtAmqAOYeVwkfImg&_nc_ss=7a389&oh=00_AQWlbM15YQsuYzBcqRaaFwFe1e343grkZ7aRZjwM55XrCA&oe=6B26096D"
+   ],
+   "first_shown": "2026-07-23",
+   "last_shown": "2026-12-14",
+   "placements": [
+    "FACEBOOK",
+    "INSTAGRAM",
+    "AUDIENCE_NETWORK",
+    "MESSENGER",
+    "THREADS"
+   ],
+   "country": "AR",
+   "reach": null,
+   "active": true,
+   "format": "DCO",
+   "library_url": "https://www.facebook.com/ads/library/?id=2246458959439143"
+  },
+  {
+   "platform": "meta",
+   "advertiser": "PedidosYa",
+   "advertiser_id": "122623507778526",
+   "ad_id": "995844546256565",
+   "text": "Mitad de precio. Doble felicidad 🍦\n1 kg de helado Grido con 50% OFF + envío gratis.",
+   "title": "Pedí lo que quieras",
+   "link": "http://play.google.com/store/apps/details?id=com.pedidosya",
+   "media_urls": [
+    "https://video.flpg4-1.fna.fbcdn.net/o1/v/t2/f2/m366/AQMWHQfgBStqYKUDOXC8eTaJKi3mUToGceDp1THXb3Y5nguaZwygnuAQ10Zd2opoBi_W6M4XgstUiKK6m36ZxnVT5zZwXxDhFPdHrl1sItR3OA.mp4?_nc_cat=104&_nc_oc=AdpZheCcRpOfQ4-W64_rlyu1gF_OCCtgF5932iW0m1QYND1-mzuWPMhAmmF3iCehnjcIGPXyOWcBfV_CZK8TCaxU&_nc_sid=b66105&_nc_ht=video.flpg4-1.fna.fbcdn.net&_nc_ohc=5hO4bC0Hg-MQ7kNvwETgPM5&efg=eyJ2ZW5jb2RlX3RhZyI6Inhwdl9wcm9ncmVzc2l2ZS5WSV9VU0VDQVNFX1BST0RVQ1RfVFlQRS4uQzMuNzIwLmRhc2hfaDI2NC1iYXNpYy1nZW4yXzcyMHAiLCJ4cHZfYXNzZXRfaWQiOjE0MTE3NDUzODM0NTQzMjQsImFzc2V0X2FnZV9kYXlzIjoyNzgsInZpX3VzZWNhc2VfaWQiOjEwMTM5LCJkdXJhdGlvbl9zIjoxNSwidXJsZ2VuX3NvdXJjZSI6Ind3dyJ9&ccb=17-1&vs=2fe987a840e4da4a&_nc_vs=HBksFQIYRWZiX2VwaGVtZXJhbC83NTQyQkY1MDkwMzdCRjBDQkM3NkEyNjhGNzE3ODE4RF9tdF8xX3ZpZGVvX2Rhc2hpbml0Lm1wNBUAAsgBEgAVAhhAZmJfcGVybWFuZW50L0YyNEMxNkVDMTJDNzc0OTExMTY4RjE3RjZEQUJGOTgyX2F1ZGlvX2Rhc2hpbml0Lm1wNBUCAsgBEgAoABgAGwOIB3VzZV9vaWwBMRJwcm9ncmVzc2l2ZV9yZWNpcGUBMRJjb3B5X3NhbXBsZV9ncm91cHMBMRUAACbo2cDhsv6BBRUCKAJDMywXQC_MzMzMzM0YGWRhc2hfaDI2NC1iYXNpYy1nZW4yXzcyMHARAHUAZbaeAQA&_nc_gid=uTmfQYwtAmqAOYeVwkfImg&_nc_map=urlgen_bucketless&_nc_zt=28&_nc_enc=U4Xz_G2SsWDPJxB6NGEZ1lOVDGX0NILz7E2p5iczCLbF-7sclk3QnS608CcIbTvO4SLzB0U4xrRp6G7pXMEQsRPf4QKXv2icTzC3Oat_tm4O_IXp_Rw0McSIzEE&oh=00_AQWVBtmI2BPG5befpkA8kG3SAMmJFXbCq-IhEtf2CEaz4w&oe=6B25E670",
+    "https://scontent.fepa4-1.fna.fbcdn.net/v/t39.35426-6/700143967_2089037768321951_1134804408196714638_n.jpg?_nc_cat=104&_nc_map=urlgen_bucketless&ccb=1-7&_nc_sid=c53f8f&_nc_ohc=cpG9IIbIm-AQ7kNvwEEyb8M&_nc_oc=AdpZGiEB5I7U5Pqzs-frD2QSl4o4FxnSdSAn0h3LpXIe-nlvvCqIJZvd8JrcYzT7j6Sk0C6m_yCJSShQ-ZR2EJXM&_nc_zt=14&_nc_ht=scontent.fepa4-1.fna&_nc_gid=uTmfQYwtAmqAOYeVwkfImg&_nc_ss=7a389&oh=00_AQXMzndhTg7ZpxGWLRoQOYSm4L6Im_tGNq5nG4QaOXEUDA&oe=6B25F443",
+    "https://video.faep33-1.fna.fbcdn.net/o1/v/t2/f2/m366/AQO6ONgssSUVA-kHp9quNzBCMLd_99WZhoQG-j8ct8cty8thk6Aq7Grx6G6LJAvXyz5TfnEDHmo0rv8OZFePaGakq6CzWkzXgeKlwFTZyKvm-A.mp4?_nc_cat=109&_nc_oc=Adoznkz_QcUG_19dF_OPE-mGVJxqi8nMLtFLbxKR7iUHdB4v4m-wsyGAr9_VyuCPuSm2bGKb6K1NiiNC6NZWodUX&_nc_sid=b66105&_nc_ht=video.faep33-1.fna.fbcdn.net&_nc_ohc=N_ZbQJnKGmIQ7kNvwH3ktNj&efg=eyJ2ZW5jb2RlX3RhZyI6Inhwdl9wcm9ncmVzc2l2ZS5WSV9VU0VDQVNFX1BST0RVQ1RfVFlQRS4uQzMuNzIwLmRhc2hfaDI2NC1iYXNpYy1nZW4yXzcyMHAiLCJ4cHZfYXNzZXRfaWQiOjQxNDM4NTgwNDkwNzk5MTgsImFzc2V0X2FnZV9kYXlzIjoyNzgsInZpX3VzZWNhc2VfaWQiOjEwMTM5LCJkdXJhdGlvbl9zIjoxNSwidXJsZ2VuX3NvdXJjZSI6Ind3dyJ9&ccb=17-1&vs=af5d3a5282a6d7b9&_nc_vs=HBksFQIYRWZiX2VwaGVtZXJhbC81RjQ1MTZFMTYyNzYwOTgxMEEyMDA3M0Q5NUUzMzRCRl9tdF8xX3ZpZGVvX2Rhc2hpbml0Lm1wNBUAAsgBEgAVAhhAZmJfcGVybWFuZW50LzJDNDZFNUQ2QTFEMTMzM0IyRTZFODdDNzg1REYzNkI1X2F1ZGlvX2Rhc2hpbml0Lm1wNBUCAsgBEgAoABgAGwOIB3VzZV9vaWwBMRJwcm9ncmVzc2l2ZV9yZWNpcGUBMRJjb3B5X3NhbXBsZV9ncm91cHMBMRUAACbc6Z6wpLTcDhUCKAJDMywXQC_MzMzMzM0YGWRhc2hfaDI2NC1iYXNpYy1nZW4yXzcyMHARAHUAZbaeAQA&_nc_gid=uTmfQYwtAmqAOYeVwkfImg&_nc_map=urlgen_bucketless&_nc_zt=28&_nc_enc=U8yR7bbeZy68EsCTm3rGNteZGVyJEsqA1yixEEjuoRUXUw7fJQFx6uPJ649ihoq6B2t6LIejyschGOyulh-MKvlMSBr4pxjiWpO3ueaZZZmm9vc0sfrwY22DC1U&oh=00_AQW26HXsXi_T26rrkpAyjmfxdeDvJi5xP5rf8iikATO4eg&oe=6B25F13B",
+    "https://scontent.fepa4-1.fna.fbcdn.net/v/t39.35426-6/700129853_1235547085139902_3191028062671691483_n.jpg?_nc_cat=100&_nc_map=urlgen_bucketless&ccb=1-7&_nc_sid=c53f8f&_nc_ohc=-HwFEO-BobMQ7kNvwFTOPGA&_nc_oc=AdotHa9pFQ-tEceEwctONnXA9Rl365rub8oAgVDaUmjZEi3ZhRPAIlURoZvQmrxjj1FDxCiQaMaiPHI2J5wdx5-p&_nc_zt=14&_nc_ht=scontent.fepa4-1.fna&_nc_gid=uTmfQYwtAmqAOYeVwkfImg&_nc_ss=7a389&oh=00_AQXNG1r7YkUNnURAiuZOkwC10c58sKCyAUCNExFH00DYMg&oe=6B25FA28"
+   ],
+   "first_shown": "2026-05-13",
+   "last_shown": "2026-12-14",
+   "placements": [
+    "FACEBOOK",
+    "INSTAGRAM",
+    "AUDIENCE_NETWORK",
+    "MESSENGER",
+    "THREADS"
+   ],
+   "country": "AR",
+   "reach": null,
+   "active": true,
+   "format": "DCO",
+   "library_url": "https://www.facebook.com/ads/library/?id=995844546256565"
+  },
+  {
+   "platform": "meta",
+   "advertiser": "PedidosYa",
+   "advertiser_id": "122623507778526",
+   "ad_id": "1449981846442897",
+   "text": "Mitad de precio. Doble felicidad 🍦\n1 kg de helado Grido con 50% OFF + envío gratis.",
+   "title": "Pedí lo que quieras",
+   "link": "http://play.google.com/store/apps/details?id=com.pedidosya",
+   "media_urls": [
+    "https://video.faep33-1.fna.fbcdn.net/o1/v/t2/f2/m366/AQNWVZkVDECGaQY_cmOT-07qVxdzRtjWjo7Zp4Yq8nlwctrjjSm5n6H-0uCjMVHWLeqeHlniWOXQyFUPBZo5bap0i2YA8vKDsjRsmye3Z4YlIA.mp4?_nc_cat=101&_nc_oc=Adrn_o4Trqc2JWLARh_FUQFVjP7nTqBJLOhJ3wwJflKUqHob7E-TS6BpDeMu8ZEUVil2jJfs0WLck-DoEJU1IZ6B&_nc_sid=b66105&_nc_ht=video.faep33-1.fna.fbcdn.net&_nc_ohc=m9mYWaV4NkcQ7kNvwHRuZlj&efg=eyJ2ZW5jb2RlX3RhZyI6Inhwdl9wcm9ncmVzc2l2ZS5WSV9VU0VDQVNFX1BST0RVQ1RfVFlQRS4uQzMuNzIwLmRhc2hfaDI2NC1iYXNpYy1nZW4yXzcyMHAiLCJ4cHZfYXNzZXRfaWQiOjEzNjExNjA3OTUyNzI5NDIsImFzc2V0X2FnZV9kYXlzIjozNDMsInZpX3VzZWNhc2VfaWQiOjEwMTM5LCJkdXJhdGlvbl9zIjoyNCwidXJsZ2VuX3NvdXJjZSI6Ind3dyJ9&ccb=17-1&vs=b6d5510c5a4e6fc9&_nc_vs=HBksFQIYRWZiX2VwaGVtZXJhbC81NzRERDM3NjAwRTk3QURFNkMxRDkxQjVCMkYyNDQ5MV9tdF8xX3ZpZGVvX2Rhc2hpbml0Lm1wNBUAAsgBEgAVAhhAZmJfcGVybWFuZW50L0UxNEMyMEU0MkQwM0I2ODFFNERBRTc0REQ3NTE0NEIzX2F1ZGlvX2Rhc2hpbml0Lm1wNBUCAsgBEgAoABgAGwOIB3VzZV9vaWwBMRJwcm9ncmVzc2l2ZV9yZWNpcGUBMRJjb3B5X3NhbXBsZV9ncm91cHMBMRUAACbc2_ma_v3qBBUCKAJDMywXQDhu2RaHKwIYGWRhc2hfaDI2NC1iYXNpYy1nZW4yXzcyMHARAHUAZbaeAQA&_nc_gid=uTmfQYwtAmqAOYeVwkfImg&_nc_map=urlgen_bucketless&_nc_zt=28&_nc_enc=U9XvuO9o0v_TbUhuimEZsEbrGGL3GMJfhUNdTyk5bVFCUlyJh7hRtVvk3w8Z54eZ_-HhzWO9Oi25jsLUyj0Qa3Sd1d3kO9yL_P8wo5ypYIlswqf4gElLE2kvtN4&oh=00_AQWEGI3AHoakayaRapudOxaX1Ozauz0-iAsQIospcHKpng&oe=6B26002F",
+    "https://scontent.fepa5-1.fna.fbcdn.net/v/t39.35426-6/698239125_1619334769173365_6815542868097655743_n.jpg?_nc_cat=103&_nc_map=urlgen_bucketless&ccb=1-7&_nc_sid=c53f8f&_nc_ohc=GeS3dK4Pm6EQ7kNvwHukJ7x&_nc_oc=AdqA8qAEbOenjZJNDKIXlnGBidtNZZGz4zLQj7MJsiApuJX-VPuH65xJedqZbYKn3rIAotQSynouG5uKGAmlfmlb&_nc_zt=14&_nc_ht=scontent.fepa5-1.fna&_nc_gid=uTmfQYwtAmqAOYeVwkfImg&_nc_ss=7a389&oh=00_AQVnt1YkWWVCjHwmdJce-gyY6h-LJAv2N1_V2AumQJj2Gg&oe=6B25E304",
+    "https://video.faep33-1.fna.fbcdn.net/o1/v/t2/f2/m366/AQOO8W1FSqh_yTBuSaddwjPK4-k8Voo86VceOCWSX3c4iRT_98DxbmiuYEmV1rewK_K5wZfwAnD53bcKKhVZPnPww2u6xQSnhxkpxzKF_uNNRw.mp4?_nc_cat=111&_nc_oc=AdrAsRegmaTMazAXdMT8IR0s5BVDrG-HchHX_rEXan0J6EOX69bzl_a-IjTm7MImGh5r1_GAn59wDBolKiJjpoGh&_nc_sid=b66105&_nc_ht=video.faep33-1.fna.fbcdn.net&_nc_ohc=0Dzlgzgzx6YQ7kNvwErycMK&efg=eyJ2ZW5jb2RlX3RhZyI6Inhwdl9wcm9ncmVzc2l2ZS5WSV9VU0VDQVNFX1BST0RVQ1RfVFlQRS4uQzMuNzIwLmRhc2hfaDI2NC1iYXNpYy1nZW4yXzcyMHAiLCJ4cHZfYXNzZXRfaWQiOjEzMDA3MjEyNTE5MjMyMDksImFzc2V0X2FnZV9kYXlzIjoyOTgsInZpX3VzZWNhc2VfaWQiOjEwMTM5LCJkdXJhdGlvbl9zIjoyNCwidXJsZ2VuX3NvdXJjZSI6Ind3dyJ9&ccb=17-1&vs=58bfb3a78df2fc8&_nc_vs=HBksFQIYRWZiX2VwaGVtZXJhbC8wNjQ5ODI0QTE1RDE3Qjg5NDAzMTNFM0M4RTA3OEM4NF9tdF8xX3ZpZGVvX2Rhc2hpbml0Lm1wNBUAAsgBEgAVAhhAZmJfcGVybWFuZW50L0UxNDFBNzAyNzUyNjdDN0MzOURCQzdBQzM1QzMxNzkyX2F1ZGlvX2Rhc2hpbml0Lm1wNBUCAsgBEgAoABgAGwOIB3VzZV9vaWwBMRJwcm9ncmVzc2l2ZV9yZWNpcGUBMRJjb3B5X3NhbXBsZV9ncm91cHMBMRUAACaS1OHC-L_PBBUCKAJDMywXQDhu2RaHKwIYGWRhc2hfaDI2NC1iYXNpYy1nZW4yXzcyMHARAHUAZbaeAQA&_nc_gid=uTmfQYwtAmqAOYeVwkfImg&_nc_map=urlgen_bucketless&_nc_zt=28&_nc_enc=UxrSGVrCoOF9tZitlMBnmLIjpsumU0WHToQ_-4QVxrIQM9hBwGawswEJNM4qeersgEzPvKslHh0_9_uwzyJ7ZlLeLLxi0NoJ7KX84POMe4jRXBOIerYIfVQkpe0&oh=00_AQVSlj5gb8NsxC2s4SpOQ3tr1rDAG1bV6qoJ0fKyo6vKag&oe=6B2605C9",
+    "https://scontent.faep31-1.fna.fbcdn.net/v/t39.35426-6/694459431_27197082219910360_2577775619993683794_n.jpg?_nc_cat=109&_nc_map=urlgen_bucketless&ccb=1-7&_nc_sid=c53f8f&_nc_ohc=-hcRbdH-d8QQ7kNvwEtR-R2&_nc_oc=AdoUt2-GZ6oNU1ML2tzeIVAk6PuR3-ju8a6z_5ziYp57Fu-Cs7uBPRHTtMCQbyF2RkoLvySN-0HrrIvLCkZ4zvz6&_nc_zt=14&_nc_ht=scontent.faep31-1.fna&_nc_gid=uTmfQYwtAmqAOYeVwkfImg&_nc_ss=7a389&oh=00_AQWTok4dDfEYckxc8PG4VmH26DWsz7nMUFWibQygsh8JKQ&oe=6B25FFFB"
+   ],
+   "first_shown": "2026-05-13",
+   "last_shown": "2026-12-14",
+   "placements": [
+    "FACEBOOK",
+    "INSTAGRAM",
+    "AUDIENCE_NETWORK",
+    "MESSENGER",
+    "THREADS"
+   ],
+   "country": "AR",
+   "reach": null,
+   "active": true,
+   "format": "DCO",
+   "library_url": "https://www.facebook.com/ads/library/?id=1449981846442897"
+  },
+  {
+   "platform": "meta",
+   "advertiser": "PedidosYa",
+   "advertiser_id": "122623507778526",
+   "ad_id": "1663581134790534",
+   "text": "Mitad de precio. Doble felicidad 🍦\n1 kg de helado Grido con 50% OFF + envío gratis.",
+   "title": "Pedí lo que quieras",
+   "link": "http://play.google.com/store/apps/details?id=com.pedidosya",
+   "media_urls": [
+    "https://video.faep33-1.fna.fbcdn.net/o1/v/t2/f2/m366/AQNWVZkVDECGaQY_cmOT-07qVxdzRtjWjo7Zp4Yq8nlwctrjjSm5n6H-0uCjMVHWLeqeHlniWOXQyFUPBZo5bap0i2YA8vKDsjRsmye3Z4YlIA.mp4?_nc_cat=101&_nc_oc=Adrn_o4Trqc2JWLARh_FUQFVjP7nTqBJLOhJ3wwJflKUqHob7E-TS6BpDeMu8ZEUVil2jJfs0WLck-DoEJU1IZ6B&_nc_sid=b66105&_nc_ht=video.faep33-1.fna.fbcdn.net&_nc_ohc=m9mYWaV4NkcQ7kNvwHRuZlj&efg=eyJ2ZW5jb2RlX3RhZyI6Inhwdl9wcm9ncmVzc2l2ZS5WSV9VU0VDQVNFX1BST0RVQ1RfVFlQRS4uQzMuNzIwLmRhc2hfaDI2NC1iYXNpYy1nZW4yXzcyMHAiLCJ4cHZfYXNzZXRfaWQiOjEzNjExNjA3OTUyNzI5NDIsImFzc2V0X2FnZV9kYXlzIjozNDMsInZpX3VzZWNhc2VfaWQiOjEwMTM5LCJkdXJhdGlvbl9zIjoyNCwidXJsZ2VuX3NvdXJjZSI6Ind3dyJ9&ccb=17-1&vs=b6d5510c5a4e6fc9&_nc_vs=HBksFQIYRWZiX2VwaGVtZXJhbC81NzRERDM3NjAwRTk3QURFNkMxRDkxQjVCMkYyNDQ5MV9tdF8xX3ZpZGVvX2Rhc2hpbml0Lm1wNBUAAsgBEgAVAhhAZmJfcGVybWFuZW50L0UxNEMyMEU0MkQwM0I2ODFFNERBRTc0REQ3NTE0NEIzX2F1ZGlvX2Rhc2hpbml0Lm1wNBUCAsgBEgAoABgAGwOIB3VzZV9vaWwBMRJwcm9ncmVzc2l2ZV9yZWNpcGUBMRJjb3B5X3NhbXBsZV9ncm91cHMBMRUAACbc2_ma_v3qBBUCKAJDMywXQDhu2RaHKwIYGWRhc2hfaDI2NC1iYXNpYy1nZW4yXzcyMHARAHUAZbaeAQA&_nc_gid=uTmfQYwtAmqAOYeVwkfImg&_nc_map=urlgen_bucketless&_nc_zt=28&_nc_enc=U_1I2e921T_a3RMKQyC5hjYdQ68Zt9UO6L9Vfkr2E2Fm5-uw00040P1NQUADqyjykYMv4ro49o56VilJvK6sShImz-JgGHk8HrTw4AFeMBqmJjm3Avp7JN__N3k&oh=00_AQUqxPkDV56bIvBIQZQdHK-_TgXRIYTYH2jWFLDTe26lEw&oe=6B26002F",
+    "https://scontent.faep31-1.fna.fbcdn.net/v/t39.35426-6/698381555_967585865981687_7658259917728131671_n.jpg?_nc_cat=107&_nc_map=urlgen_bucketless&ccb=1-7&_nc_sid=c53f8f&_nc_ohc=AxuuJ6ZEdzgQ7kNvwEpQtLY&_nc_oc=AdpgW34Pr9LbhbtJ4FxQDz0mmuchZiSeu4rEQRQuE8yb8v0U6QiDfU0QMcCCQ3A7ZFAH3FvPfsNyyBXeqQYQW8Sk&_nc_zt=14&_nc_ht=scontent.faep31-1.fna&_nc_gid=uTmfQYwtAmqAOYeVwkfImg&_nc_ss=7a389&oh=00_AQUhkdiVdnecPeQYc2LUwWnKdwGLFx3SxCGu4LIzO1EnAg&oe=6B260BF9",
+    "https://video.faep33-1.fna.fbcdn.net/o1/v/t2/f2/m366/AQNWVZkVDECGaQY_cmOT-07qVxdzRtjWjo7Zp4Yq8nlwctrjjSm5n6H-0uCjMVHWLeqeHlniWOXQyFUPBZo5bap0i2YA8vKDsjRsmye3Z4YlIA.mp4?_nc_cat=101&_nc_oc=Adrn_o4Trqc2JWLARh_FUQFVjP7nTqBJLOhJ3wwJflKUqHob7E-TS6BpDeMu8ZEUVil2jJfs0WLck-DoEJU1IZ6B&_nc_sid=b66105&_nc_ht=video.faep33-1.fna.fbcdn.net&_nc_ohc=m9mYWaV4NkcQ7kNvwHRuZlj&efg=eyJ2ZW5jb2RlX3RhZyI6Inhwdl9wcm9ncmVzc2l2ZS5WSV9VU0VDQVNFX1BST0RVQ1RfVFlQRS4uQzMuNzIwLmRhc2hfaDI2NC1iYXNpYy1nZW4yXzcyMHAiLCJ4cHZfYXNzZXRfaWQiOjEzNjExNjA3OTUyNzI5NDIsImFzc2V0X2FnZV9kYXlzIjozNDMsInZpX3VzZWNhc2VfaWQiOjEwMTM5LCJkdXJhdGlvbl9zIjoyNCwidXJsZ2VuX3NvdXJjZSI6Ind3dyJ9&ccb=17-1&vs=b6d5510c5a4e6fc9&_nc_vs=HBksFQIYRWZiX2VwaGVtZXJhbC81NzRERDM3NjAwRTk3QURFNkMxRDkxQjVCMkYyNDQ5MV9tdF8xX3ZpZGVvX2Rhc2hpbml0Lm1wNBUAAsgBEgAVAhhAZmJfcGVybWFuZW50L0UxNEMyMEU0MkQwM0I2ODFFNERBRTc0REQ3NTE0NEIzX2F1ZGlvX2Rhc2hpbml0Lm1wNBUCAsgBEgAoABgAGwOIB3VzZV9vaWwBMRJwcm9ncmVzc2l2ZV9yZWNpcGUBMRJjb3B5X3NhbXBsZV9ncm91cHMBMRUAACbc2_ma_v3qBBUCKAJDMywXQDhu2RaHKwIYGWRhc2hfaDI2NC1iYXNpYy1nZW4yXzcyMHARAHUAZbaeAQA&_nc_gid=uTmfQYwtAmqAOYeVwkfImg&_nc_map=urlgen_bucketless&_nc_zt=28&_nc_enc=U5C0H3KkuqS5xNkuKhHdr3yGMzBiNdJlaG8Nxzp969EBYQep2C9gmGjolc6kO2Dz2ZB8FKDjbpHxSHFD9AICvDvqyL_zhelf6iNhQpdwhaI_8x5gnFLi39g_5u8&oh=00_AQWoKUJCZXaNODPPLtYnRq8Y_faTh_BcZ1SiegCQcOA9Kw&oe=6B26002F",
+    "https://scontent.faep33-1.fna.fbcdn.net/v/t39.35426-6/698190228_1657792702195291_7277889895325542769_n.jpg?_nc_cat=103&_nc_map=urlgen_bucketless&ccb=1-7&_nc_sid=c53f8f&_nc_ohc=dYDaPFiBNU0Q7kNvwGQbiYc&_nc_oc=AdpigtVaOV4wABb-tQ9qOmGXOIvHRLZf05X69jGO_UUxfOobn2ZFAIjn-KhtEnkkdYpfJYgUogR7hSfcolxxWa_A&_nc_zt=14&_nc_ht=scontent.faep33-1.fna&_nc_gid=uTmfQYwtAmqAOYeVwkfImg&_nc_ss=7a389&oh=00_AQWcMENJuBPHgv12iqrtixipGvmEN0B0b8ayXWyXQgEbcQ&oe=6B25F87F"
+   ],
+   "first_shown": "2026-05-13",
+   "last_shown": "2026-12-14",
+   "placements": [
+    "FACEBOOK",
+    "INSTAGRAM",
+    "AUDIENCE_NETWORK",
+    "MESSENGER",
+    "THREADS"
+   ],
+   "country": "AR",
+   "reach": null,
+   "active": true,
+   "format": "DCO",
+   "library_url": "https://www.facebook.com/ads/library/?id=1663581134790534"
+  },
+  {
+   "platform": "meta",
+   "advertiser": "PedidosYa",
+   "advertiser_id": "122623507778526",
+   "ad_id": "1757946442102793",
+   "text": "Descargá PedidosYa y obtené estas promociones exclusiva para vos",
+   "title": "Usá tu cupón y pedí ya",
+   "link": "https://www.pedidosya.com.ar/restaurantes/lanus/grido-helados-4489-escalada-menu",
+   "media_urls": [
+    "https://scontent.faep31-1.fna.fbcdn.net/v/t39.35426-6/863844190_1746725846627270_6115358109560810234_n.jpg?stp=dst-jpg_s600x600_tt6&_nc_cat=100&_nc_map=urlgen_bucketless&ccb=1-7&_nc_sid=c53f8f&_nc_ohc=yrRakYpsFvwQ7kNvwEXdLux&_nc_oc=AdrLyucagtN2Y630ixLr5ToU2Pcz1qQ8jr8zLcNzl_imhKnCijCNJyyWWix4Ut2t9A2KDcjVwLFOJviD1Ol0Tz_S&_nc_zt=14&_nc_ht=scontent.faep31-1.fna&_nc_gid=uTmfQYwtAmqAOYeVwkfImg&_nc_ss=7a389&oh=00_AQXzNxayBaZA5VsYLW7toedlrIz5Q6fHLizRPgQca5Jygg&oe=6B25EF0D",
+    "https://scontent.fepa4-1.fna.fbcdn.net/v/t39.35426-6/863867535_1126047730143809_598884089347692786_n.jpg?stp=dst-jpg_s600x600_tt6&_nc_cat=102&_nc_map=urlgen_bucketless&ccb=1-7&_nc_sid=c53f8f&_nc_ohc=19UWEsDsAygQ7kNvwFeT0Ww&_nc_oc=AdpCWBDLzoTR2454UYI5GI078itOLqNUQbAMfOdoeRjFcwsaZcCS5ODELDgFPTCQYaLHQDpXqDk-kVebleS4a6N7&_nc_zt=14&_nc_ht=scontent.fepa4-1.fna&_nc_gid=uTmfQYwtAmqAOYeVwkfImg&_nc_ss=7a389&oh=00_AQVXXAkOAopffOIRaLJg-1Y2Wi8eAEjMSur-NhulNE0NFg&oe=6B260C09",
+    "https://scontent.faep31-1.fna.fbcdn.net/v/t39.35426-6/865631232_1117234210714869_1214002883409954906_n.jpg?stp=dst-jpg_s600x600_tt6&_nc_cat=103&_nc_map=urlgen_bucketless&ccb=1-7&_nc_sid=c53f8f&_nc_ohc=E9_cdoRiSn4Q7kNvwHf7clr&_nc_oc=AdorHVYMFxAIpDNN8b7ZselamFY7qaq7JU1Ew0ZYmsMVfel1oeysWHsN-wisvfOEMJKNH7XkDzghm5O0AL_yFL3u&_nc_zt=14&_nc_ht=scontent.faep31-1.fna&_nc_gid=uTmfQYwtAmqAOYeVwkfImg&_nc_ss=7a389&oh=00_AQUEZDc4YGuq12dk5ee8GA5bpUY_UMtfHfws9_coIx97sA&oe=6B25F62F",
+    "https://scontent.fepa4-1.fna.fbcdn.net/v/t39.35426-6/865742650_1519585383551837_4144628029788581913_n.jpg?stp=dst-jpg_s600x600_tt6&_nc_cat=109&_nc_map=urlgen_bucketless&ccb=1-7&_nc_sid=c53f8f&_nc_ohc=7JjOu4Fi3qYQ7kNvwEf0O5D&_nc_oc=AdpKurtMH9Xgwebkz3WGLMAi0xO2d3J5Vt_kB3Fpxnzt5uu3Om3yBDHefKSmccHI1pjg2o8CYif56EgBfwoi_zsf&_nc_zt=14&_nc_ht=scontent.fepa4-1.fna&_nc_gid=uTmfQYwtAmqAOYeVwkfImg&_nc_ss=7a389&oh=00_AQUS9tljJRZUtnovHiueyUd1mvxi37IrsxyG9aArS6CFfQ&oe=6B25FC94",
+    "https://scontent.fepa4-1.fna.fbcdn.net/v/t39.35426-6/866786907_2369376470545294_2350647237759941229_n.jpg?stp=dst-jpg_s600x600_tt6&_nc_cat=106&_nc_map=urlgen_bucketless&ccb=1-7&_nc_sid=c53f8f&_nc_ohc=UHZQcUei4ZQQ7kNvwGuhJy-&_nc_oc=AdpWr96sLCNjUHI9pfPgwJf23EnvQDUdbDIiwx5HClzbKmKN7Hdq_5wxjkmohFkJ3FeBX_CsDfPSIk85B5vT3w3V&_nc_zt=14&_nc_ht=scontent.fepa4-1.fna&_nc_gid=uTmfQYwtAmqAOYeVwkfImg&_nc_ss=7a389&oh=00_AQXV0fdmMbADBZ0DBwmxztNDmzxaiGPMkFcZAOQQX7Lfxg&oe=6B25F175",
+    "https://scontent.faep33-1.fna.fbcdn.net/v/t39.35426-6/863246195_1703869784639975_3717799244857941365_n.jpg?stp=dst-jpg_s600x600_tt6&_nc_cat=101&_nc_map=urlgen_bucketless&ccb=1-7&_nc_sid=c53f8f&_nc_ohc=PWnUelrf8s0Q7kNvwFCOegM&_nc_oc=Adqly5tlwOUZQ7Ab3wLD_sWbxR07eKztRj_KNDu6qV5iPnAZs-_VjVW2f79rfcEoO5MnvP1x01cmIDsAZPb8uCiP&_nc_zt=14&_nc_ht=scontent.faep33-1.fna&_nc_gid=uTmfQYwtAmqAOYeVwkfImg&_nc_ss=7a389&oh=00_AQUGdeUVUbFNaczMdxVr3hNe-Bf7Z9S4xkeJu7nOyTej4w&oe=6B25F278"
+   ],
+   "first_shown": "2026-10-27",
+   "last_shown": "2026-12-14",
+   "placements": [
+    "FACEBOOK",
+    "INSTAGRAM",
+    "AUDIENCE_NETWORK",
+    "MESSENGER"
+   ],
+   "country": "AR",
+   "reach": null,
+   "active": true,
+   "format": "DPA",
+   "library_url": "https://www.facebook.com/ads/library/?id=1757946442102793"
+  }
+ ],
+ "ok": true,
+ "seconds": 17.3,
+ "cmd": "ad-libraries ads meta PedidosYa --country AR --limit 5"
+}

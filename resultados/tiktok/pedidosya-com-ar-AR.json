@@ -1,0 +1,10 @@
+{
+ "platform": "tiktok",
+ "command": "ads",
+ "query": "pedidosya.com.ar",
+ "country": "AR",
+ "ok": false,
+ "error": "SourceError: Faltan TIKTOK_CLIENT_KEY / TIKTOK_CLIENT_SECRET de un cliente aprobado para la Commercial Content API",
+ "seconds": 0.0,
+ "cmd": "ad-libraries ads tiktok pedidosya.com.ar --country AR --limit 5"
+}

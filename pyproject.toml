@@ -1,0 +1,23 @@
+[project]
+name = "ad-libraries"
+version = "0.1.0"
+description = "Una sola interfaz para las bibliotecas de anuncios de Meta, Google, TikTok y Apple"
+requires-python = ">=3.10"
+dependencies = [
+    "requests>=2.31",
+    "meta-ads-collector @ git+https://github.com/mminoni/MetaAdsCollector@main",
+    "google-ads-transparency-mcp @ git+https://github.com/mminoni/google-ads-transparency-mcp@main",
+]
+
+[project.scripts]
+ad-libraries = "ad_libraries.cli:main"
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[tool.hatch.metadata]
+allow-direct-references = true
+
+[tool.hatch.build.targets.wheel]
+packages = ["ad_libraries"]

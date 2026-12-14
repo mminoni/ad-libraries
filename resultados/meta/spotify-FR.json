@@ -1,0 +1,393 @@
+{
+ "platform": "meta",
+ "command": "ads",
+ "query": "Spotify",
+ "country": "FR",
+ "advertisers": [
+  {
+   "platform": "meta",
+   "id": "6243987495",
+   "name": "Spotify",
+   "ad_count": 3,
+   "kind": "",
+   "note": "3 de 30 anuncios de la muestra en FR"
+  },
+  {
+   "platform": "meta",
+   "id": "244929708853349",
+   "name": "Spotify",
+   "ad_count": 0,
+   "kind": "",
+   "note": "typeahead; sin anuncios en la muestra"
+  },
+  {
+   "platform": "meta",
+   "id": "346864601836823",
+   "name": "My Spotify Glass FR",
+   "ad_count": 0,
+   "kind": "",
+   "note": "typeahead; sin anuncios en la muestra"
+  },
+  {
+   "platform": "meta",
+   "id": "261378092727",
+   "name": "Spotify",
+   "ad_count": 0,
+   "kind": "",
+   "note": "typeahead; sin anuncios en la muestra"
+  },
+  {
+   "platform": "meta",
+   "id": "521058277979486",
+   "name": "Spotify",
+   "ad_count": 0,
+   "kind": "",
+   "note": "typeahead; sin anuncios en la muestra"
+  },
+  {
+   "platform": "meta",
+   "id": "377716962315255",
+   "name": "Spotify",
+   "ad_count": 0,
+   "kind": "",
+   "note": "typeahead; sin anuncios en la muestra"
+  },
+  {
+   "platform": "meta",
+   "id": "431248533636138",
+   "name": "Spotify",
+   "ad_count": 0,
+   "kind": "",
+   "note": "typeahead; sin anuncios en la muestra"
+  },
+  {
+   "platform": "meta",
+   "id": "498082906898583",
+   "name": "Spotify",
+   "ad_count": 0,
+   "kind": "",
+   "note": "typeahead; sin anuncios en la muestra"
+  },
+  {
+   "platform": "meta",
+   "id": "105570301395744",
+   "name": "My Spotify Glass",
+   "ad_count": 0,
+   "kind": "",
+   "note": "typeahead; sin anuncios en la muestra"
+  },
+  {
+   "platform": "meta",
+   "id": "101367215220512",
+   "name": "My Spotify Plaque",
+   "ad_count": 0,
+   "kind": "",
+   "note": "typeahead; sin anuncios en la muestra"
+  },
+  {
+   "platform": "meta",
+   "id": "474008899132406",
+   "name": "Spotify Surfer",
+   "ad_count": 0,
+   "kind": "",
+   "note": "typeahead; sin anuncios en la muestra"
+  },
+  {
+   "platform": "meta",
+   "id": "546648732340372",
+   "name": "Spotify",
+   "ad_count": 0,
+   "kind": "",
+   "note": "typeahead; sin anuncios en la muestra"
+  },
+  {
+   "platform": "meta",
+   "id": "232941399913398",
+   "name": "Fanerise - Spotify Promotion",
+   "ad_count": 0,
+   "kind": "",
+   "note": "typeahead; sin anuncios en la muestra"
+  },
+  {
+   "platform": "meta",
+   "id": "104554671570863",
+   "name": "De Music / Spotify Playlists",
+   "ad_count": 0,
+   "kind": "",
+   "note": "typeahead; sin anuncios en la muestra"
+  },
+  {
+   "platform": "meta",
+   "id": "860309690696833",
+   "name": "Spotify",
+   "ad_count": 0,
+   "kind": "",
+   "note": "typeahead; sin anuncios en la muestra"
+  },
+  {
+   "platform": "meta",
+   "id": "498534346687323",
+   "name": "FigureO POD ",
+   "ad_count": 6,
+   "kind": "",
+   "note": "6 de 30 anuncios de la muestra en FR"
+  },
+  {
+   "platform": "meta",
+   "id": "101992631569787",
+   "name": "systemic.ent",
+   "ad_count": 3,
+   "kind": "",
+   "note": "3 de 30 anuncios de la muestra en FR"
+  },
+  {
+   "platform": "meta",
+   "id": "230557313470066",
+   "name": "Zen Members",
+   "ad_count": 3,
+   "kind": "",
+   "note": "3 de 30 anuncios de la muestra en FR"
+  },
+  {
+   "platform": "meta",
+   "id": "108824017345866",
+   "name": "Meta",
+   "ad_count": 2,
+   "kind": "",
+   "note": "2 de 30 anuncios de la muestra en FR"
+  },
+  {
+   "platform": "meta",
+   "id": "122099347490011828",
+   "name": "Akasha",
+   "ad_count": 2,
+   "kind": "",
+   "note": "2 de 30 anuncios de la muestra en FR"
+  },
+  {
+   "platform": "meta",
+   "id": "340373399593",
+   "name": "Topps",
+   "ad_count": 1,
+   "kind": "",
+   "note": "1 de 30 anuncios de la muestra en FR"
+  },
+  {
+   "platform": "meta",
+   "id": "115247588167490",
+   "name": "Speediance",
+   "ad_count": 1,
+   "kind": "",
+   "note": "1 de 30 anuncios de la muestra en FR"
+  },
+  {
+   "platform": "meta",
+   "id": "911902238895896",
+   "name": "Black 17",
+   "ad_count": 1,
+   "kind": "",
+   "note": "1 de 30 anuncios de la muestra en FR"
+  },
+  {
+   "platform": "meta",
+   "id": "141627992572943",
+   "name": "Budweiser",
+   "ad_count": 1,
+   "kind": "",
+   "note": "1 de 30 anuncios de la muestra en FR"
+  },
+  {
+   "platform": "meta",
+   "id": "704359436096128",
+   "name": "Emergent Labs",
+   "ad_count": 1,
+   "kind": "",
+   "note": "1 de 30 anuncios de la muestra en FR"
+  },
+  {
+   "platform": "meta",
+   "id": "170919696105065",
+   "name": "Life Is A Symphony",
+   "ad_count": 1,
+   "kind": "",
+   "note": "1 de 30 anuncios de la muestra en FR"
+  },
+  {
+   "platform": "meta",
+   "id": "320558524803991",
+   "name": "Valle Venia art & science",
+   "ad_count": 1,
+   "kind": "",
+   "note": "1 de 30 anuncios de la muestra en FR"
+  },
+  {
+   "platform": "meta",
+   "id": "371900296284315",
+   "name": "AIDAN",
+   "ad_count": 1,
+   "kind": "",
+   "note": "1 de 30 anuncios de la muestra en FR"
+  },
+  {
+   "platform": "meta",
+   "id": "1165720723283047",
+   "name": "Entity Music",
+   "ad_count": 1,
+   "kind": "",
+   "note": "1 de 30 anuncios de la muestra en FR"
+  },
+  {
+   "platform": "meta",
+   "id": "13848807575",
+   "name": "Razer",
+   "ad_count": 1,
+   "kind": "",
+   "note": "1 de 30 anuncios de la muestra en FR"
+  },
+  {
+   "platform": "meta",
+   "id": "103310418108722",
+   "name": "Cabin Fever Orchestra",
+   "ad_count": 1,
+   "kind": "",
+   "note": "1 de 30 anuncios de la muestra en FR"
+  }
+ ],
+ "advertiser": {
+  "platform": "meta",
+  "id": "6243987495",
+  "name": "Spotify",
+  "ad_count": 3,
+  "kind": "",
+  "note": "3 de 30 anuncios de la muestra en FR"
+ },
+ "ads": [
+  {
+   "platform": "meta",
+   "advertiser": "Spotify",
+   "advertiser_id": "6243987495",
+   "ad_id": "4349607505330371",
+   "text": "Vos titres préférés dans l'ordre de votre choix. Contrôlez la file d'attente avec Premium.",
+   "title": "Essayez 3 mois offerts",
+   "link": "https://www.spotify.com/premium/",
+   "media_urls": [
+    "https://scontent.fepa5-1.fna.fbcdn.net/v/t39.35426-6/912688056_2097082157617146_8061694071128759842_n.jpg?stp=dst-jpg_s600x600_tt6&_nc_cat=106&_nc_map=urlgen_bucketless&ccb=1-7&_nc_sid=c53f8f&_nc_ohc=m3S6tu7W1z8Q7kNvwHYe2yg&_nc_oc=AdqB74c0d5BeWsVkiePNeYgxvQV7yEtqZHTwWJpr6BwQV-51-mLkBKkv9TTSzjfxdWm35r7Qk0v5tGHM_OowR71G&_nc_zt=14&_nc_ht=scontent.fepa5-1.fna&_nc_gid=scJQI46LWDtLdZBAy0sKMA&_nc_ss=7a389&oh=00_AQWYPY52IZw7FB0qJ6BQC_dEzAoW2Fb8L-O2qaxQTxmvbA&oe=6B25F677",
+    "https://scontent.faep31-1.fna.fbcdn.net/v/t39.35426-6/912206661_1655078296116251_46922595934424464_n.jpg?stp=dst-jpg_s600x600_tt6&_nc_cat=102&_nc_map=urlgen_bucketless&ccb=1-7&_nc_sid=c53f8f&_nc_ohc=5EeDErlldJgQ7kNvwGqrZeU&_nc_oc=AdrdclTZkuDKegCdZ64CSGrlJ-ywBka1umS_DRf3VCJewRYqWYvZVfC3yHkoRhAoF1r4lw7HCA08uwV-CcoTY01v&_nc_zt=14&_nc_ht=scontent.faep31-1.fna&_nc_gid=scJQI46LWDtLdZBAy0sKMA&_nc_ss=7a389&oh=00_AQXlTMgdIP_roLWSBvdm8WAtjJxfb0TV6nU6O4JKh-BbKA&oe=6B260D58",
+    "https://scontent.fepa4-1.fna.fbcdn.net/v/t39.35426-6/915224181_1835639520817988_573034833705909520_n.jpg?stp=dst-jpg_s600x600_tt6&_nc_cat=102&_nc_map=urlgen_bucketless&ccb=1-7&_nc_sid=c53f8f&_nc_ohc=W4Ae2QY1yBYQ7kNvwG5qHe1&_nc_oc=Adpen3ONaJ6o-PEPb9ToJDaZzq6edb6vwiAhcmaSVK38cPK8OC5Jzj-HC3W3pTH5cOmdWg-kj33B4p4oQiNR14vY&_nc_zt=14&_nc_ht=scontent.fepa4-1.fna&_nc_gid=scJQI46LWDtLdZBAy0sKMA&_nc_ss=7a389&oh=00_AQUH1Yv42qqiRgps1OSG4ow1MoGpLgVCiKBqlF1It70zSg&oe=6B260E8D"
+   ],
+   "first_shown": "2026-11-18",
+   "last_shown": "2026-12-14",
+   "placements": [
+    "FACEBOOK",
+    "INSTAGRAM",
+    "WHATSAPP",
+    "THREADS"
+   ],
+   "country": "FR",
+   "reach": 2113155,
+   "active": true,
+   "format": "DCO",
+   "library_url": "https://www.facebook.com/ads/library/?id=4349607505330371"
+  },
+  {
+   "platform": "meta",
+   "advertiser": "Spotify",
+   "advertiser_id": "6243987495",
+   "ad_id": "867815362307637",
+   "text": " ",
+   "title": "Grow Your Audience with Spotify for Artists",
+   "link": "https://artists.spotify.com/new-releases?utm_campaign=paid-social_facebook_rtg_all-en_evergreen_crossdevice_cpc_new-release&utm_source=facebook&utm_medium=paid-social&utm_content=super-listeners-carousel-alt",
+   "media_urls": [
+    "https://scontent.fepa4-1.fna.fbcdn.net/v/t39.35426-6/597370675_876825484906245_2146859791882063024_n.jpg?stp=dst-jpg_s600x600_tt6&_nc_cat=104&_nc_map=urlgen_bucketless&ccb=1-7&_nc_sid=c53f8f&_nc_ohc=n50-CFz_CoMQ7kNvwGF2LVG&_nc_oc=Ado3RHul6ov-EvocfxPDWYRtfmPKluzL6-Pc-aYWQy1xyc9Ou5doTaFLh7J6zj0tFQ4gOrk383lh_wPYhDmRQ7Fs&_nc_zt=14&_nc_ht=scontent.fepa4-1.fna&_nc_gid=scJQI46LWDtLdZBAy0sKMA&_nc_ss=7a389&oh=00_AQXaZD4gZMNLJ_O375m3c3-K_dTzyYMm7Ivy4c5jyx42GQ&oe=6B260D34",
+    "https://scontent.faep31-1.fna.fbcdn.net/v/t39.35426-6/596499734_871104462141451_7489640393752576892_n.jpg?stp=dst-jpg_s600x600_tt6&_nc_cat=111&_nc_map=urlgen_bucketless&ccb=1-7&_nc_sid=c53f8f&_nc_ohc=fExYXXFNsFoQ7kNvwHJI7e_&_nc_oc=AdoTV75RzNGeT75rdKQKHyGTNI-29VBJ3FSD3GAI88AMCZl14g_h_hDJ9zlkfHN6MbgL3OXLEkMf1-gagg2x_RwW&_nc_zt=14&_nc_ht=scontent.faep31-1.fna&_nc_gid=scJQI46LWDtLdZBAy0sKMA&_nc_ss=7a389&oh=00_AQWSt1dNp75iJcQbh2D7p_z1ExQaXvvGoOlKS0He8AuomQ&oe=6B25ECA2",
+    "https://scontent.faep31-1.fna.fbcdn.net/v/t39.35426-6/595246006_1611439006504622_3892563656013474881_n.jpg?stp=dst-jpg_s600x600_tt6&_nc_cat=105&_nc_map=urlgen_bucketless&ccb=1-7&_nc_sid=c53f8f&_nc_ohc=iRKgD6peHUAQ7kNvwFEaHVu&_nc_oc=Adr7zO_1C4gNl_qRByUuVJ9D7yWoePvUVI8GEj6As7y7cWEQmyKPnOT4Ayyen7vkrhfCMMmHSzxhZL_Klr8H6Z6s&_nc_zt=14&_nc_ht=scontent.faep31-1.fna&_nc_gid=scJQI46LWDtLdZBAy0sKMA&_nc_ss=7a389&oh=00_AQXum7aVzXi7rUH_3QZ6Wch4KL9_rbPHHefIrKIU5wQO9w&oe=6B25EB35"
+   ],
+   "first_shown": "2026-05-23",
+   "last_shown": "2026-12-14",
+   "placements": [
+    "FACEBOOK",
+    "INSTAGRAM"
+   ],
+   "country": "FR",
+   "reach": 23421,
+   "active": true,
+   "format": "CAROUSEL",
+   "library_url": "https://www.facebook.com/ads/library/?id=867815362307637"
+  },
+  {
+   "platform": "meta",
+   "advertiser": "Spotify",
+   "advertiser_id": "6243987495",
+   "ad_id": "1716545246005588",
+   "text": "Get your music discovered by global audiences. Use Spotify for Artists to pitch your tracks to playlists.",
+   "title": "Pitch to Spotify Playlists",
+   "link": "https://artists.spotify.com/campaign-kit?utm_campaign=paid-social_facebook_rtg_all-en_evergreen_crossdevice_cpc_new-release&utm_source=facebook&utm_medium=paid-social&utm_content=playlist-pitch",
+   "media_urls": [
+    "https://scontent.faep31-1.fna.fbcdn.net/v/t39.35426-6/463839560_534562109291546_3491904892381811661_n.jpg?stp=dst-jpg_s600x600_tt6&_nc_cat=107&_nc_map=urlgen_bucketless&ccb=1-7&_nc_sid=c53f8f&_nc_ohc=7rRZvLEMXSIQ7kNvwFbOzV5&_nc_oc=AdoKnD6ni8tB7zDb8bRF5sX7f6glpVE5l8l8FbSjFaP9Im6jUTuSK-iThOTJ9zYXLvwJVTaR9mUoCwPtvwoqEJ0w&_nc_zt=14&_nc_ht=scontent.faep31-1.fna&_nc_gid=scJQI46LWDtLdZBAy0sKMA&_nc_ss=7a389&oh=00_AQXg80T7CJug5kUXfwZcbt9aJHHWxLF_18FwNNkIlqWzQg&oe=6B25EB9F",
+    "https://scontent.faep33-1.fna.fbcdn.net/v/t39.35426-6/463742628_1902193293604767_3417814425010183347_n.jpg?stp=dst-jpg_s600x600_tt6&_nc_cat=111&_nc_map=urlgen_bucketless&ccb=1-7&_nc_sid=c53f8f&_nc_ohc=S6mHCZvow1kQ7kNvwGCcX9U&_nc_oc=AdoRkW7v-uC7ck2NGl1jJob9G9JwUrDFaLpzbmF8a3U2ptdCpIGOvpiOfaJ1jxFDCkZeWLwn7P5yvtHOoZrH8ayO&_nc_zt=14&_nc_ht=scontent.faep33-1.fna&_nc_gid=scJQI46LWDtLdZBAy0sKMA&_nc_ss=7a389&oh=00_AQVmQIVa6H6bFLZHlE6D9kj_-4B5QRTtm-RLFGwU6QUqLw&oe=6B25EBD9"
+   ],
+   "first_shown": "2026-05-22",
+   "last_shown": "2026-12-14",
+   "placements": [
+    "FACEBOOK",
+    "INSTAGRAM"
+   ],
+   "country": "FR",
+   "reach": 31768,
+   "active": true,
+   "format": "DCO",
+   "library_url": "https://www.facebook.com/ads/library/?id=1716545246005588"
+  },
+  {
+   "platform": "meta",
+   "advertiser": "Spotify",
+   "advertiser_id": "6243987495",
+   "ad_id": "1661215688463263",
+   "text": "Set up Countdown Pages to encourage your fans to pre-save and boost streams!",
+   "title": "Drive Album Pre-saves",
+   "link": "https://artists.spotify.com/countdown-pages?utm_campaign=paid-social_facebook_rtg_all-en_evergreen_crossdevice_cpc_new-release&utm_source=facebook&utm_medium=paid-social&utm_content=eg-cdp-static",
+   "media_urls": [
+    "https://scontent.fepa5-1.fna.fbcdn.net/v/t39.35426-6/518487572_3221175138037179_6505806282906954535_n.jpg?stp=dst-jpg_s600x600_tt6&_nc_cat=105&_nc_map=urlgen_bucketless&ccb=1-7&_nc_sid=c53f8f&_nc_ohc=Q-xIAAz089sQ7kNvwGZdMTU&_nc_oc=AdqcbNlSPT9IvaHPkpKkpTrb9Gm5WvKRCq0xr5KD9bfJIus3agXJq9V3CI0vjdMqvh0VtNSZ08b94SA8kMybNEB1&_nc_zt=14&_nc_ht=scontent.fepa5-1.fna&_nc_gid=scJQI46LWDtLdZBAy0sKMA&_nc_ss=7a389&oh=00_AQXuvZiw1O05fKM7o-8dpXeLZTYuRipgL1hGPdYvXle9dA&oe=6B260E90",
+    "https://scontent.flpg4-1.fna.fbcdn.net/v/t39.35426-6/517228814_1157773396182936_8238966621426350916_n.jpg?stp=dst-jpg_s600x600_tt6&_nc_cat=111&_nc_map=urlgen_bucketless&ccb=1-7&_nc_sid=c53f8f&_nc_ohc=2Xblxw_9G5gQ7kNvwFu9QSr&_nc_oc=AdqPYwBZMAlYgD25ZTILuW8aKuDlhvORf-hlNv1JWEMhW4Tp0hG4gUP91CM-en7Jz2z1QVkj5zGEsz-qpiG0zW-u&_nc_zt=14&_nc_ht=scontent.flpg4-1.fna&_nc_gid=scJQI46LWDtLdZBAy0sKMA&_nc_ss=7a389&oh=00_AQXrgNvdWdEBaembvX7pn4NsV2onXV25MwFVaYr2InFF4A&oe=6B25EB16"
+   ],
+   "first_shown": "2026-05-24",
+   "last_shown": "2026-12-14",
+   "placements": [
+    "FACEBOOK",
+    "INSTAGRAM"
+   ],
+   "country": "FR",
+   "reach": 27708,
+   "active": true,
+   "format": "DCO",
+   "library_url": "https://www.facebook.com/ads/library/?id=1661215688463263"
+  },
+  {
+   "platform": "meta",
+   "advertiser": "Spotify",
+   "advertiser_id": "6243987495",
+   "ad_id": "2441745936344198",
+   "text": "Keep the momentum going with Spotify for Artists. Use Marquee, Showcase, Clips, and Canvas to boost your music's impact.",
+   "title": "Boost Post-Release Success",
+   "link": "https://artists.spotify.com/new-releases?utm_campaign=paid-social_facebook_rtg_all-en_evergreen_crossdevice_cpc_new-release&utm_source=facebook&utm_medium=paid-social&utm_content=release-day",
+   "media_urls": [
+    "https://scontent.fepa4-1.fna.fbcdn.net/v/t39.35426-6/463871312_1553827428859092_5449499571305062295_n.jpg?stp=dst-jpg_s600x600_tt6&_nc_cat=102&_nc_map=urlgen_bucketless&ccb=1-7&_nc_sid=c53f8f&_nc_ohc=WSrFQW_j_RIQ7kNvwGRF0h8&_nc_oc=Ado5BatsLI5Ve5qGBvPnHeNFd0Z_Q_IoKPAj_FLseOzdSUOmTLllA_exjJUsmU58CCbaOHPATVDpnE3IBb9r6JZj&_nc_zt=14&_nc_ht=scontent.fepa4-1.fna&_nc_gid=scJQI46LWDtLdZBAy0sKMA&_nc_ss=7a389&oh=00_AQWKkMB1lxgiBCHqfhvQXZK65XHlt_q1YiC0TUgdpTw4Qg&oe=6B260E55",
+    "https://scontent.fepa5-1.fna.fbcdn.net/v/t39.35426-6/463743627_1929801167495256_4304895761467786381_n.jpg?stp=dst-jpg_s600x600_tt6&_nc_cat=107&_nc_map=urlgen_bucketless&ccb=1-7&_nc_sid=c53f8f&_nc_ohc=BaTiT-nIrgUQ7kNvwEn23os&_nc_oc=Ado92NFnTW4V1WFFCF54mKdI6k4NZY2LPzoMaSh-xr3BT05B-avnfE9x2wJNh84PKO2SIg9J1zWTgTFCkxUMtFFI&_nc_zt=14&_nc_ht=scontent.fepa5-1.fna&_nc_gid=scJQI46LWDtLdZBAy0sKMA&_nc_ss=7a389&oh=00_AQXQsX6Ikm9oalHtNk-XtYEiWncS_zJBk_Eu8EubXsJI-g&oe=6B260714"
+   ],
+   "first_shown": "2026-05-22",
+   "last_shown": "2026-12-14",
+   "placements": [
+    "FACEBOOK",
+    "INSTAGRAM"
+   ],
+   "country": "FR",
+   "reach": 7512,
+   "active": true,
+   "format": "DCO",
+   "library_url": "https://www.facebook.com/ads/library/?id=2441745936344198"
+  }
+ ],
+ "ok": true,
+ "seconds": 24.4,
+ "cmd": "ad-libraries ads meta Spotify --country FR --limit 5"
+}

@@ -1,0 +1,89 @@
+{
+ "platform": "google",
+ "command": "ads",
+ "query": "booking.com",
+ "country": "DE",
+ "advertisers": [
+  {
+   "platform": "google",
+   "id": "AR02934798844673654785",
+   "name": "Booking.com",
+   "ad_count": 16600000,
+   "kind": "",
+   "note": ""
+  }
+ ],
+ "advertiser": {
+  "platform": "google",
+  "id": "AR02934798844673654785",
+  "name": "Booking.com",
+  "ad_count": 16600000,
+  "kind": "",
+  "note": ""
+ },
+ "ads": [
+  {
+   "platform": "google",
+   "advertiser": "Booking.com",
+   "advertiser_id": "AR02934798844673654785",
+   "ad_id": "CR00476497828030447617",
+   "text": "",
+   "title": "",
+   "link": "",
+   "media_urls": [
+    "https://tpc.googlesyndication.com/archive/simgad/466014243494889259"
+   ],
+   "first_shown": "2021-10-25",
+   "last_shown": "2026-12-14",
+   "placements": [],
+   "country": "DE",
+   "reach": null,
+   "active": true,
+   "format": "image",
+   "library_url": "https://adstransparency.google.com/advertiser/AR02934798844673654785/creative/CR00476497828030447617?region=DE"
+  },
+  {
+   "platform": "google",
+   "advertiser": "Booking.com",
+   "advertiser_id": "AR02934798844673654785",
+   "ad_id": "CR06133423305408905217",
+   "text": "",
+   "title": "",
+   "link": "",
+   "media_urls": [
+    "https://tpc.googlesyndication.com/archive/simgad/4305440710707295058"
+   ],
+   "first_shown": "2021-10-25",
+   "last_shown": "2026-12-14",
+   "placements": [],
+   "country": "DE",
+   "reach": null,
+   "active": true,
+   "format": "image",
+   "library_url": "https://adstransparency.google.com/advertiser/AR02934798844673654785/creative/CR06133423305408905217?region=DE"
+  },
+  {
+   "platform": "google",
+   "advertiser": "Booking.com",
+   "advertiser_id": "AR02934798844673654785",
+   "ad_id": "CR12586626322077319169",
+   "text": "",
+   "title": "",
+   "link": "",
+   "media_urls": [
+    "https://tpc.googlesyndication.com/archive/simgad/16110524251928004919"
+   ],
+   "first_shown": "2021-11-03",
+   "last_shown": "2026-12-14",
+   "placements": [],
+   "country": "DE",
+   "reach": null,
+   "active": true,
+   "format": "image",
+   "library_url": "https://adstransparency.google.com/advertiser/AR02934798844673654785/creative/CR12586626322077319169?region=DE"
+  }
+ ],
+ "ok": true,
+ "seconds": 15.6,
+ "cmd": "ad-libraries ads google booking.com --country DE --limit 3"
+}

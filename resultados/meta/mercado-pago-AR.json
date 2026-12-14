@@ -1,0 +1,315 @@
+{
+ "platform": "meta",
+ "command": "ads",
+ "query": "Mercado Pago",
+ "country": "AR",
+ "advertisers": [
+  {
+   "platform": "meta",
+   "id": "102115481535702",
+   "name": "Mercado Pago",
+   "ad_count": 7,
+   "kind": "",
+   "note": "7 de 30 anuncios de la muestra en AR"
+  },
+  {
+   "platform": "meta",
+   "id": "100351028381230",
+   "name": "Mercado Pago",
+   "ad_count": 3,
+   "kind": "",
+   "note": "3 de 30 anuncios de la muestra en AR"
+  },
+  {
+   "platform": "meta",
+   "id": "146814615361772",
+   "name": "Mercado Pago",
+   "ad_count": 2,
+   "kind": "",
+   "note": "2 de 30 anuncios de la muestra en AR"
+  },
+  {
+   "platform": "meta",
+   "id": "113371382031403",
+   "name": "Mercado Pago",
+   "ad_count": 0,
+   "kind": "",
+   "note": "typeahead; sin anuncios en la muestra"
+  },
+  {
+   "platform": "meta",
+   "id": "107671660972763",
+   "name": "Mercado Pago",
+   "ad_count": 0,
+   "kind": "",
+   "note": "typeahead; sin anuncios en la muestra"
+  },
+  {
+   "platform": "meta",
+   "id": "103212984757510",
+   "name": "Mercado Pago",
+   "ad_count": 0,
+   "kind": "",
+   "note": "typeahead; sin anuncios en la muestra"
+  },
+  {
+   "platform": "meta",
+   "id": "1211243062067056",
+   "name": "Mercado pago",
+   "ad_count": 0,
+   "kind": "",
+   "note": "typeahead; sin anuncios en la muestra"
+  },
+  {
+   "platform": "meta",
+   "id": "101516602970863",
+   "name": "Mercado Pago",
+   "ad_count": 0,
+   "kind": "",
+   "note": "typeahead; sin anuncios en la muestra"
+  },
+  {
+   "platform": "meta",
+   "id": "100895832348370",
+   "name": "Mercado Pago",
+   "ad_count": 0,
+   "kind": "",
+   "note": "typeahead; sin anuncios en la muestra"
+  },
+  {
+   "platform": "meta",
+   "id": "117015098107724",
+   "name": "Mercado Pago MX",
+   "ad_count": 0,
+   "kind": "",
+   "note": "typeahead; sin anuncios en la muestra"
+  },
+  {
+   "platform": "meta",
+   "id": "105769424498969",
+   "name": "Mercado Pago",
+   "ad_count": 0,
+   "kind": "",
+   "note": "typeahead; sin anuncios en la muestra"
+  },
+  {
+   "platform": "meta",
+   "id": "257155874140571",
+   "name": "Mercado Pago",
+   "ad_count": 0,
+   "kind": "",
+   "note": "typeahead; sin anuncios en la muestra"
+  },
+  {
+   "platform": "meta",
+   "id": "574643902408563",
+   "name": "MERCADO PAGO",
+   "ad_count": 0,
+   "kind": "",
+   "note": "typeahead; sin anuncios en la muestra"
+  },
+  {
+   "platform": "meta",
+   "id": "243653012164275",
+   "name": "mercado pago",
+   "ad_count": 0,
+   "kind": "",
+   "note": "typeahead; sin anuncios en la muestra"
+  },
+  {
+   "platform": "meta",
+   "id": "386036911258237",
+   "name": "Mercado pago",
+   "ad_count": 0,
+   "kind": "",
+   "note": "typeahead; sin anuncios en la muestra"
+  },
+  {
+   "platform": "meta",
+   "id": "103939452021749",
+   "name": "ARQ",
+   "ad_count": 2,
+   "kind": "",
+   "note": "2 de 30 anuncios de la muestra en AR"
+  },
+  {
+   "platform": "meta",
+   "id": "357274534427476",
+   "name": "Coca-Cola",
+   "ad_count": 2,
+   "kind": "",
+   "note": "2 de 30 anuncios de la muestra en AR"
+  },
+  {
+   "platform": "meta",
+   "id": "133452713505",
+   "name": "Mercado Livre",
+   "ad_count": 1,
+   "kind": "",
+   "note": "1 de 30 anuncios de la muestra en AR"
+  },
+  {
+   "platform": "meta",
+   "id": "762196983647434",
+   "name": "Terry L. McCutchen",
+   "ad_count": 1,
+   "kind": "",
+   "note": "1 de 30 anuncios de la muestra en AR"
+  },
+  {
+   "platform": "meta",
+   "id": "803171349542831",
+   "name": "Fredrick Nunez",
+   "ad_count": 1,
+   "kind": "",
+   "note": "1 de 30 anuncios de la muestra en AR"
+  },
+  {
+   "platform": "meta",
+   "id": "104114411918759",
+   "name": "Payway",
+   "ad_count": 1,
+   "kind": "",
+   "note": "1 de 30 anuncios de la muestra en AR"
+  },
+  {
+   "platform": "meta",
+   "id": "109450855302751",
+   "name": "Casa Abe",
+   "ad_count": 1,
+   "kind": "",
+   "note": "1 de 30 anuncios de la muestra en AR"
+  },
+  {
+   "platform": "meta",
+   "id": "223033621047703",
+   "name": "American Express",
+   "ad_count": 1,
+   "kind": "",
+   "note": "1 de 30 anuncios de la muestra en AR"
+  },
+  {
+   "platform": "meta",
+   "id": "103252317700354",
+   "name": "Mindvalley En Español",
+   "ad_count": 1,
+   "kind": "",
+   "note": "1 de 30 anuncios de la muestra en AR"
+  },
+  {
+   "platform": "meta",
+   "id": "675523912809682",
+   "name": "Tiempo de Provincia",
+   "ad_count": 1,
+   "kind": "",
+   "note": "1 de 30 anuncios de la muestra en AR"
+  },
+  {
+   "platform": "meta",
+   "id": "249175238916778",
+   "name": "ThePower Business School",
+   "ad_count": 1,
+   "kind": "",
+   "note": "1 de 30 anuncios de la muestra en AR"
+  },
+  {
+   "platform": "meta",
+   "id": "637931626305942",
+   "name": "Educly App AI",
+   "ad_count": 1,
+   "kind": "",
+   "note": "1 de 30 anuncios de la muestra en AR"
+  },
+  {
+   "platform": "meta",
+   "id": "801056449753109",
+   "name": "Anna Lukom",
+   "ad_count": 1,
+   "kind": "",
+   "note": "1 de 30 anuncios de la muestra en AR"
+  },
+  {
+   "platform": "meta",
+   "id": "845690665288055",
+   "name": "Chi Phúc",
+   "ad_count": 1,
+   "kind": "",
+   "note": "1 de 30 anuncios de la muestra en AR"
+  },
+  {
+   "platform": "meta",
+   "id": "139691439235516",
+   "name": "Wallace Michael Ahuja",
+   "ad_count": 1,
+   "kind": "",
+   "note": "1 de 30 anuncios de la muestra en AR"
+  },
+  {
+   "platform": "meta",
+   "id": "239470792802382",
+   "name": "Telecentro",
+   "ad_count": 1,
+   "kind": "",
+   "note": "1 de 30 anuncios de la muestra en AR"
+  }
+ ],
+ "advertiser": {
+  "platform": "meta",
+  "id": "102115481535702",
+  "name": "Mercado Pago",
+  "ad_count": 7,
+  "kind": "",
+  "note": "7 de 30 anuncios de la muestra en AR"
+ },
+ "ads": [
+  {
+   "platform": "meta",
+   "advertiser": "Mercado Pago",
+   "advertiser_id": "102115481535702",
+   "ad_id": "2193392441570117",
+   "text": "Pide tu Tarjeta Crédito @mercadopago.mex sin anualidad ni costos ocultos 💳 #YaMereciasAlgoMejor",
+   "title": "Pide tu TDC Mercado Pago",
+   "link": "https://852u.adj.st/webview/?url=https%3A%2F%2Fwww.mercadopago.com.mx%2Ftarjeta-de-credito%2Flista-de-espera%3Ffrom%3Dbranding&adj_t=242hfy0l&adj_fallback=https%3A%2F%2Fwww.mercadopago.com.mx%2Ftarjeta-de-credito%2Flista-de-espera%3Fmatt_tool%3D41283110%26utm_source%3Dfacebook%26utm_medium%3Dfb-traf%26utm_campaign%3Dmlm_mp_fb-traf_w_w-all_uf-aw-med_usuarios_traf_h2_x_41283110%26utm_content%3Dvideo%26utm_term%3Dmedios&adj_redirect_macos=https%3A%2F%2Fwww.mercadopago.com.mx%2Ftarjeta-de-credito%2Flista-de-espera%3Fmatt_tool%3D41283110%26utm_source%3Dfacebook%26utm_medium%3Dfb-traf%26utm_campaign%3Dmlm_mp_fb-traf_w_w-all_uf-aw-med_usuarios_traf_h2_x_41283110%26utm_content%3Dvideo%26utm_term%3Dmedios",
+   "media_urls": [
+    "https://video.faep33-1.fna.fbcdn.net/o1/v/t2/f2/m366/AQM4hV-gJNrx-1gClK8ofPOwQCPPNz1JXUR7iRbveNRZBmrDNkeu8s1kTrxqaAJHeJJ_WIEQ4erfrnxruHpT79RUpUDCzrMpXSBWMSNAPbUyhg.mp4?_nc_cat=107&_nc_oc=AdqCZ4H7winIIkRpVdcMEfeoGWtEtDn3rev5YReKbf51GwXPsh5XxCk6yzQXgc1lNoNVeZQ7g3hSuN8sgi7dn_Z6&_nc_sid=b66105&_nc_ht=video.faep33-1.fna.fbcdn.net&_nc_ohc=PUb4VtGgP20Q7kNvwEnj1Sw&efg=eyJ2ZW5jb2RlX3RhZyI6Inhwdl9wcm9ncmVzc2l2ZS5WSV9VU0VDQVNFX1BST0RVQ1RfVFlQRS4uQzMuNzIwLmRhc2hfaDI2NC1iYXNpYy1nZW4yXzcyMHAiLCJ4cHZfYXNzZXRfaWQiOjE2NzQ3NzQ0ODA2NjAxNjgsImFzc2V0X2FnZV9kYXlzIjozNywidmlfdXNlY2FzZV9pZCI6MTA3OTksImR1cmF0aW9uX3MiOjI4LCJ1cmxnZW5fc291cmNlIjoid3d3In0%3D&ccb=17-1&vs=17513e2572a826b6&_nc_vs=HBksFQIYRWZiX2VwaGVtZXJhbC9BQzM3QkQwNEMyQUI0MjFGQTg2QTc1OUUwQjkzOUMzRV9tdF8xX3ZpZGVvX2Rhc2hpbml0Lm1wNBUAAsgBEgAVAhhAZmJfcGVybWFuZW50LzIzNEY4ODhGNTg4NzQ0NjlCQzEyQzdDQTE0ODMyMEE5X2F1ZGlvX2Rhc2hpbml0Lm1wNBUCAsgBEgAoABgAGwOIB3VzZV9vaWwBMRJwcm9ncmVzc2l2ZV9yZWNpcGUBMRJjb3B5X3NhbXBsZV9ncm91cHMBMRUAACaQm_2f2sz5BRUCKAJDMywXQDxEGJN0vGoYGWRhc2hfaDI2NC1iYXNpYy1nZW4yXzcyMHARAHUAZd6oAQA&_nc_gid=UM5AdonX8VH-6bngzPC4HA&_nc_map=urlgen_bucketless&_nc_zt=28&_nc_enc=U2vU_p5uQo9rA008QK_J7bXuAePLBmt0lujLMrLpRqeyQxeP97gdmUHB__R4KyasCZ8wZXBR0arHat78Dik5-ltsUNz387BrYJx7UFBUT-XyCAC4OvzZWSmdTHA&oh=00_AQUR1WE4oEfDEPlb1qoZI2ocKpqnOjd171K_XxRh8oAw3g&oe=6B25E4E1",
+    "https://scontent.flpg4-1.fna.fbcdn.net/v/t39.35426-6/901504276_1167700122274015_7097912150337562353_n.jpg?_nc_cat=105&_nc_map=urlgen_bucketless&ccb=1-7&_nc_sid=c53f8f&_nc_ohc=8Dp2CwkQEaQQ7kNvwFk94DA&_nc_oc=AdryzK_nGwxbIvcbq1_MN5XBGDDBBA4QujeStP8L7q7EKVgvWt1t7ndy76E-y3AebkRNXl7RJAIM56LTMmA-ChcE&_nc_zt=14&_nc_ht=scontent.flpg4-1.fna&_nc_gid=UM5AdonX8VH-6bngzPC4HA&_nc_ss=7a389&oh=00_AQWLUogBMoLN4Sgh2ikNW34Tzga6q4eAfr7ZWoo-kmm3Sw&oe=6B25F1A6"
+   ],
+   "first_shown": "2026-11-09",
+   "last_shown": "2026-12-14",
+   "placements": [
+    "FACEBOOK"
+   ],
+   "country": "AR",
+   "reach": null,
+   "active": true,
+   "format": "VIDEO",
+   "library_url": "https://www.facebook.com/ads/library/?id=2193392441570117"
+  },
+  {
+   "platform": "meta",
+   "advertiser": "Mercado Pago",
+   "advertiser_id": "102115481535702",
+   "ad_id": "1137152382124848",
+   "text": "¡Adiós al “ahorita”! Pide tu Tarjeta de Crédito @mercadopago.mex sin anualidad ni costos ocultos 💳 #YaMereciasAlgoMejor",
+   "title": "852u.adj.st",
+   "link": "https://852u.adj.st/webview/?url=https%3A%2F%2Fwww.mercadopago.com.mx%2Ftarjeta-de-credito%2Flista-de-espera%3Ffrom%3Dbranding&adj_t=242hfy0l&adj_fallback=https%3A%2F%2Fwww.mercadopago.com.mx%2Ftarjeta-de-credito%2Flista-de-espera%3Fmatt_tool%3D41283110%26utm_source%3Dfacebook%26utm_medium%3Dfb-traf%26utm_campaign%3Dmlm_mp_fb-traf_w_w-all_uf-aw-med_usuarios_traf_h2_x_41283110%26utm_content%3Dvideo%26utm_term%3Dmedios&adj_redirect_macos=https%3A%2F%2Fwww.mercadopago.com.mx%2Ftarjeta-de-credito%2Flista-de-espera%3Fmatt_tool%3D41283110%26utm_source%3Dfacebook%26utm_medium%3Dfb-traf%26utm_campaign%3Dmlm_mp_fb-traf_w_w-all_uf-aw-med_usuarios_traf_h2_x_41283110%26utm_content%3Dvideo%26utm_term%3Dmedios",
+   "media_urls": [
+    "https://video.fepa4-1.fna.fbcdn.net/o1/v/t2/f2/m367/AQNg1Mcxn_20QFcIzZRbWYy5XvJPvgR0LZEWJxN1NpTODXfAMzNQo7VeNi6lRr4QVH9VuZl_vUM2PhzDuQxAgisrhNiOlSNaOCyOc4jyew.mp4?_nc_cat=105&_nc_oc=AdqoNwBcI1uz_uO0PQZV3ZDT2HSpY3_ZzeqdyThyKacdh9B_4LXNBH_GEp9V-J5Pz4Mp2BrkxHz6_EmitYSCMMly&_nc_sid=ef5aa3&_nc_ht=video.fepa4-1.fna.fbcdn.net&_nc_ohc=EVGeP324j_YQ7kNvwEUE43S&efg=eyJ2ZW5jb2RlX3RhZyI6Inhwdl9wcm9ncmVzc2l2ZS5WSV9VU0VDQVNFX1BST0RVQ1RfVFlQRS4uQzMuNzIwLnByb2dyZXNzaXZlX2gyNjQtYmFzaWMtZ2VuMl83MjBwIiwieHB2X2Fzc2V0X2lkIjoyNjE2ODIzOTgyMDc3MTEwLCJhc3NldF9hZ2VfZGF5cyI6NDEsInZpX3VzZWNhc2VfaWQiOjEyMzc0LCJkdXJhdGlvbl9zIjozMywidXJsZ2VuX3NvdXJjZSI6Ind3dyJ9&ccb=17-1&_nc_gid=UM5AdonX8VH-6bngzPC4HA&_nc_map=urlgen_bucketless&_nc_zt=28&_nc_enc=UyOlbq1wwRlcuW0nm0QtR-DZ_h1PgUWPpHs5LpA8zNVckSW1NG5gRgH4j1_8KWQF5T4_MSNNhOKPIYPbTsSqipdsvQGd8xKUblt_sMQs65IxHBBpKJTHNKMwF9U&oh=00_AQVKc-QpCoeiDs5EjcWuVNa8qiPD1GVPPQVddUy5Botf6A&oe=6B260569",
+    "https://scontent.flpg4-1.fna.fbcdn.net/v/t39.35426-6/887901995_1111752715109458_4526774258603265504_n.jpg?_nc_cat=111&_nc_map=urlgen_bucketless&ccb=1-7&_nc_sid=c53f8f&_nc_ohc=g-nja5UbsYUQ7kNvwGfMPba&_nc_oc=Adq6l6NWQ8lFwR1JSbgEqnUYzzABJFWuhJhCDozBYwAPAj2i8bx-4N20iTk-QGwcEcKmZQrSgUvPDRzt3Jrkmvmn&_nc_zt=14&_nc_ht=scontent.flpg4-1.fna&_nc_gid=UM5AdonX8VH-6bngzPC4HA&_nc_ss=7a389&oh=00_AQUGDRzgopS9Xrzy4YnauYGz9LHS5FUZvQwXg49VyOrW5g&oe=6B26089F"
+   ],
+   "first_shown": "2026-11-04",
+   "last_shown": "2026-12-14",
+   "placements": [
+    "FACEBOOK"
+   ],
+   "country": "AR",
+   "reach": null,
+   "active": true,
+   "format": "VIDEO",
+   "library_url": "https://www.facebook.com/ads/library/?id=1137152382124848"
+  }
+ ],
+ "ok": true,
+ "seconds": 13.6,
+ "cmd": "ad-libraries ads meta \"Mercado Pago\" --country AR --limit 5"
+}

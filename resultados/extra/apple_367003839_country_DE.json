@@ -1,0 +1,78 @@
+{
+ "platform": "apple",
+ "command": "ads",
+ "query": "367003839",
+ "country": "DE",
+ "advertisers": [
+  {
+   "platform": "apple",
+   "id": "367003839",
+   "name": "",
+   "ad_count": null,
+   "kind": "",
+   "note": ""
+  }
+ ],
+ "advertiser": {
+  "platform": "apple",
+  "id": "367003839",
+  "name": "",
+  "ad_count": null,
+  "kind": "",
+  "note": ""
+ },
+ "ads": [
+  {
+   "platform": "apple",
+   "advertiser": "Booking.com",
+   "advertiser_id": "367003842",
+   "ad_id": "2da597b6135da4a2afa7a897ca8f9896",
+   "text": "Sparen Sie bei Ihrer nächsten Reise mit der Booking.com-App! Finden Sie tolle Angebote für Hotels oder Ferienwohnungen und buchen Sie in nur wenigen Minuten. Sie können über die App auch Flüge, Mietwagen und mehr buchen.\n\n\n\nBuchen Sie Ihre gesamte Reise in einer App (Unterkünfte, Flüge, Mietwagen, Taxis und Attraktionen)\nFlexibilität durch kostenlose Stornierung (bei den meisten Unterkünften verfügbar)\nKundenservice rund um die Uhr in mehr als 40 Sprachen\nKeine Buchungs- oder Kreditkartengebühren\nKommunizieren Sie direkt mit Ihrer Unterkunft in der App\nBuchen Sie in der App und profitieren Sie so von Rabatten nur für Mobilgerätnutzer\nFinden Sie mit Filtern Ihre perfekte Wahl aus Millionen von verfügbaren Unterkünften \nErhalten Sie eine papierlose Bestätigung Ihrer Buchung \nVerwalten Sie Ihre Buchungen von unterwegs aus und nehmen Sie wann und wo immer Sie möchten Änderungen vor\nEntdecken Sie lokale Attraktionen und machen Sie das Beste aus Ihrer Reise\nTeilen Sie Ihre Erfahrungen in unseren Reiseforen und erhalten Sie Tipps von Menschen vor Ort\n\nZugang zu Millionen von Unterkünften \nVon gemütlichen Ferienhöfen bis hin zu schicken Stadtapartments – finden Sie den perfekten Ort aus Millionen von verfügbaren Unterkünften. Unsere App bietet Hotels, Ferienwohnungen und -unterkünfte, Hostels, Resorts, Motels, Pensionen und Bed & Breakfasts. Stöbern Sie durch mehr als 27 Millionen Optionen auf der ganzen Welt.\n\nBleiben Sie flexibel mit kostenloser Stornierung\nPlanänderung? Kein Problem. Bei den meisten Hotels, Ferienwohnungen und anderen Unterkünften auf Booking.com können Sie kostenlos stornieren. Und die App macht alles noch einfacher – ein paarmal tippen und Sie haben storniert und können sich auf die Suche nach einer Unterkunft machen, die besser zu Ihnen passt. \n\nHeben Sie ab mit dem perfekten Flug\nBuchen Sie Inlands- oder internationale Flüge ganz einfach von unterwegs aus. Mit der App können Sie tausende von Flugangeboten pro Tag durchsuchen Flugtickets sind verfügbar für alle größeren Fluggesellschaften und Reiseziele. \n\n\n\nMachen Sie mit einem Mietwagen die Straßen unsicher\nSeit Kurzem können Sie in der Booking.com-App Mietwagen buchen. Egal, ob Sie mit dem Auto nur Ihr Reiseziel erkunden wollen oder ob Sie einen unvergesslichen Roadtrip planen – die Booking.com-App kann Ihnen helfen. Mieten Sie ein Auto bei einer der gängigen Mietwagenfirmen und machen Sie sich auf den Weg!\n\nTaxis ganz leicht reservieren\nBuchen Sie im Voraus für einen nahtlosen Transfer vom Flughafen zu Ihrem Reiseziel. Sie können Taxis auch zu und von anderen Abholpunkten buchen (wie z.B. Hotels und lokale Attraktionen).\n\nTolle Erlebnisse finden und buchen\nEgal, ob Sie nach Eintrittskarten für Attraktionen oder Museen, nach Bootsfahrten oder Rundgängen suchen – Sie können Erlebnisse online in wenigen Minuten buchen und bei vielen Optionen kostenlos stornieren. \n\nDie App herunterladen\nEntdecken Sie neue Erlebnisse mit der Booking.com-App, dem perfekten Reiseplaner.  Laden Sie die App jetzt herunter und finden Sie gemeinsam mit Reisenden auf der ganzen Welt unschlagbare Angebote für Unterkünfte, die besten lokalen Erlebnisse und vieles mehr.",
+   "title": "Booking.com: Hotel Angebote — Buchen Sie Ihren Urlaub",
+   "link": "https://apps.apple.com/de/app/id367003839",
+   "media_urls": [
+    "https://is5-ssl.mzstatic.com/image/thumb/Purple221/v4/6e/95/fe/6e95fed8-088a-f3b0-1261-683f30b080d3/AppIcon-0-0-1x_U007epad-0-9-0-85-220.jpeg/1024x1024.jpg",
+    "https://is5-ssl.mzstatic.com/image/thumb/PurpleSource221/v4/e8/44/d1/e844d1f7-334e-40f7-af37-3daec14a302c/0_APP_IPHONE_65_0.jpg/2688x1242.jpg",
+    "https://is5-ssl.mzstatic.com/image/thumb/PurpleSource221/v4/7b/62/cf/7b62cf23-a63d-0489-53fd-83ca566dc753/1_APP_IPHONE_65_1.jpg/2688x1242.jpg",
+    "https://is5-ssl.mzstatic.com/image/thumb/PurpleSource221/v4/21/d9/56/21d956ef-318a-7887-bf72-03db0f9f80c0/2_APP_IPHONE_65_2.jpg/2688x1242.jpg"
+   ],
+   "first_shown": "2026-12-07",
+   "last_shown": "2026-12-09",
+   "placements": [
+    "APPSTORE_SEARCH_RESULTS"
+   ],
+   "country": "DE",
+   "reach": null,
+   "active": true,
+   "format": "Icon Ad",
+   "library_url": ""
+  },
+  {
+   "platform": "apple",
+   "advertiser": "Booking.com",
+   "advertiser_id": "367003842",
+   "ad_id": "3a5034671b55bb893f08cfdd3384cb5d",
+   "text": "Sparen Sie bei Ihrer nächsten Reise mit der Booking.com-App! Finden Sie tolle Angebote für Hotels oder Ferienwohnungen und buchen Sie in nur wenigen Minuten. Sie können über die App auch Flüge, Mietwagen und mehr buchen.\n\n\n\nBuchen Sie Ihre gesamte Reise in einer App (Unterkünfte, Flüge, Mietwagen, Taxis und Attraktionen)\nFlexibilität durch kostenlose Stornierung (bei den meisten Unterkünften verfügbar)\nKundenservice rund um die Uhr in mehr als 40 Sprachen\nKeine Buchungs- oder Kreditkartengebühren\nKommunizieren Sie direkt mit Ihrer Unterkunft in der App\nBuchen Sie in der App und profitieren Sie so von Rabatten nur für Mobilgerätnutzer\nFinden Sie mit Filtern Ihre perfekte Wahl aus Millionen von verfügbaren Unterkünften \nErhalten Sie eine papierlose Bestätigung Ihrer Buchung \nVerwalten Sie Ihre Buchungen von unterwegs aus und nehmen Sie wann und wo immer Sie möchten Änderungen vor\nEntdecken Sie lokale Attraktionen und machen Sie das Beste aus Ihrer Reise\nTeilen Sie Ihre Erfahrungen in unseren Reiseforen und erhalten Sie Tipps von Menschen vor Ort\n\nZugang zu Millionen von Unterkünften \nVon gemütlichen Ferienhöfen bis hin zu schicken Stadtapartments – finden Sie den perfekten Ort aus Millionen von verfügbaren Unterkünften. Unsere App bietet Hotels, Ferienwohnungen und -unterkünfte, Hostels, Resorts, Motels, Pensionen und Bed & Breakfasts. Stöbern Sie durch mehr als 27 Millionen Optionen auf der ganzen Welt.\n\nBleiben Sie flexibel mit kostenloser Stornierung\nPlanänderung? Kein Problem. Bei den meisten Hotels, Ferienwohnungen und anderen Unterkünften auf Booking.com können Sie kostenlos stornieren. Und die App macht alles noch einfacher – ein paarmal tippen und Sie haben storniert und können sich auf die Suche nach einer Unterkunft machen, die besser zu Ihnen passt. \n\nHeben Sie ab mit dem perfekten Flug\nBuchen Sie Inlands- oder internationale Flüge ganz einfach von unterwegs aus. Mit der App können Sie tausende von Flugangeboten pro Tag durchsuchen Flugtickets sind verfügbar für alle größeren Fluggesellschaften und Reiseziele. \n\n\n\nMachen Sie mit einem Mietwagen die Straßen unsicher\nSeit Kurzem können Sie in der Booking.com-App Mietwagen buchen. Egal, ob Sie mit dem Auto nur Ihr Reiseziel erkunden wollen oder ob Sie einen unvergesslichen Roadtrip planen – die Booking.com-App kann Ihnen helfen. Mieten Sie ein Auto bei einer der gängigen Mietwagenfirmen und machen Sie sich auf den Weg!\n\nTaxis ganz leicht reservieren\nBuchen Sie im Voraus für einen nahtlosen Transfer vom Flughafen zu Ihrem Reiseziel. Sie können Taxis auch zu und von anderen Abholpunkten buchen (wie z.B. Hotels und lokale Attraktionen).\n\nTolle Erlebnisse finden und buchen\nEgal, ob Sie nach Eintrittskarten für Attraktionen oder Museen, nach Bootsfahrten oder Rundgängen suchen – Sie können Erlebnisse online in wenigen Minuten buchen und bei vielen Optionen kostenlos stornieren. \n\nDie App herunterladen\nEntdecken Sie neue Erlebnisse mit der Booking.com-App, dem perfekten Reiseplaner.  Laden Sie die App jetzt herunter und finden Sie gemeinsam mit Reisenden auf der ganzen Welt unschlagbare Angebote für Unterkünfte, die besten lokalen Erlebnisse und vieles mehr.",
+   "title": "Booking.com: Hotel Angebote — Buchen Sie Ihren Urlaub",
+   "link": "https://apps.apple.com/de/app/id367003839",
+   "media_urls": [
+    "https://is5-ssl.mzstatic.com/image/thumb/Purple211/v4/1c/30/00/1c30000f-c9f4-66d8-241f-64f34a2c8c5c/AppIcon-0-0-1x_U007epad-0-9-0-85-220.jpeg/1024x1024.jpg",
+    "https://is5-ssl.mzstatic.com/image/thumb/PurpleSource221/v4/e8/44/d1/e844d1f7-334e-40f7-af37-3daec14a302c/0_APP_IPHONE_65_0.jpg/2688x1242.jpg",
+    "https://is5-ssl.mzstatic.com/image/thumb/PurpleSource221/v4/7b/62/cf/7b62cf23-a63d-0489-53fd-83ca566dc753/1_APP_IPHONE_65_1.jpg/2688x1242.jpg",
+    "https://is5-ssl.mzstatic.com/image/thumb/PurpleSource221/v4/21/d9/56/21d956ef-318a-7887-bf72-03db0f9f80c0/2_APP_IPHONE_65_2.jpg/2688x1242.jpg"
+   ],
+   "first_shown": "2026-12-08",
+   "last_shown": "2026-12-09",
+   "placements": [
+    "APPSTORE_SEARCH_RESULTS"
+   ],
+   "country": "DE",
+   "reach": null,
+   "active": true,
+   "format": "Icon + Asset Ad",
+   "library_url": ""
+  }
+ ],
+ "ok": true,
+ "seconds": 1.1
+}

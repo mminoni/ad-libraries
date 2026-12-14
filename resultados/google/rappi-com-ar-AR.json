@@ -1,0 +1,89 @@
+{
+ "platform": "google",
+ "command": "ads",
+ "query": "rappi.com.ar",
+ "country": "AR",
+ "advertisers": [
+  {
+   "platform": "google",
+   "id": "AR11291769926592757761",
+   "name": "Rappi ARG S.A.S.",
+   "ad_count": 2000,
+   "kind": "",
+   "note": ""
+  }
+ ],
+ "advertiser": {
+  "platform": "google",
+  "id": "AR11291769926592757761",
+  "name": "Rappi ARG S.A.S.",
+  "ad_count": 2000,
+  "kind": "",
+  "note": ""
+ },
+ "ads": [
+  {
+   "platform": "google",
+   "advertiser": "Rappi ARG S.A.S.",
+   "advertiser_id": "AR11291769926592757761",
+   "ad_id": "CR11356902263823007745",
+   "text": "",
+   "title": "",
+   "link": "",
+   "media_urls": [
+    "https://tpc.googlesyndication.com/archive/simgad/6790090883779363887"
+   ],
+   "first_shown": "2023-04-18",
+   "last_shown": "2026-12-14",
+   "placements": [],
+   "country": "AR",
+   "reach": null,
+   "active": true,
+   "format": "image",
+   "library_url": "https://adstransparency.google.com/advertiser/AR11291769926592757761/creative/CR11356902263823007745?region=AR"
+  },
+  {
+   "platform": "google",
+   "advertiser": "Rappi ARG S.A.S.",
+   "advertiser_id": "AR11291769926592757761",
+   "ad_id": "CR01875690360798183425",
+   "text": "",
+   "title": "",
+   "link": "",
+   "media_urls": [
+    "https://displayads-formats.googleusercontent.com/ads/preview/content.js?client=ads-integrity-transparency&obfuscatedCustomerId=4829513372&creativeId=826854662113&uiFeatures=12&versionId=4&assets=%3DH4sIAAAAAAAAAOPi5uLk2DrzyefNPAI8AKOLdcINAAAA&sig=ACiVB_wTrGQrkBY1W5wGyK20eCjaafGKOw&htmlParentId=fletch-render-16086607854986741546&responseCallback=fletchCallback16086607854986741546"
+   ],
+   "first_shown": "2026-08-22",
+   "last_shown": "2026-12-14",
+   "placements": [],
+   "country": "AR",
+   "reach": null,
+   "active": true,
+   "format": "video",
+   "library_url": "https://adstransparency.google.com/advertiser/AR11291769926592757761/creative/CR01875690360798183425?region=AR"
+  },
+  {
+   "platform": "google",
+   "advertiser": "Rappi ARG S.A.S.",
+   "advertiser_id": "AR11291769926592757761",
+   "ad_id": "CR17385483124024016897",
+   "text": "",
+   "title": "",
+   "link": "",
+   "media_urls": [
+    "https://tpc.googlesyndication.com/archive/simgad/17434800388674858839"
+   ],
+   "first_shown": "2026-11-04",
+   "last_shown": "2026-12-14",
+   "placements": [],
+   "country": "AR",
+   "reach": null,
+   "active": true,
+   "format": "image",
+   "library_url": "https://adstransparency.google.com/advertiser/AR11291769926592757761/creative/CR17385483124024016897?region=AR"
+  }
+ ],
+ "ok": true,
+ "seconds": 15.7,
+ "cmd": "ad-libraries ads google rappi.com.ar --country AR --limit 3"
+}

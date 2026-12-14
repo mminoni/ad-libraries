@@ -1,0 +1,339 @@
+{
+ "platform": "meta",
+ "command": "ads",
+ "query": "rappi.com.ar",
+ "country": "AR",
+ "advertisers": [
+  {
+   "platform": "meta",
+   "id": "159070314716838",
+   "name": "Rappi",
+   "ad_count": 0,
+   "kind": "",
+   "note": "typeahead; sin anuncios en la muestra"
+  },
+  {
+   "platform": "meta",
+   "id": "657747477695267",
+   "name": "Rappi",
+   "ad_count": 0,
+   "kind": "",
+   "note": "typeahead; sin anuncios en la muestra"
+  },
+  {
+   "platform": "meta",
+   "id": "394048257466297",
+   "name": "Rappi",
+   "ad_count": 0,
+   "kind": "",
+   "note": "typeahead; sin anuncios en la muestra"
+  },
+  {
+   "platform": "meta",
+   "id": "1151383588351131",
+   "name": "Rappi",
+   "ad_count": 0,
+   "kind": "",
+   "note": "typeahead; sin anuncios en la muestra"
+  },
+  {
+   "platform": "meta",
+   "id": "102284031264047",
+   "name": "Soy Rappi Argentina",
+   "ad_count": 0,
+   "kind": "",
+   "note": "typeahead; sin anuncios en la muestra"
+  },
+  {
+   "platform": "meta",
+   "id": "102059194622310",
+   "name": "Rappi Entregador",
+   "ad_count": 0,
+   "kind": "",
+   "note": "typeahead; sin anuncios en la muestra"
+  },
+  {
+   "platform": "meta",
+   "id": "701393406380232",
+   "name": "rappi",
+   "ad_count": 0,
+   "kind": "",
+   "note": "typeahead; sin anuncios en la muestra"
+  },
+  {
+   "platform": "meta",
+   "id": "180305759468871",
+   "name": "Rappi Chile",
+   "ad_count": 0,
+   "kind": "",
+   "note": "typeahead; sin anuncios en la muestra"
+  },
+  {
+   "platform": "meta",
+   "id": "135748403661126",
+   "name": "Rappi",
+   "ad_count": 0,
+   "kind": "",
+   "note": "typeahead; sin anuncios en la muestra"
+  },
+  {
+   "platform": "meta",
+   "id": "105200137636615",
+   "name": "Soy Rappi Colombia",
+   "ad_count": 0,
+   "kind": "",
+   "note": "typeahead; sin anuncios en la muestra"
+  },
+  {
+   "platform": "meta",
+   "id": "1132626056600239",
+   "name": "Rappi Argentina Activaciones ",
+   "ad_count": 0,
+   "kind": "",
+   "note": "typeahead; sin anuncios en la muestra"
+  },
+  {
+   "platform": "meta",
+   "id": "413024206221004",
+   "name": "Rappi Ec",
+   "ad_count": 0,
+   "kind": "",
+   "note": "typeahead; sin anuncios en la muestra"
+  },
+  {
+   "platform": "meta",
+   "id": "842553998943921",
+   "name": "Rappid.run",
+   "ad_count": 0,
+   "kind": "",
+   "note": "typeahead; sin anuncios en la muestra"
+  },
+  {
+   "platform": "meta",
+   "id": "103985407757430",
+   "name": "Soy Rappi México",
+   "ad_count": 0,
+   "kind": "",
+   "note": "typeahead; sin anuncios en la muestra"
+  },
+  {
+   "platform": "meta",
+   "id": "459365047261291",
+   "name": "Rappishop Online",
+   "ad_count": 0,
+   "kind": "",
+   "note": "typeahead; sin anuncios en la muestra"
+  },
+  {
+   "platform": "meta",
+   "id": "105339201971176",
+   "name": "Burger Couple La Mansión",
+   "ad_count": 12,
+   "kind": "",
+   "note": "12 de 30 anuncios de la muestra en AR"
+  },
+  {
+   "platform": "meta",
+   "id": "109218207513311",
+   "name": "Rollstar Sushi",
+   "ad_count": 5,
+   "kind": "",
+   "note": "5 de 30 anuncios de la muestra en AR"
+  },
+  {
+   "platform": "meta",
+   "id": "205275512897564",
+   "name": "Chocolates Chiazza",
+   "ad_count": 4,
+   "kind": "",
+   "note": "4 de 30 anuncios de la muestra en AR"
+  },
+  {
+   "platform": "meta",
+   "id": "105116444548344",
+   "name": "donjuliocarniceria",
+   "ad_count": 3,
+   "kind": "",
+   "note": "3 de 30 anuncios de la muestra en AR"
+  },
+  {
+   "platform": "meta",
+   "id": "1244839518709572",
+   "name": "Social Corazón",
+   "ad_count": 3,
+   "kind": "",
+   "note": "3 de 30 anuncios de la muestra en AR"
+  },
+  {
+   "platform": "meta",
+   "id": "1001530769700585",
+   "name": "El Preferido · Kiosco de Helados",
+   "ad_count": 2,
+   "kind": "",
+   "note": "2 de 30 anuncios de la muestra en AR"
+  },
+  {
+   "platform": "meta",
+   "id": "183313851526114",
+   "name": "La primera Focacceria de argentina",
+   "ad_count": 1,
+   "kind": "",
+   "note": "1 de 30 anuncios de la muestra en AR"
+  }
+ ],
+ "advertiser": {
+  "platform": "meta",
+  "id": "159070314716838",
+  "name": "Rappi",
+  "ad_count": 0,
+  "kind": "",
+  "note": "typeahead; sin anuncios en la muestra"
+ },
+ "ads": [
+  {
+   "platform": "meta",
+   "advertiser": "Rappi",
+   "advertiser_id": "159070314716838",
+   "ad_id": "1463554702499032",
+   "text": "Controlá cada detalle de tu negocio e incrementá tus ventas. 🚀 Descubrí todas las oportunidades de Rappi.",
+   "title": "Múltiples beneficios ✅",
+   "link": "https://merchants.rappi.com/es-ar/restaurants",
+   "media_urls": [
+    "https://scontent.flpg4-1.fna.fbcdn.net/v/t39.35426-6/812991788_1459165502722027_2486573207562981255_n.jpg?stp=dst-jpg_s600x600_tt6&_nc_cat=101&_nc_map=urlgen_bucketless&ccb=1-7&_nc_sid=c53f8f&_nc_ohc=P75QSoyKkH8Q7kNvwEfzsBh&_nc_oc=AdqKwRoClS77qVgT3Wqalbl8l3DqqC1AcMDs1auSN46kPqPDZ0cxi80vVF1B1RqK7bUrGK7R4JHx6NEofm7aY3Zv&_nc_zt=14&_nc_ht=scontent.flpg4-1.fna&_nc_gid=YQXYxRsthyNdwwSoK-IT3A&_nc_ss=79389&oh=00_AQVVRxi3uwHUwIeDYZOauXEaCChH6tAVX-VdZME2pcl0Dg&oe=6B25F873",
+    "https://scontent.flpg4-1.fna.fbcdn.net/v/t39.35426-6/813526703_2128383014424816_7291034393447944499_n.jpg?stp=dst-jpg_s600x600_tt6&_nc_cat=104&_nc_map=urlgen_bucketless&ccb=1-7&_nc_sid=c53f8f&_nc_ohc=x5yV6EW5PnoQ7kNvwF-QDw6&_nc_oc=AdoGzGtcTlGNnqMS1XmjikAs84KM-QOTVTbqlfV0kUPW8StzUy3f1TD-U4PYEAOygipFl7mIOMhfDxOp4DYCvxhg&_nc_zt=14&_nc_ht=scontent.flpg4-1.fna&_nc_gid=YQXYxRsthyNdwwSoK-IT3A&_nc_ss=79389&oh=00_AQUNphgIQvSVtthfOTm4azYVTaMK-Cd_5c1cHORecHylRg&oe=6B260A35",
+    "https://scontent.faep31-1.fna.fbcdn.net/v/t39.35426-6/813615090_1626001292365983_2225310514600787476_n.jpg?stp=dst-jpg_s600x600_tt6&_nc_cat=102&_nc_map=urlgen_bucketless&ccb=1-7&_nc_sid=c53f8f&_nc_ohc=1x4b5lEMc5sQ7kNvwEWETVv&_nc_oc=AdocxAG_1SGL70A9_KBmXR-n6tS4LcbKawGqkDOJ8HgBdlvbYaqAWPjQO0ufUvuI8UsJ0SJi-hNmX-0JBanCpxJm&_nc_zt=14&_nc_ht=scontent.faep31-1.fna&_nc_gid=YQXYxRsthyNdwwSoK-IT3A&_nc_ss=79389&oh=00_AQWbyfobqseP57Xp9GC7zmEpvAmFO3aP89Nm549sGRKwIA&oe=6B25E700"
+   ],
+   "first_shown": "2026-09-16",
+   "last_shown": "2026-12-13",
+   "placements": [
+    "FACEBOOK",
+    "INSTAGRAM",
+    "AUDIENCE_NETWORK",
+    "MESSENGER",
+    "WHATSAPP",
+    "THREADS"
+   ],
+   "country": "AR",
+   "reach": null,
+   "active": true,
+   "format": "DCO",
+   "library_url": "https://www.facebook.com/ads/library/?id=1463554702499032"
+  },
+  {
+   "platform": "meta",
+   "advertiser": "Rappi",
+   "advertiser_id": "159070314716838",
+   "ad_id": "1098226252721433",
+   "text": "Lo hacés vos mismo, cuando quieras: sin papeleo, sin asesores y sin filas. En minutos ya podés empezar a vender.",
+   "title": "Registrate en Rappi",
+   "link": "https://merchants.rappi.com/es-ar/restaurants",
+   "media_urls": [
+    "https://scontent.flpg4-1.fna.fbcdn.net/v/t39.35426-6/813525466_38518575387787008_8176187633677083536_n.jpg?stp=dst-jpg_s600x600_tt6&_nc_cat=100&_nc_map=urlgen_bucketless&ccb=1-7&_nc_sid=c53f8f&_nc_ohc=Rb9UmqcakmEQ7kNvwH2fL5f&_nc_oc=AdpHBdr0Dm8KN8XxlIptYZR_w4SQuU0WmKx19CZGSJli8KDKXRQFebZwONd0o-32Wp4xm9_FUiklz699gUmGwVga&_nc_zt=14&_nc_ht=scontent.flpg4-1.fna&_nc_gid=YQXYxRsthyNdwwSoK-IT3A&_nc_ss=79389&oh=00_AQVGxcCRsVzGbrp1UeCi6iEzHDZAUsPFQFKulcbBD9lmHg&oe=6B25E7D8",
+    "https://scontent.fepa5-1.fna.fbcdn.net/v/t39.35426-6/813101589_1341127375747443_626362306159494643_n.jpg?stp=dst-jpg_s600x600_tt6&_nc_cat=109&_nc_map=urlgen_bucketless&ccb=1-7&_nc_sid=c53f8f&_nc_ohc=9rMXpSz9Nt0Q7kNvwHQh_5c&_nc_oc=AdrU9peCcrx0faJaqK4jLLVPIPtHnY7WhgYl1ZI5PBVDWN5h8p-JI5PVjJ0ZOcqCei5NpwTrKBr1eyzTdWVZrjUL&_nc_zt=14&_nc_ht=scontent.fepa5-1.fna&_nc_gid=YQXYxRsthyNdwwSoK-IT3A&_nc_ss=79389&oh=00_AQVm4XfSO-vr8K4xtcBD8ZEF-o3iBokU7Bf7S77gyCE_GA&oe=6B2604FC",
+    "https://scontent.faep33-1.fna.fbcdn.net/v/t39.35426-6/807084508_2290355728395068_3989354285527048423_n.jpg?stp=dst-jpg_s600x600_tt6&_nc_cat=110&_nc_map=urlgen_bucketless&ccb=1-7&_nc_sid=c53f8f&_nc_ohc=BbUUPoIBC48Q7kNvwERot9-&_nc_oc=AdqqzgpvpjA6zuudgkdojWm4cRgKynXzMPlHxYhu8cXNrujukgS2MoG-m2ETsD3Wxpn8e-4166bzG8EGcf8hQavF&_nc_zt=14&_nc_ht=scontent.faep33-1.fna&_nc_gid=YQXYxRsthyNdwwSoK-IT3A&_nc_ss=79389&oh=00_AQVFXA5SQzkDKcJmFfjMIycO_5FR_8viRLBPVaZiNk633Q&oe=6B25E9BD"
+   ],
+   "first_shown": "2026-09-16",
+   "last_shown": "2026-12-14",
+   "placements": [
+    "FACEBOOK",
+    "INSTAGRAM",
+    "AUDIENCE_NETWORK",
+    "MESSENGER",
+    "THREADS"
+   ],
+   "country": "AR",
+   "reach": null,
+   "active": true,
+   "format": "DCO",
+   "library_url": "https://www.facebook.com/ads/library/?id=1098226252721433"
+  },
+  {
+   "platform": "meta",
+   "advertiser": "Rappi",
+   "advertiser_id": "159070314716838",
+   "ad_id": "1800590937608114",
+   "text": "Lo hacés vos mismo, cuando quieras: sin papeleo, sin asesores y sin filas. En minutos ya podés empezar a vender.",
+   "title": "Registrate en Rappi",
+   "link": "https://merchants.rappi.com/es-ar/restaurants",
+   "media_urls": [
+    "https://scontent.flpg4-1.fna.fbcdn.net/v/t39.35426-6/811502479_1026547237099473_3092301425123585172_n.jpg?stp=dst-jpg_s600x600_tt6&_nc_cat=100&_nc_map=urlgen_bucketless&ccb=1-7&_nc_sid=c53f8f&_nc_ohc=DVp73UGG-pcQ7kNvwHIEYtC&_nc_oc=AdoDjflSpxpCwq1BrxH_vDb8rjfzyKHLZfPf748tygI8_e4MiMYQTc6T1oX9KPI4tzDNylQ9-CIe0Yoj88wQ3bW2&_nc_zt=14&_nc_ht=scontent.flpg4-1.fna&_nc_gid=YQXYxRsthyNdwwSoK-IT3A&_nc_ss=79389&oh=00_AQXdzAvDRKGsRY8QzZm5e3_L3Y0BRFhryne3kBG8bii_4A&oe=6B25E48B",
+    "https://scontent.fepa4-1.fna.fbcdn.net/v/t39.35426-6/812645873_1390758236518338_1952187514088442571_n.jpg?stp=dst-jpg_s600x600_tt6&_nc_cat=110&_nc_map=urlgen_bucketless&ccb=1-7&_nc_sid=c53f8f&_nc_ohc=ueXn0gyCpi4Q7kNvwFZfECj&_nc_oc=AdrM15JeOjdXjsRJVyMcHYxwNYO1SSo7E3Y6-2-2vnQrAkqA6xldvgdTZ9vqBEEW5Y_ve5q7ovVukz1Hg-3Dohm4&_nc_zt=14&_nc_ht=scontent.fepa4-1.fna&_nc_gid=YQXYxRsthyNdwwSoK-IT3A&_nc_ss=79389&oh=00_AQUNDLayHaUOk7Kr3SRlDsKFbNZzy_3OKiZgZauez0J4zw&oe=6B260122",
+    "https://scontent.faep33-1.fna.fbcdn.net/v/t39.35426-6/813715951_1070071289112223_4979773781057755720_n.jpg?stp=dst-jpg_s600x600_tt6&_nc_cat=110&_nc_map=urlgen_bucketless&ccb=1-7&_nc_sid=c53f8f&_nc_ohc=RP_l67blguAQ7kNvwGyX2Za&_nc_oc=AdrWl3WaZll1MdZ4ygrwbWfUVhFSH_uzwpdfO1zifHrMBqxRmMnHYa5BTr_MfFIGEIo21EkbswmHB11rdExFDA20&_nc_zt=14&_nc_ht=scontent.faep33-1.fna&_nc_gid=YQXYxRsthyNdwwSoK-IT3A&_nc_ss=79389&oh=00_AQVZXoATekRQzqDgCF1X92MJm6aGVvz7anAIDvSDBqR_UA&oe=6B25ED85"
+   ],
+   "first_shown": "2026-09-16",
+   "last_shown": "2026-12-14",
+   "placements": [
+    "FACEBOOK",
+    "INSTAGRAM",
+    "AUDIENCE_NETWORK",
+    "MESSENGER",
+    "THREADS"
+   ],
+   "country": "AR",
+   "reach": null,
+   "active": true,
+   "format": "DCO",
+   "library_url": "https://www.facebook.com/ads/library/?id=1800590937608114"
+  },
+  {
+   "platform": "meta",
+   "advertiser": "Rappi",
+   "advertiser_id": "159070314716838",
+   "ad_id": "3545550072274429",
+   "text": "Cada día son miles los que buscan dónde pedir. Sumate a Rappi y convertí esa demanda en ventas para tu negocio",
+   "title": "Más clientes te están esperando",
+   "link": "https://merchants.rappi.com/es-ar/restaurants",
+   "media_urls": [
+    "https://scontent.fepa5-1.fna.fbcdn.net/v/t39.35426-6/823758804_2410836382986604_2426329756747300712_n.jpg?stp=dst-jpg_s600x600_tt6&_nc_cat=109&_nc_map=urlgen_bucketless&ccb=1-7&_nc_sid=c53f8f&_nc_ohc=O_IyeEAbEG8Q7kNvwFr9aeW&_nc_oc=AdpdubUROV3ovwcTRp2Mz0y2X2I0Wn0Y0csxfVAIY57HSt7XJOiQT-okI58tCgd6Q4wXpwI64u9r4nbJhK6IdkDB&_nc_zt=14&_nc_ht=scontent.fepa5-1.fna&_nc_gid=YQXYxRsthyNdwwSoK-IT3A&_nc_ss=79389&oh=00_AQUtdn_iA-12DsHtdgS4ryGIA2Ehwee4acdRtYDnmkz9JQ&oe=6B260073",
+    "https://scontent.fepa5-1.fna.fbcdn.net/v/t39.35426-6/819603228_1927542328220120_5744387151042074691_n.jpg?stp=dst-jpg_s600x600_tt6&_nc_cat=104&_nc_map=urlgen_bucketless&ccb=1-7&_nc_sid=c53f8f&_nc_ohc=jtAS7RezouUQ7kNvwF-zyNF&_nc_oc=AdqPZVZVlg-lBB5TwKbKbevRVnkYLakCMSTZS2MKFNR42_GNYfcaH1dW9rPFCCVy4n3rFHor_hW5T-AFc3W7eFQ2&_nc_zt=14&_nc_ht=scontent.fepa5-1.fna&_nc_gid=YQXYxRsthyNdwwSoK-IT3A&_nc_ss=79389&oh=00_AQXjm7Al4BpoLs05pJrDZkN0Rpby5899a8RlOsJP5Y-qbA&oe=6B260B4D",
+    "https://scontent.faep33-1.fna.fbcdn.net/v/t39.35426-6/822309002_2132793894314283_7893679506120183606_n.jpg?stp=dst-jpg_s600x600_tt6&_nc_cat=108&_nc_map=urlgen_bucketless&ccb=1-7&_nc_sid=c53f8f&_nc_ohc=cw6wV79hxsYQ7kNvwEbyMOo&_nc_oc=Adolv25CBFdwSq5Env-mGZL9Vzgv0DQk2kxYv5T6-U19e6UU6LZTNHooAek33938Cq_TGv9kj2LwsiV8RbagX9V2&_nc_zt=14&_nc_ht=scontent.faep33-1.fna&_nc_gid=YQXYxRsthyNdwwSoK-IT3A&_nc_ss=79389&oh=00_AQWxcgChF-rnrWo0B83SBt-278O5gLVGoXBK_UjiOsbyIg&oe=6B2610D7"
+   ],
+   "first_shown": "2026-09-24",
+   "last_shown": "2026-12-14",
+   "placements": [
+    "FACEBOOK",
+    "INSTAGRAM",
+    "AUDIENCE_NETWORK",
+    "MESSENGER",
+    "WHATSAPP",
+    "THREADS"
+   ],
+   "country": "AR",
+   "reach": null,
+   "active": true,
+   "format": "DCO",
+   "library_url": "https://www.facebook.com/ads/library/?id=3545550072274429"
+  },
+  {
+   "platform": "meta",
+   "advertiser": "Rappi",
+   "advertiser_id": "159070314716838",
+   "ad_id": "1638517194654449",
+   "text": "No te quedes a mitad de camino. Finalizá tu registro en Rappi y empezá a recibir más pedidos. 🚀",
+   "title": "¡Tu restaurante puede vender más!",
+   "link": "https://merchants.rappi.com/es-ar/restaurants",
+   "media_urls": [
+    "https://scontent.faep33-1.fna.fbcdn.net/v/t39.35426-6/796958382_28305452792456016_1380689028653236566_n.jpg?stp=dst-jpg_s600x600_tt6&_nc_cat=103&_nc_map=urlgen_bucketless&ccb=1-7&_nc_sid=c53f8f&_nc_ohc=T6V9kAT18WEQ7kNvwEtRIZi&_nc_oc=AdpGEs0O8pXDxjGtKGA66ajnSAadZj-uZ_D_4EG4GhY6O6O4FmCUQjR4Tc44rDNNmBEFkk32ECjpbXn9RL4_9ylt&_nc_zt=14&_nc_ht=scontent.faep33-1.fna&_nc_gid=YQXYxRsthyNdwwSoK-IT3A&_nc_ss=79389&oh=00_AQUmEkqeb6ST7KGFblKryqXZtvuw8HDZAZ1FpyDKxYC1Zw&oe=6B260AFC",
+    "https://scontent.flpg4-1.fna.fbcdn.net/v/t39.35426-6/812903659_1082641858009469_3733959266025888117_n.jpg?stp=dst-jpg_s600x600_tt6&_nc_cat=109&_nc_map=urlgen_bucketless&ccb=1-7&_nc_sid=c53f8f&_nc_ohc=7a1MWVhLz3UQ7kNvwH16Rzi&_nc_oc=Adr1SgekX7RKJG0jB7_XBCUTrhHqlbp1hCsrm9lnX2wOepvKhumQmEdlyNE3a4dRKrANnaLArjjJcFZ7rYp_MZCR&_nc_zt=14&_nc_ht=scontent.flpg4-1.fna&_nc_gid=YQXYxRsthyNdwwSoK-IT3A&_nc_ss=79389&oh=00_AQVVpcUr2MHwSckgGX02FomA4trQrkELFdiEc8n-xICYzw&oe=6B25E0EC",
+    "https://scontent.fepa5-1.fna.fbcdn.net/v/t39.35426-6/812781746_928476489919241_8647910040118375388_n.jpg?stp=dst-jpg_s600x600_tt6&_nc_cat=111&_nc_map=urlgen_bucketless&ccb=1-7&_nc_sid=c53f8f&_nc_ohc=arBWRrpxkIYQ7kNvwGM2EaN&_nc_oc=AdprWbXhaoibTdqQyp_trIFVem3Dr-BYBa29DiEVkAxUy9oXXFisLNrZ6ZKrcTZzY9Yhoos1ub7u7KUZaOl7-UjB&_nc_zt=14&_nc_ht=scontent.fepa5-1.fna&_nc_gid=YQXYxRsthyNdwwSoK-IT3A&_nc_ss=79389&oh=00_AQXhnaOd287l43oQp2cpbOylMMH6K1Nq6B3lhzOrC_I0wQ&oe=6B25F4E0"
+   ],
+   "first_shown": "2026-09-16",
+   "last_shown": "2026-12-14",
+   "placements": [
+    "FACEBOOK",
+    "INSTAGRAM",
+    "AUDIENCE_NETWORK",
+    "MESSENGER",
+    "THREADS"
+   ],
+   "country": "AR",
+   "reach": null,
+   "active": true,
+   "format": "DCO",
+   "library_url": "https://www.facebook.com/ads/library/?id=1638517194654449"
+  }
+ ],
+ "ok": true,
+ "seconds": 13.7,
+ "cmd": "ad-libraries ads meta rappi.com.ar --country AR --limit 5"
+}

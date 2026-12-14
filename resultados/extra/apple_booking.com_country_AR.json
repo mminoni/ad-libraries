@@ -1,0 +1,59 @@
+{
+ "platform": "apple",
+ "command": "ads",
+ "query": "booking.com",
+ "country": "AR",
+ "advertisers": [
+  {
+   "platform": "apple",
+   "id": "367003842",
+   "name": "Booking.com",
+   "ad_count": null,
+   "kind": "DEVELOPER",
+   "note": ""
+  },
+  {
+   "platform": "apple",
+   "id": "718343891",
+   "name": "BookingGroup Ltd.",
+   "ad_count": null,
+   "kind": "DEVELOPER",
+   "note": ""
+  },
+  {
+   "platform": "apple",
+   "id": "6757133270",
+   "name": "Booking Calendar&CRM:Appo Log",
+   "ad_count": null,
+   "kind": "APP",
+   "note": ""
+  },
+  {
+   "platform": "apple",
+   "id": "367003839",
+   "name": "Booking.com: Hotels & Travel",
+   "ad_count": null,
+   "kind": "APP",
+   "note": ""
+  },
+  {
+   "platform": "apple",
+   "id": "1447803140",
+   "name": "Bookingautos",
+   "ad_count": null,
+   "kind": "APP",
+   "note": ""
+  }
+ ],
+ "advertiser": {
+  "platform": "apple",
+  "id": "367003842",
+  "name": "Booking.com",
+  "ad_count": null,
+  "kind": "DEVELOPER",
+  "note": ""
+ },
+ "ok": false,
+ "error": "SourceError: Apple ad-repository-ads HTTP 400: {\"errors\":[{\"messageCode\":\"INVALID_INPUT\",\"message\":\"Invalid country code present...\",\"field\":\"AR\"}]}",
+ "seconds": 1.0
+}

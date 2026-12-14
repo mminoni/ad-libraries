@@ -1,0 +1,342 @@
+{
+ "platform": "meta",
+ "command": "ads",
+ "query": "Naranja X",
+ "country": "AR",
+ "advertisers": [
+  {
+   "platform": "meta",
+   "id": "155986701109376",
+   "name": "Naranja X",
+   "ad_count": 21,
+   "kind": "",
+   "note": "21 de 30 anuncios de la muestra en AR"
+  },
+  {
+   "platform": "meta",
+   "id": "783978381472952",
+   "name": "naranja x",
+   "ad_count": 0,
+   "kind": "",
+   "note": "typeahead; sin anuncios en la muestra"
+  },
+  {
+   "platform": "meta",
+   "id": "221075637748932",
+   "name": "Naranja X",
+   "ad_count": 0,
+   "kind": "",
+   "note": "typeahead; sin anuncios en la muestra"
+  },
+  {
+   "platform": "meta",
+   "id": "370360256164931",
+   "name": "naranja X",
+   "ad_count": 0,
+   "kind": "",
+   "note": "typeahead; sin anuncios en la muestra"
+  },
+  {
+   "platform": "meta",
+   "id": "906733105861103",
+   "name": "Naranja X",
+   "ad_count": 0,
+   "kind": "",
+   "note": "typeahead; sin anuncios en la muestra"
+  },
+  {
+   "platform": "meta",
+   "id": "559740337231893",
+   "name": "naranja x",
+   "ad_count": 0,
+   "kind": "",
+   "note": "typeahead; sin anuncios en la muestra"
+  },
+  {
+   "platform": "meta",
+   "id": "671372862736377",
+   "name": "Naranja x",
+   "ad_count": 0,
+   "kind": "",
+   "note": "typeahead; sin anuncios en la muestra"
+  },
+  {
+   "platform": "meta",
+   "id": "1003720526162074",
+   "name": "Naranja x",
+   "ad_count": 0,
+   "kind": "",
+   "note": "typeahead; sin anuncios en la muestra"
+  },
+  {
+   "platform": "meta",
+   "id": "1013890515150171",
+   "name": "NARANJA X",
+   "ad_count": 0,
+   "kind": "",
+   "note": "typeahead; sin anuncios en la muestra"
+  },
+  {
+   "platform": "meta",
+   "id": "685441544658052",
+   "name": "naranja x",
+   "ad_count": 0,
+   "kind": "",
+   "note": "typeahead; sin anuncios en la muestra"
+  },
+  {
+   "platform": "meta",
+   "id": "1093543230506209",
+   "name": "NARANJA X",
+   "ad_count": 0,
+   "kind": "",
+   "note": "typeahead; sin anuncios en la muestra"
+  },
+  {
+   "platform": "meta",
+   "id": "1069658726241507",
+   "name": "Naranja X",
+   "ad_count": 0,
+   "kind": "",
+   "note": "typeahead; sin anuncios en la muestra"
+  },
+  {
+   "platform": "meta",
+   "id": "689716947551683",
+   "name": "Naranja X",
+   "ad_count": 0,
+   "kind": "",
+   "note": "typeahead; sin anuncios en la muestra"
+  },
+  {
+   "platform": "meta",
+   "id": "23221995011",
+   "name": "Mercado Libre",
+   "ad_count": 2,
+   "kind": "",
+   "note": "2 de 30 anuncios de la muestra en AR"
+  },
+  {
+   "platform": "meta",
+   "id": "151609045347",
+   "name": "Made-in-China.com",
+   "ad_count": 1,
+   "kind": "",
+   "note": "1 de 30 anuncios de la muestra en AR"
+  },
+  {
+   "platform": "meta",
+   "id": "625548844277290",
+   "name": "MOOV",
+   "ad_count": 1,
+   "kind": "",
+   "note": "1 de 30 anuncios de la muestra en AR"
+  },
+  {
+   "platform": "meta",
+   "id": "107472568723605",
+   "name": "Nave Negocios",
+   "ad_count": 1,
+   "kind": "",
+   "note": "1 de 30 anuncios de la muestra en AR"
+  },
+  {
+   "platform": "meta",
+   "id": "161776827248470",
+   "name": "Bringeri",
+   "ad_count": 1,
+   "kind": "",
+   "note": "1 de 30 anuncios de la muestra en AR"
+  },
+  {
+   "platform": "meta",
+   "id": "198405889912",
+   "name": "Córdoba Shopping",
+   "ad_count": 1,
+   "kind": "",
+   "note": "1 de 30 anuncios de la muestra en AR"
+  },
+  {
+   "platform": "meta",
+   "id": "1211114139096045",
+   "name": "MisterCell Cba",
+   "ad_count": 1,
+   "kind": "",
+   "note": "1 de 30 anuncios de la muestra en AR"
+  },
+  {
+   "platform": "meta",
+   "id": "515741011867919",
+   "name": "Colchonería San Vicente",
+   "ad_count": 1,
+   "kind": "",
+   "note": "1 de 30 anuncios de la muestra en AR"
+  },
+  {
+   "platform": "meta",
+   "id": "622753627579172",
+   "name": "ARCA ARGENTINA",
+   "ad_count": 0,
+   "kind": "",
+   "note": "typeahead; sin anuncios en la muestra"
+  },
+  {
+   "platform": "meta",
+   "id": "846786105174059",
+   "name": "Osprera Medicina Y Salud",
+   "ad_count": 0,
+   "kind": "",
+   "note": "typeahead; sin anuncios en la muestra"
+  }
+ ],
+ "advertiser": {
+  "platform": "meta",
+  "id": "155986701109376",
+  "name": "Naranja X",
+  "ad_count": 21,
+  "kind": "",
+  "note": "21 de 30 anuncios de la muestra en AR"
+ },
+ "ads": [
+  {
+   "platform": "meta",
+   "advertiser": "Naranja X",
+   "advertiser_id": "155986701109376",
+   "ad_id": "1192228176700554",
+   "text": "Si aparece un imprevisto 🏚️ aparece una Tarjeta de crédito de Naranja X.",
+   "title": "En un mundo lleno de imprevistos llega “Comando Naranja X” con Préstamos, Tarjeta de crédito, Cuotas sin tarjeta y Tarjeta con respaldo. Naranja X, qué lindo es poder.",
+   "link": "https://www.naranjax.com/tarjetas-de-credito/con-respaldo?utm_source=mt&utm_medium=alc&utm_campaign=br-credito&utm_content=caps2-tcr",
+   "media_urls": [
+    "https://video.faep33-1.fna.fbcdn.net/o1/v/t2/f2/m366/AQO80myw7ia7AH59oJxeVQWDPnaAJ8Ytetp0UyWwhXCFPCkpBQggHTkdN4Km7JZ7947862IIGaYd_fWjO4fdnepWZjLEdQylzfJHB2x-5Lh_-Q.mp4?_nc_cat=102&_nc_oc=Ado1ZOP5io33QhL-RZRcPGpOOkt7z9AAL2554MYRyyMh-1S6i-x78qAoP6H_e89kdRZge43R1CERThfLdD6Hqvrt&_nc_sid=b66105&_nc_ht=video.faep33-1.fna.fbcdn.net&_nc_ohc=RbvOOp2v0PkQ7kNvwE4y-rK&efg=eyJ2ZW5jb2RlX3RhZyI6Inhwdl9wcm9ncmVzc2l2ZS5WSV9VU0VDQVNFX1BST0RVQ1RfVFlQRS4uQzMuNzIwLmRhc2hfaDI2NC1iYXNpYy1nZW4yXzcyMHAiLCJ4cHZfYXNzZXRfaWQiOjI5NDA1NTUzMDIyNDM5NjcyLCJhc3NldF9hZ2VfZGF5cyI6MTUsInZpX3VzZWNhc2VfaWQiOjEwNzk5LCJkdXJhdGlvbl9zIjoyNywidXJsZ2VuX3NvdXJjZSI6Ind3dyJ9&ccb=17-1&vs=e30bdb1389914c27&_nc_vs=HBksFQIYRWZiX2VwaGVtZXJhbC8zMzIyQkE3Q0MxQUY0QjkzQTgxQTkyMjIyRjIwOTA3OV9tdF8xX3ZpZGVvX2Rhc2hpbml0Lm1wNBUAAsgBEgAVAhhAZmJfcGVybWFuZW50LzY3ODQ4RDk2RkMxMjQzRjJBMzBFMThCM0UwMjgxNTQ0X2F1ZGlvX2Rhc2hpbml0Lm1wNBUCAsgBEgAoABgAGwOIB3VzZV9vaWwBMRJwcm9ncmVzc2l2ZV9yZWNpcGUBMRJjb3B5X3NhbXBsZV9ncm91cHMBMRUAACbww5zluoy8aBUCKAJDMywXQDsAAAAAAAAYGWRhc2hfaDI2NC1iYXNpYy1nZW4yXzcyMHARAHUAZd6oAQA&_nc_gid=DDxVCu7AuqrSnvztqqn2Ow&_nc_map=urlgen_bucketless&_nc_zt=28&_nc_enc=U11mjHlDsqdSPpRW25rIxhfxs4wo-B5---h9mHIVofxAxF76AU8yLykOjgpxek5rlwfjHhsDr-3udQyQWI0EVOYegxJa8fnBnmSnMYALsm4vW7YYn8NMnmLhtmA&oh=00_AQUMSoVojWv-hIfdh8WNbsZ7MaiZOgA6bw-a9PckAkYKaQ&oe=6B25DD6E",
+    "https://scontent.fepa4-1.fna.fbcdn.net/v/t39.35426-6/931444074_1173005305282559_5856972493370618739_n.jpg?_nc_cat=105&_nc_map=urlgen_bucketless&ccb=1-7&_nc_sid=c53f8f&_nc_ohc=rRDd_9PYIYcQ7kNvwGPMXqb&_nc_oc=Adr-5xpA3PvJK_v6IBzlRVWwpkngkkiyhsBDjn9zFhAuAQYXvGMOpDNLPkJiF1g3Rc_h_VytsP7ybhp-Br5V2PJW&_nc_zt=14&_nc_ht=scontent.fepa4-1.fna&_nc_gid=DDxVCu7AuqrSnvztqqn2Ow&_nc_ss=79389&oh=00_AQUXXSRJpW-z9LU5R2UYKNbHLyKNZtt82wFBKXs_WL8VBQ&oe=6B25F883",
+    "https://video.flpg4-1.fna.fbcdn.net/o1/v/t2/f2/m366/AQOaMplbqTATLE2tFAECEa2-Rcm7ZCWNKXQHsNBxPY9pfx4ESV6Rb3aLtoor2b4csYmlocS9Ez-oHEXXK0JoW53bg2U7wweaFaJy_lJVNFGGkQ.mp4?_nc_cat=105&_nc_oc=AdoZm39MF_bpCgKEPluCs4afsxkkSyllX4gewNSdkFxurekl7LpXeXn7VTE1oHiaZIsHS43McTMPleIolr-Gppe1&_nc_sid=b66105&_nc_ht=video.flpg4-1.fna.fbcdn.net&_nc_ohc=vZ1WsI09wboQ7kNvwGLpXb_&efg=eyJ2ZW5jb2RlX3RhZyI6Inhwdl9wcm9ncmVzc2l2ZS5WSV9VU0VDQVNFX1BST0RVQ1RfVFlQRS4uQzMuMTI4MC5kYXNoX2gyNjQtYmFzaWMtZ2VuMl83MjBwIiwieHB2X2Fzc2V0X2lkIjoxNDMyODkzMzA4ODM0NDYxLCJhc3NldF9hZ2VfZGF5cyI6MTUsInZpX3VzZWNhc2VfaWQiOjEwNzk5LCJkdXJhdGlvbl9zIjoyNywidXJsZ2VuX3NvdXJjZSI6Ind3dyJ9&ccb=17-1&vs=c13a9e5ff50d2456&_nc_vs=HBksFQIYRWZiX2VwaGVtZXJhbC8wNUYzMzU0ODFGMEM0Q0IwOTkzOUEwQjlGRDU4Q0I1MV9tdF8xX3ZpZGVvX2Rhc2hpbml0Lm1wNBUAAsgBEgAVAhhAZmJfcGVybWFuZW50Lzg0MzAwQTNBMTUxNzQxMDk4QTEzMjJBRjk5MDNGODRGX2F1ZGlvX2Rhc2hpbml0Lm1wNBUCAsgBEgAoABgAGwOIB3VzZV9vaWwBMRJwcm9ncmVzc2l2ZV9yZWNpcGUBMRJjb3B5X3NhbXBsZV9ncm91cHMBMRUAACa6yuSKr82LBRUCKAJDMywXQDsAAAAAAAAYGWRhc2hfaDI2NC1iYXNpYy1nZW4yXzcyMHARAHUAZd6oAQA&_nc_gid=DDxVCu7AuqrSnvztqqn2Ow&_nc_map=urlgen_bucketless&_nc_zt=28&_nc_enc=U6RHt84lzHFq1TjEJbscget9a7AtszJ0rLE56i6cb8-1VWIBUWbtKNPPi7HdOSKL62BUFW-zG9uacSSuaCvbL6yo-C8r5rIYUAjYYDfdGENakJsnCFVpQO--2cM&oh=00_AQWh4at6nGBbREk4A-4blWnhubZsSE350OjGF336hY4cxQ&oe=6B260DD7",
+    "https://scontent.flpg4-1.fna.fbcdn.net/v/t39.35426-6/927435214_1002013295789553_4239730008173604711_n.jpg?_nc_cat=104&_nc_map=urlgen_bucketless&ccb=1-7&_nc_sid=c53f8f&_nc_ohc=WJpO2Khkd6AQ7kNvwHL-A6k&_nc_oc=AdqUuzmeuK1iAPr3lk-7MSaYcGNt6bNlLZW0Nzph2IZ2NaM6EUYAWPc7fgdQjxK8jBj5PpkiDdQZejJ1Q072oy1G&_nc_zt=14&_nc_ht=scontent.flpg4-1.fna&_nc_gid=DDxVCu7AuqrSnvztqqn2Ow&_nc_ss=79389&oh=00_AQUzpzDBtSfrAhrBVfiv6eUa_VtfAMhc7hCFWD3Hm8XPOg&oe=6B26021B",
+    "https://video.faep33-1.fna.fbcdn.net/o1/v/t2/f2/m366/AQNICfYwIG4oqs402qcrZlglWBpT_JIdgCa-dOMppucIBt2yPaC-Y5d1nuZ5EbPrSAs9MKNoThPNKJSf-ipR2ubye35F5KFr-YF76BeIvBZHDQ.mp4?_nc_cat=102&_nc_oc=AdpbYG9dvav-dLhIyfbe4oa0Ymlz3MIOtMyNSbQJwC_Q8Rl4lU9mKJchYChv01ID8Jcg3rdW2u8p3xF9zmQiTOKZ&_nc_sid=b66105&_nc_ht=video.faep33-1.fna.fbcdn.net&_nc_ohc=nCQH2_nJEiEQ7kNvwF3QRMv&efg=eyJ2ZW5jb2RlX3RhZyI6Inhwdl9wcm9ncmVzc2l2ZS5WSV9VU0VDQVNFX1BST0RVQ1RfVFlQRS4uQzMuNzIwLmRhc2hfaDI2NC1iYXNpYy1nZW4yXzcyMHAiLCJ4cHZfYXNzZXRfaWQiOjE2ODcwODY1MDI4NzU5NTYsImFzc2V0X2FnZV9kYXlzIjoxNSwidmlfdXNlY2FzZV9pZCI6MTA3OTksImR1cmF0aW9uX3MiOjI3LCJ1cmxnZW5fc291cmNlIjoid3d3In0%3D&ccb=17-1&vs=fb8de87131499e81&_nc_vs=HBksFQIYRWZiX2VwaGVtZXJhbC8xMjQyRTA3M0M5Qjc0RjUyQTA2RDM4NDI0Q0U0RDQ4N19tdF8xX3ZpZGVvX2Rhc2hpbml0Lm1wNBUAAsgBEgAVAhhAZmJfcGVybWFuZW50LzNCNTI3RkU2NjE5ODRCOTFCRThDQkQ4NTBCMzFGODg1X2F1ZGlvX2Rhc2hpbml0Lm1wNBUCAsgBEgAoABgAGwOIB3VzZV9vaWwBMRJwcm9ncmVzc2l2ZV9yZWNpcGUBMRJjb3B5X3NhbXBsZV9ncm91cHMBMRUAACbozKz7rZn_BRUCKAJDMywXQDsAAAAAAAAYGWRhc2hfaDI2NC1iYXNpYy1nZW4yXzcyMHARAHUAZd6oAQA&_nc_gid=DDxVCu7AuqrSnvztqqn2Ow&_nc_map=urlgen_bucketless&_nc_zt=28&_nc_enc=U748qX8YsyY1Qd08U8iYhm8dqwfjLgVAsxZUa-515Dp95sjyMyOMIiqQi9rpFfLrMeQw58garTUmKffLTEOtAB287k9wf5buUE41Bf23Z3fffjsx2kltEq9IpvY&oh=00_AQUGXuzkbHhnsHXcAY3N_QTKtKdy2CzIDW5cMy51JXRp9Q&oe=6B25EB1E",
+    "https://scontent.faep33-1.fna.fbcdn.net/v/t39.35426-6/933497894_1489677003357181_8996765645366562263_n.jpg?_nc_cat=106&_nc_map=urlgen_bucketless&ccb=1-7&_nc_sid=c53f8f&_nc_ohc=kjF8vEGkjLQQ7kNvwHwY-Ai&_nc_oc=AdpgymX6KIn8O74VNwba7mX9CZSq3ELQbIC7ye7UlPewksskwB5lOcWncriidQROa1qQLCLg_0nMOBSJZBWQ9VCM&_nc_zt=14&_nc_ht=scontent.faep33-1.fna&_nc_gid=DDxVCu7AuqrSnvztqqn2Ow&_nc_ss=79389&oh=00_AQVFVPtOzlQ2k0uo1ePyqBTZwP4wQepJhuItgxL5wt_K6g&oe=6B2605A3"
+   ],
+   "first_shown": "2026-11-29",
+   "last_shown": "2026-12-14",
+   "placements": [
+    "FACEBOOK",
+    "INSTAGRAM"
+   ],
+   "country": "AR",
+   "reach": null,
+   "active": true,
+   "format": "DCO",
+   "library_url": "https://www.facebook.com/ads/library/?id=1192228176700554"
+  },
+  {
+   "platform": "meta",
+   "advertiser": "Naranja X",
+   "advertiser_id": "155986701109376",
+   "ad_id": "1199089456121909",
+   "text": "Si aparece un imprevisto🧊 aparece una Tarjeta de crédito de Naranja X.",
+   "title": "En un mundo lleno de imprevistos llega “Comando Naranja X” con Préstamos, Tarjeta de crédito, Cuotas sin tarjeta y Tarjeta con respaldo. Naranja X, qué lindo es poder.",
+   "link": "https://www.naranjax.com/tarjetas-de-credito?utm_source=mt&utm_medium=alc&utm_campaign=br-credito&utm_content=caps4-tct",
+   "media_urls": [
+    "https://video.faep33-1.fna.fbcdn.net/o1/v/t2/f2/m366/AQNPUIeV8P6MKxgOqu3_JwuCDCcxiQiZZqRnJOHabXhVSJrk7a-ZxBNc9u_Xz-TQNmEaUYpi9fGJ2QFxngW3XvvfMK8n0RkkAbwoRGnVx_zAbg.mp4?_nc_cat=105&_nc_oc=AdqvV-Fk5nsgblLPTEAM-ScK7WdGVKyE9hi_RZjd7_gMV2AiOimn1eYwAMy88LXjU2KkR-euh008gAwAKfwHCJ0G&_nc_sid=b66105&_nc_ht=video.faep33-1.fna.fbcdn.net&_nc_ohc=oHcWq4l3qyoQ7kNvwGKbea5&efg=eyJ2ZW5jb2RlX3RhZyI6Inhwdl9wcm9ncmVzc2l2ZS5WSV9VU0VDQVNFX1BST0RVQ1RfVFlQRS4uQzMuNzIwLmRhc2hfaDI2NC1iYXNpYy1nZW4yXzcyMHAiLCJ4cHZfYXNzZXRfaWQiOjMwNjgxMzQxNjM1MjI3MTQsImFzc2V0X2FnZV9kYXlzIjoxNSwidmlfdXNlY2FzZV9pZCI6MTA3OTksImR1cmF0aW9uX3MiOjI5LCJ1cmxnZW5fc291cmNlIjoid3d3In0%3D&ccb=17-1&vs=16eab36adeda1417&_nc_vs=HBksFQIYRWZiX2VwaGVtZXJhbC8xNDUzQzNBMDU5RTc0MDFDQkIzREM2RUVCRDgyNTIxRl9tdF8xX3ZpZGVvX2Rhc2hpbml0Lm1wNBUAAsgBEgAVAhhAZmJfcGVybWFuZW50LzdEOTk0MTAwQjBBMDRBNUI5NzVENzAwRDY4M0VDMUVBX2F1ZGlvX2Rhc2hpbml0Lm1wNBUCAsgBEgAoABgAGwOIB3VzZV9vaWwBMRJwcm9ncmVzc2l2ZV9yZWNpcGUBMRJjb3B5X3NhbXBsZV9ncm91cHMBMRUAACa0koXv9JzzChUCKAJDMywXQD3hR64UeuEYGWRhc2hfaDI2NC1iYXNpYy1nZW4yXzcyMHARAHUAZd6oAQA&_nc_gid=DDxVCu7AuqrSnvztqqn2Ow&_nc_map=urlgen_bucketless&_nc_zt=28&_nc_enc=U318RLKoHtUqrfpV92REQ-1l3t3TLtjfIpkLykQewKZT-alfqrsdCpDsIQJkDzxZMseBhhMpy7esIgDKfS8YfS4eCniNb4p8FJDBijDX7t0wGC_ogAmEN1VhjXI&oh=00_AQV773E8I_vyKP0d4LAmulaZ4Bz3nBwu36csg3qJchsmsg&oe=6B25FC7B",
+    "https://scontent.fepa4-1.fna.fbcdn.net/v/t39.35426-6/936086950_1427193893817980_3086879617957307474_n.jpg?_nc_cat=111&_nc_map=urlgen_bucketless&ccb=1-7&_nc_sid=c53f8f&_nc_ohc=9WX-XScM2LsQ7kNvwGGd70g&_nc_oc=AdqxRsFmM_qd0r0TdMujeSDEuSgd4ILvVuDQRujhfaW2idcHzKDOkD5PJn4MUIEzs3O36xlccI8ShngZsoE_FIYK&_nc_zt=14&_nc_ht=scontent.fepa4-1.fna&_nc_gid=DDxVCu7AuqrSnvztqqn2Ow&_nc_ss=79389&oh=00_AQWXy_AL46FLw9DBVVRBUVVN3GoF9Pgbyc54hBH78FwjYg&oe=6B25FD97",
+    "https://video.fepa4-1.fna.fbcdn.net/o1/v/t2/f2/m366/AQMzQtXSm9y2Ek_acMWMBx9iKknqnAh-vECsxZ3R654vGi3lwJQF5MeIy5sLzSs78vTmt9PnqbR8v6R6CSbML0n8K_WlawsFONKaFZLdZ5icOA.mp4?_nc_cat=102&_nc_oc=AdqHvwmgdgpdcDtYpPTg4fWOqGmrVc4vTLoWiVJx7kGbsFg2kw59R8ixb9mhbXd_6g_RYXBLQRmwhKA5E-VD5FFb&_nc_sid=b66105&_nc_ht=video.fepa4-1.fna.fbcdn.net&_nc_ohc=VX6Pw33quq4Q7kNvwHT1ztm&efg=eyJ2ZW5jb2RlX3RhZyI6Inhwdl9wcm9ncmVzc2l2ZS5WSV9VU0VDQVNFX1BST0RVQ1RfVFlQRS4uQzMuMTI4MC5kYXNoX2gyNjQtYmFzaWMtZ2VuMl83MjBwIiwieHB2X2Fzc2V0X2lkIjoxNjQwNTA4OTkxMTA4ODE4LCJhc3NldF9hZ2VfZGF5cyI6MTUsInZpX3VzZWNhc2VfaWQiOjEwNzk5LCJkdXJhdGlvbl9zIjoyOSwidXJsZ2VuX3NvdXJjZSI6Ind3dyJ9&ccb=17-1&vs=49841fae504c74fc&_nc_vs=HBksFQIYRWZiX2VwaGVtZXJhbC9FMDZGRDg1N0U4NTI0RjA1QkZCOEMwRDA4NjI3RDUyOF9tdF8xX3ZpZGVvX2Rhc2hpbml0Lm1wNBUAAsgBEgAVAhhAZmJfcGVybWFuZW50L0JFNDUzNDg1QTJCMTQ1OEE4RUM2REZCNjQ2ODY3Rjc4X2F1ZGlvX2Rhc2hpbml0Lm1wNBUCAsgBEgAoABgAGwOIB3VzZV9vaWwBMRJwcm9ncmVzc2l2ZV9yZWNpcGUBMRJjb3B5X3NhbXBsZV9ncm91cHMBMRUAACak29O6mILqBRUCKAJDMywXQD3hR64UeuEYGWRhc2hfaDI2NC1iYXNpYy1nZW4yXzcyMHARAHUAZd6oAQA&_nc_gid=DDxVCu7AuqrSnvztqqn2Ow&_nc_map=urlgen_bucketless&_nc_zt=28&_nc_enc=UxvTOQg88t8EOgv5-nDfsvMURfrFQn6TRMj7tzPPfIlhux6N0qs-xhqAP_3jdNy7ILc2JdnxyNzHhI4ndTRxN2_PwSJK5yRKBq52duRMKcGA29vvASz6QMPy9d4&oh=00_AQV61e0TNJaOLGVPKT7XrdNgvLcjn_9PzC9VHs22OYuPDQ&oe=6B2604C2",
+    "https://scontent.flpg4-1.fna.fbcdn.net/v/t39.35426-6/922052208_3754941267987484_4024212128714072128_n.jpg?_nc_cat=106&_nc_map=urlgen_bucketless&ccb=1-7&_nc_sid=c53f8f&_nc_ohc=2c238BKhry4Q7kNvwHGDCOm&_nc_oc=AdorbOBi_7siCVjJyYM9hDLHN3K2h-h5pg_KSSN8PYr9HTscNiILjHFp7rGteY9sGiQBSLDehTqTOXbZHKAvdv6F&_nc_zt=14&_nc_ht=scontent.flpg4-1.fna&_nc_gid=DDxVCu7AuqrSnvztqqn2Ow&_nc_ss=79389&oh=00_AQUWPQmIWCcDQAGpzOaIR1cdRuKc2M_hvWmNP2x6XFxV7w&oe=6B25F6A7",
+    "https://video.fepa4-1.fna.fbcdn.net/o1/v/t2/f2/m366/AQMVYB4AfQiw4Nr_AdWROHmc5P4pF1l170bxBw8N8cElGuYEzoAdfi2kk_hNQ3_dRVecdEecfWLtz07IOllve8gMsu6eOBxzbiXhZmj7Se3CHg.mp4?_nc_cat=109&_nc_oc=Adput-4pYJ-RCaD4AMUnslYOiz-hM1LGwfIeH7eSnEGfprdnmTey8U2xONOHZ9GM1SnCTljhCyBxFYb66bFMh9b4&_nc_sid=b66105&_nc_ht=video.fepa4-1.fna.fbcdn.net&_nc_ohc=udjXklsFka4Q7kNvwFweEBB&efg=eyJ2ZW5jb2RlX3RhZyI6Inhwdl9wcm9ncmVzc2l2ZS5WSV9VU0VDQVNFX1BST0RVQ1RfVFlQRS4uQzMuNzIwLmRhc2hfaDI2NC1iYXNpYy1nZW4yXzcyMHAiLCJ4cHZfYXNzZXRfaWQiOjExMzk3Njg2NTIyMzk5MDMsImFzc2V0X2FnZV9kYXlzIjoxNSwidmlfdXNlY2FzZV9pZCI6MTA3OTksImR1cmF0aW9uX3MiOjI5LCJ1cmxnZW5fc291cmNlIjoid3d3In0%3D&ccb=17-1&vs=b34698a30192f8b7&_nc_vs=HBksFQIYRWZiX2VwaGVtZXJhbC8xMEQyNEUyQTU5N0Q0NDQ2QTg1QUZBMDQ4MzYwNjAwNF9tdF8xX3ZpZGVvX2Rhc2hpbml0Lm1wNBUAAsgBEgAVAhhAZmJfcGVybWFuZW50LzYxMEJFMjZBMzg5NjRGOURCQTM5Nzc0REJCMEI2NTJGX2F1ZGlvX2Rhc2hpbml0Lm1wNBUCAsgBEgAoABgAGwOIB3VzZV9vaWwBMRJwcm9ncmVzc2l2ZV9yZWNpcGUBMRJjb3B5X3NhbXBsZV9ncm91cHMBMRUAACa-0KSaoqeGBBUCKAJDMywXQD3hR64UeuEYGWRhc2hfaDI2NC1iYXNpYy1nZW4yXzcyMHARAHUAZd6oAQA&_nc_gid=DDxVCu7AuqrSnvztqqn2Ow&_nc_map=urlgen_bucketless&_nc_zt=28&_nc_enc=U5gCLhKNWmOJKVEY9SXKiVHw6KeUs99wWgpWd7D_v85kAYsOkVe72mP1lhSaELJ0mNVrvMiJ3PZsgEJwdwJYFiRWlRRMlA3BrPnMeOBWiDD6XcU42O1XRiRJaQk&oh=00_AQVdaa9S1AdmHPLhOaiqrgQ86pav8dGeK_jmfqbpLLxWUA&oe=6B2605EF",
+    "https://scontent.fepa4-1.fna.fbcdn.net/v/t39.35426-6/928230430_1499403492059313_8472232499611130294_n.jpg?_nc_cat=111&_nc_map=urlgen_bucketless&ccb=1-7&_nc_sid=c53f8f&_nc_ohc=JgRJQ98Hf_4Q7kNvwG0HqCI&_nc_oc=AdptS6ZeWQi_FP0Qohj9vwf02RGToCA8pVsl7WwuiJUkUFlpXrIO--oFg4Xw699OZVFlWe4CupbPBRNpEPMbZ4w6&_nc_zt=14&_nc_ht=scontent.fepa4-1.fna&_nc_gid=DDxVCu7AuqrSnvztqqn2Ow&_nc_ss=79389&oh=00_AQW_c7MOQ3pbyUKSwnVL3nYJGD4ssxm_t1ZpLh01TbUOng&oe=6B25DC6A"
+   ],
+   "first_shown": "2026-11-29",
+   "last_shown": "2026-12-14",
+   "placements": [
+    "FACEBOOK",
+    "INSTAGRAM"
+   ],
+   "country": "AR",
+   "reach": null,
+   "active": true,
+   "format": "DCO",
+   "library_url": "https://www.facebook.com/ads/library/?id=1199089456121909"
+  },
+  {
+   "platform": "meta",
+   "advertiser": "Naranja X",
+   "advertiser_id": "155986701109376",
+   "ad_id": "1569701318077667",
+   "text": "Activá Nave dentro de tu app Naranja X. Seguís cobrando como siempre pero con más beneficios",
+   "title": "Activá Nave dentro de tu app Naranja X",
+   "link": "https://www.naranjax.com/comercios/nave",
+   "media_urls": [
+    "https://video.faep33-1.fna.fbcdn.net/o1/v/t2/f2/m366/AQN4A__2DIXQ-38FPN7Y0LYIJ6jDscfguAFFr-D9zzyGHU4kCCf8MArBSoiTaIfod1tJVmCnb_WkrzXCau8pbKt_JbDg-dX7IXUG6uFlYN4sIA.mp4?_nc_cat=108&_nc_oc=Adqdl66MHXYPQMtUajZDgJSPxP6S6xA1NboKHrZEJYE4RcqJxZpQQ2rBb3r1CR8MmZO3py_0NSdaKZTjwHNMZ2gx&_nc_sid=b66105&_nc_ht=video.faep33-1.fna.fbcdn.net&_nc_ohc=zwR1zh2QeNoQ7kNvwH6LwFo&efg=eyJ2ZW5jb2RlX3RhZyI6Inhwdl9wcm9ncmVzc2l2ZS5WSV9VU0VDQVNFX1BST0RVQ1RfVFlQRS4uQzMuNzIwLmRhc2hfaDI2NC1iYXNpYy1nZW4yXzcyMHAiLCJ4cHZfYXNzZXRfaWQiOjIzOTYwNDc5MjA4ODc5OTksImFzc2V0X2FnZV9kYXlzIjoxNjUsInZpX3VzZWNhc2VfaWQiOjEwNzk5LCJkdXJhdGlvbl9zIjoyOCwidXJsZ2VuX3NvdXJjZSI6Ind3dyJ9&ccb=17-1&vs=a66b14fc705a333c&_nc_vs=HBksFQIYRWZiX2VwaGVtZXJhbC9DMzRCMzFCODJBRUNGMTJGMTgxMERFOEQ4QzEyRjdBNF9tdF8xX3ZpZGVvX2Rhc2hpbml0Lm1wNBUAAsgBEgAVAhhAZmJfcGVybWFuZW50LzIxNEJFNkQ5OTQ3Qzk3OTVFQkVCNDNFMzhERUQzNTgwX2F1ZGlvX2Rhc2hpbml0Lm1wNBUCAsgBEgAoABgAGwOIB3VzZV9vaWwBMRJwcm9ncmVzc2l2ZV9yZWNpcGUBMRJjb3B5X3NhbXBsZV9ncm91cHMBMRUAACb-4oOTrMzBCBUCKAJDMywXQDyzMzMzMzMYGWRhc2hfaDI2NC1iYXNpYy1nZW4yXzcyMHARAHUAZd6oAQA&_nc_gid=DDxVCu7AuqrSnvztqqn2Ow&_nc_map=urlgen_bucketless&_nc_zt=28&_nc_enc=U-tGCAZTNciR9THqWuhKciaMf-6TZt-tN2gclpLAUsNYL2LPwJuDXkNHolfcX2ts6fz7wvhcAyKwObCV-imyrA_wOoSF_5iGu2YsabPS1zJkCS5Ts3-A4DekcA8&oh=00_AQXq8UNc6YfU6LRQKuB_keBV4MOCV8aF_3M61umIngejog&oe=6B25FD40",
+    "https://scontent.flpg4-1.fna.fbcdn.net/v/t39.35426-6/736510805_1689588632116165_88841947010773225_n.jpg?_nc_cat=111&_nc_map=urlgen_bucketless&ccb=1-7&_nc_sid=c53f8f&_nc_ohc=vGy5uqBqRyYQ7kNvwHQP8DN&_nc_oc=Adqo_NC5PhbmuPdMDXcZUXAxFsCIlTDlzJ5_kWS75mOhQmby88x_wccoajZAu96yJ64RW6001h2OmGLy9J1nhzvl&_nc_zt=14&_nc_ht=scontent.flpg4-1.fna&_nc_gid=DDxVCu7AuqrSnvztqqn2Ow&_nc_ss=79389&oh=00_AQWMa6-0ar2x7sOGFhDh6hcWoo3y4Opili6e1Ze4qMMOGA&oe=6B260BE9"
+   ],
+   "first_shown": "2026-07-17",
+   "last_shown": "2026-12-14",
+   "placements": [
+    "FACEBOOK",
+    "INSTAGRAM",
+    "AUDIENCE_NETWORK",
+    "MESSENGER",
+    "THREADS"
+   ],
+   "country": "AR",
+   "reach": null,
+   "active": true,
+   "format": "VIDEO",
+   "library_url": "https://www.facebook.com/ads/library/?id=1569701318077667"
+  },
+  {
+   "platform": "meta",
+   "advertiser": "Naranja X",
+   "advertiser_id": "155986701109376",
+   "ad_id": "1674687284068741",
+   "text": "Si aparece un imprevisto 💦 aparece un Préstamo en el acto y a tu medida de Naranja X.",
+   "title": "En un mundo lleno de imprevistos llega “Comando Naranja X” con Préstamos, Tarjeta de crédito, Cuotas sin tarjeta y Tarjeta con respaldo. Naranja X, qué lindo es poder.",
+   "link": "https://www.naranjax.com/prestamos?utm_source=mt&utm_medium=alc&utm_campaign=br-credito&utm_content=caps1-pre",
+   "media_urls": [
+    "https://video.fepa4-1.fna.fbcdn.net/o1/v/t2/f2/m366/AQMkj7Jvb5UYAIBVFczJ4e2A1N5z5fHhREN08nk370zwMNVtmvnDq8sAP_c3wQ6vKMKDSr640LDpB97edXaxqr6RQwEwOnJ3SsOTNLXHFUQy8w.mp4?_nc_cat=100&_nc_oc=Adq-Oqn7dl7lTdOHS6OhGXZtMqfkYdadZgbyaeJlq1p6qL1LNnqCawRotueEL_2jy-TIJy94Pb9_KryooFhY9Z_j&_nc_sid=b66105&_nc_ht=video.fepa4-1.fna.fbcdn.net&_nc_ohc=HrL0GudzxqkQ7kNvwHHrJ6a&efg=eyJ2ZW5jb2RlX3RhZyI6Inhwdl9wcm9ncmVzc2l2ZS5WSV9VU0VDQVNFX1BST0RVQ1RfVFlQRS4uQzMuNzIwLmRhc2hfaDI2NC1iYXNpYy1nZW4yXzcyMHAiLCJ4cHZfYXNzZXRfaWQiOjE4MDIyNzg4OTA4ODY1NzgsImFzc2V0X2FnZV9kYXlzIjoxMywidmlfdXNlY2FzZV9pZCI6MTA3OTksImR1cmF0aW9uX3MiOjI5LCJ1cmxnZW5fc291cmNlIjoid3d3In0%3D&ccb=17-1&vs=df4d64303e43e6aa&_nc_vs=HBksFQIYRWZiX2VwaGVtZXJhbC80QTNGQzEwRjExRTM0Q0UyQURDMUY2MUY5Qzg0MUJFRV9tdF8xX3ZpZGVvX2Rhc2hpbml0Lm1wNBUAAsgBEgAVAhhAZmJfcGVybWFuZW50LzUwNjQ0RjU0NkJCQjRFMkI5QTgyRTU3Mzk1QjE5RThBX2F1ZGlvX2Rhc2hpbml0Lm1wNBUCAsgBEgAoABgAGwOIB3VzZV9vaWwBMRJwcm9ncmVzc2l2ZV9yZWNpcGUBMRJjb3B5X3NhbXBsZV9ncm91cHMBMRUAACbk1p6RuMqzBhUCKAJDMywXQD0zMzMzMzMYGWRhc2hfaDI2NC1iYXNpYy1nZW4yXzcyMHARAHUAZd6oAQA&_nc_gid=DDxVCu7AuqrSnvztqqn2Ow&_nc_map=urlgen_bucketless&_nc_zt=28&_nc_enc=UweUztysk89LhwnYjlCTA5melX4Z0d2Oh3yathf5P2i4UXIueJBtQeBxeCoNOz8RERsLBcPn-8_-JS9DNzdOpU1f-xEi6gx40_fJ3zDq96tScdS29t6mEi_5iRc&oh=00_AQW45CN0xwjMVLbFZsc_1badGUjw6EMcXfSlU6panVEeQw&oe=6B260758",
+    "https://scontent.flpg4-1.fna.fbcdn.net/v/t39.35426-6/939414878_942889298810100_4701124851748373090_n.jpg?_nc_cat=106&_nc_map=urlgen_bucketless&ccb=1-7&_nc_sid=c53f8f&_nc_ohc=ilQLNT-t1eoQ7kNvwE67LUG&_nc_oc=AdqJdn1wMAd6Qa5H35SF6PpKTX5z2FR8OBj-GNjQVkR10lH70FwLk9U4_yF6JIUaCbrCVEMQ-mfEgBz68CixatZH&_nc_zt=14&_nc_ht=scontent.flpg4-1.fna&_nc_gid=DDxVCu7AuqrSnvztqqn2Ow&_nc_ss=79389&oh=00_AQW0zASrdjAQwqg1IEwaUWh1xXaKC1ux5rpzfNQvrO2pRA&oe=6B260FF6",
+    "https://video.flpg4-1.fna.fbcdn.net/o1/v/t2/f2/m366/AQNOdIq6ktYdTTgpTYPhqc-AlHcMIWbnxEDjhMhYPxRaMk9OZF25TeooB9qun1wQwYIZ-iTpXhtnNS9CBso-PIjOWYXYLqXir1y7GiD6iexVpw.mp4?_nc_cat=110&_nc_oc=AdqI9qt5FYLhQZeG4iQmjxkLiKOx3kXpXR73UI1GCbgLZVbXG2IUpRXcNhrlx4xloYG2uslDcbgoVDFSGdSBcRhL&_nc_sid=b66105&_nc_ht=video.flpg4-1.fna.fbcdn.net&_nc_ohc=hwjReIDCACUQ7kNvwFUqZCX&efg=eyJ2ZW5jb2RlX3RhZyI6Inhwdl9wcm9ncmVzc2l2ZS5WSV9VU0VDQVNFX1BST0RVQ1RfVFlQRS4uQzMuMTI4MC5kYXNoX2gyNjQtYmFzaWMtZ2VuMl83MjBwIiwieHB2X2Fzc2V0X2lkIjoyNTgzNTI3NzM1NTAzMTczLCJhc3NldF9hZ2VfZGF5cyI6MTMsInZpX3VzZWNhc2VfaWQiOjEwNzk5LCJkdXJhdGlvbl9zIjoyOSwidXJsZ2VuX3NvdXJjZSI6Ind3dyJ9&ccb=17-1&vs=3a0cb03e84719649&_nc_vs=HBksFQIYRWZiX2VwaGVtZXJhbC9ENTg5RTg4REE5NEY0OTUyQTA5NTYyQTJCMDY0NzZBQ19tdF8xX3ZpZGVvX2Rhc2hpbml0Lm1wNBUAAsgBEgAVAhhAZmJfcGVybWFuZW50LzM3OUI3MTY3NjMxQzRBODc5QTZDMDdCMEQwMEUyREMzX2F1ZGlvX2Rhc2hpbml0Lm1wNBUCAsgBEgAoABgAGwOIB3VzZV9vaWwBMRJwcm9ncmVzc2l2ZV9yZWNpcGUBMRJjb3B5X3NhbXBsZV9ncm91cHMBMRUAACaKpYnPje2WCRUCKAJDMywXQD0zMzMzMzMYGWRhc2hfaDI2NC1iYXNpYy1nZW4yXzcyMHARAHUAZd6oAQA&_nc_gid=DDxVCu7AuqrSnvztqqn2Ow&_nc_map=urlgen_bucketless&_nc_zt=28&_nc_enc=U0zsnY9XonPxFRviYdFPiWB-EAobTutNbRwDokdJ3vJ50WwOT88ZfeqRy5rGTvUhy28nEdt6czlNmQCr6V63QGMD75XnX1vsV_qmHyMU6lO3O3CbVijpbKosqvg&oh=00_AQXMlZ0yZNDEi0sh5RXd2A5pbKpEeE6MrYzw-H5Xwr6Puw&oe=6B25F5C2",
+    "https://scontent.fepa5-1.fna.fbcdn.net/v/t39.35426-6/935371487_1765965895349939_5770610167068665422_n.jpg?_nc_cat=106&_nc_map=urlgen_bucketless&ccb=1-7&_nc_sid=c53f8f&_nc_ohc=CPR6pd838gQQ7kNvwHgcpUV&_nc_oc=AdpYbSrVWA9eDkUrbcG9I4D0sjyjmt5Pqj3NODFj_eAS20yuPj_-hjEjsyTEDntnBKFHsak6Birbv9TteXX_u26H&_nc_zt=14&_nc_ht=scontent.fepa5-1.fna&_nc_gid=DDxVCu7AuqrSnvztqqn2Ow&_nc_ss=79389&oh=00_AQXCYAeTxxczYNmY7TjjQeVXBP1Qu3Wy6aIZ1oBZHn8FSA&oe=6B260B78",
+    "https://video.faep31-1.fna.fbcdn.net/o1/v/t2/f2/m366/AQPih4y2-UbY2iXoKiOKHMtpJiJIoMZ0kLCjuE12F0dpC2HbqsYonFuP87tuajqJ4LONphlzwYGBbrGxA_zM-7UojhuKQZpy-IjhP9Brx39Cpw.mp4?_nc_cat=105&_nc_oc=AdpllDbMzh3LtNHzR8MEZxA1Fx3TbH7yxTXkpFWyU6a2SCqE34vSz34ulxJqK0ogup3gH5TIqrsLo7o6FVmGTnw3&_nc_sid=b66105&_nc_ht=video.faep31-1.fna.fbcdn.net&_nc_ohc=rAbahiw-LEMQ7kNvwE7DFd8&efg=eyJ2ZW5jb2RlX3RhZyI6Inhwdl9wcm9ncmVzc2l2ZS5WSV9VU0VDQVNFX1BST0RVQ1RfVFlQRS4uQzMuNzIwLmRhc2hfaDI2NC1iYXNpYy1nZW4yXzcyMHAiLCJ4cHZfYXNzZXRfaWQiOjE4MDU2OTgzMTA3MTY1NTUsImFzc2V0X2FnZV9kYXlzIjoxMywidmlfdXNlY2FzZV9pZCI6MTA3OTksImR1cmF0aW9uX3MiOjI5LCJ1cmxnZW5fc291cmNlIjoid3d3In0%3D&ccb=17-1&vs=1fcd71cabfe09cf7&_nc_vs=HBksFQIYRWZiX2VwaGVtZXJhbC8zNTdEMTREQzNBRkQ0RjFCOEFBNzA3MTk4NzU0Q0NBNl9tdF8xX3ZpZGVvX2Rhc2hpbml0Lm1wNBUAAsgBEgAVAhhAZmJfcGVybWFuZW50L0MwQjE5MzU0M0JFNDRCRTA4NERFOUE2MEJBQ0JFNUZGX2F1ZGlvX2Rhc2hpbml0Lm1wNBUCAsgBEgAoABgAGwOIB3VzZV9vaWwBMRJwcm9ncmVzc2l2ZV9yZWNpcGUBMRJjb3B5X3NhbXBsZV9ncm91cHMBMRUAACaW8o3mvJG1BhUCKAJDMywXQD0zMzMzMzMYGWRhc2hfaDI2NC1iYXNpYy1nZW4yXzcyMHARAHUAZd6oAQA&_nc_gid=DDxVCu7AuqrSnvztqqn2Ow&_nc_map=urlgen_bucketless&_nc_zt=28&_nc_enc=U33a9clR7-8GX2PLnCjWO-dmfP30oe4sIaz0ST2AqbzXY8_DfYYFw1F-qfG2bbdr7soyCoBYTUEZb0DUBeetNTtCYVfuYfw5V1Z15-cMpAmmQd6cgZTX8cNX04U&oh=00_AQX4NgYcrsED590FURBK8yM1i18U4i9hUaU2kB-ktMeXkw&oe=6B2600AB",
+    "https://scontent.faep31-1.fna.fbcdn.net/v/t39.35426-6/932171950_1147420724841654_3707995446442679234_n.jpg?_nc_cat=104&_nc_map=urlgen_bucketless&ccb=1-7&_nc_sid=c53f8f&_nc_ohc=PV9kyr5kVoAQ7kNvwGOovjC&_nc_oc=Adpn8T77ldZjd-qYDgF6XbNehrt_XLsJZ47FbZ3RX2-zhjUrhV3opOiDJA4F-E6hLyV17q4zqtAvMp8GI8hEbMmA&_nc_zt=14&_nc_ht=scontent.faep31-1.fna&_nc_gid=DDxVCu7AuqrSnvztqqn2Ow&_nc_ss=79389&oh=00_AQXgl82Q6enDhFch_8CH7hSea6K0tG6xpuEnqoG73WKRFA&oe=6B25F2EA"
+   ],
+   "first_shown": "2026-11-30",
+   "last_shown": "2026-12-14",
+   "placements": [
+    "FACEBOOK",
+    "INSTAGRAM"
+   ],
+   "country": "AR",
+   "reach": null,
+   "active": true,
+   "format": "DCO",
+   "library_url": "https://www.facebook.com/ads/library/?id=1674687284068741"
+  },
+  {
+   "platform": "meta",
+   "advertiser": "Naranja X",
+   "advertiser_id": "155986701109376",
+   "ad_id": "1144464174837896",
+   "text": "Con Naranja X, tenés un préstamo bajo la manga para pasar los findes largos como querés. ¡Pedilo ahora!",
+   "title": "Tenés un préstamo a tu medida",
+   "link": "http://play.google.com/store/apps/details?id=com.tarjetanaranja.ncuenta",
+   "media_urls": [
+    "https://scontent.faep33-1.fna.fbcdn.net/v/t39.35426-6/856478062_28969021612731320_4004683008700304510_n.jpg?stp=dst-jpg_s600x600_tt6&_nc_cat=105&_nc_map=urlgen_bucketless&ccb=1-7&_nc_sid=c53f8f&_nc_ohc=gXKXC2sTIIYQ7kNvwGQdSzc&_nc_oc=Adrz3u__SFDGKk6ivUwQfeQyJfPujkhMkBDf3XXSxiSkXnUyRbN5QYWqWVLaGN8iegpGu7k08EnjMBB_ktE9fwse&_nc_zt=14&_nc_ht=scontent.faep33-1.fna&_nc_gid=DDxVCu7AuqrSnvztqqn2Ow&_nc_ss=79389&oh=00_AQXStBjUPo1ej7OhEJHTK0tE45oBYznvDfeBDvMF_3NOXA&oe=6B261356",
+    "https://scontent.fepa4-1.fna.fbcdn.net/v/t39.35426-6/855887445_1429610095816791_120504076292618349_n.jpg?stp=dst-jpg_s600x600_tt6&_nc_cat=111&_nc_map=urlgen_bucketless&ccb=1-7&_nc_sid=c53f8f&_nc_ohc=4WqbKvAaEIgQ7kNvwEnIYFy&_nc_oc=Adqauo-UO7HD8F1ck0kC9kZR7Y73VgXpXIyfNTLGnqYvTSEY6YLbhiMnEKbMR2OLHUon_TkIY6_JnEeolQogEdx2&_nc_zt=14&_nc_ht=scontent.fepa4-1.fna&_nc_gid=DDxVCu7AuqrSnvztqqn2Ow&_nc_ss=79389&oh=00_AQUDvwKVi2pdBwb2uqRzJG-hWwI9T3HFLeAv0PkakWFcsw&oe=6B25DE88",
+    "https://scontent.faep33-1.fna.fbcdn.net/v/t39.35426-6/859183303_1143059814967751_3324781640993023934_n.jpg?stp=dst-jpg_s600x600_tt6&_nc_cat=106&_nc_map=urlgen_bucketless&ccb=1-7&_nc_sid=c53f8f&_nc_ohc=S4Qphf-VG3IQ7kNvwGVYr3E&_nc_oc=AdruaLOt2H1153Du5qog0G9gWDyMQ3UOJmwL09t8Oy2qzxFewuah8A4152HWLuEbAGAhDRNSmeQC-Z1DHCB22j2B&_nc_zt=14&_nc_ht=scontent.faep33-1.fna&_nc_gid=DDxVCu7AuqrSnvztqqn2Ow&_nc_ss=79389&oh=00_AQUIoEg5RfK5RKCI6NP1wzCi36S5z8XJqixIkK_PFgGLwg&oe=6B25F4DD"
+   ],
+   "first_shown": "2026-11-19",
+   "last_shown": "2026-12-14",
+   "placements": [
+    "FACEBOOK",
+    "INSTAGRAM",
+    "THREADS"
+   ],
+   "country": "AR",
+   "reach": null,
+   "active": true,
+   "format": "DCO",
+   "library_url": "https://www.facebook.com/ads/library/?id=1144464174837896"
+  }
+ ],
+ "ok": true,
+ "seconds": 14.8,
+ "cmd": "ad-libraries ads meta \"Naranja X\" --country AR --limit 5"
+}

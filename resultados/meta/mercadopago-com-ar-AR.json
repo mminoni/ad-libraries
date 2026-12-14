@@ -1,0 +1,280 @@
+{
+ "platform": "meta",
+ "command": "ads",
+ "query": "mercadopago.com.ar",
+ "country": "AR",
+ "advertisers": [
+  {
+   "platform": "meta",
+   "id": "146814615361772",
+   "name": "Mercado Pago",
+   "ad_count": 11,
+   "kind": "",
+   "note": "11 de 12 anuncios de la muestra en AR"
+  },
+  {
+   "platform": "meta",
+   "id": "100351028381230",
+   "name": "Mercado Pago",
+   "ad_count": 1,
+   "kind": "",
+   "note": "1 de 12 anuncios de la muestra en AR"
+  },
+  {
+   "platform": "meta",
+   "id": "113371382031403",
+   "name": "Mercado Pago",
+   "ad_count": 0,
+   "kind": "",
+   "note": "typeahead; sin anuncios en la muestra"
+  },
+  {
+   "platform": "meta",
+   "id": "102115481535702",
+   "name": "Mercado Pago",
+   "ad_count": 0,
+   "kind": "",
+   "note": "typeahead; sin anuncios en la muestra"
+  },
+  {
+   "platform": "meta",
+   "id": "107671660972763",
+   "name": "Mercado Pago",
+   "ad_count": 0,
+   "kind": "",
+   "note": "typeahead; sin anuncios en la muestra"
+  },
+  {
+   "platform": "meta",
+   "id": "103212984757510",
+   "name": "Mercado Pago",
+   "ad_count": 0,
+   "kind": "",
+   "note": "typeahead; sin anuncios en la muestra"
+  },
+  {
+   "platform": "meta",
+   "id": "727260023803681",
+   "name": "mercadopago",
+   "ad_count": 0,
+   "kind": "",
+   "note": "typeahead; sin anuncios en la muestra"
+  },
+  {
+   "platform": "meta",
+   "id": "218836337988544",
+   "name": "Mercadopago",
+   "ad_count": 0,
+   "kind": "",
+   "note": "typeahead; sin anuncios en la muestra"
+  },
+  {
+   "platform": "meta",
+   "id": "478436022560708",
+   "name": "� Mercadopago POINT �",
+   "ad_count": 0,
+   "kind": "",
+   "note": "typeahead; sin anuncios en la muestra"
+  },
+  {
+   "platform": "meta",
+   "id": "137929859406066",
+   "name": "MercadoPago",
+   "ad_count": 0,
+   "kind": "",
+   "note": "typeahead; sin anuncios en la muestra"
+  },
+  {
+   "platform": "meta",
+   "id": "108744720548292",
+   "name": "Invitación Mercadopago",
+   "ad_count": 0,
+   "kind": "",
+   "note": "typeahead; sin anuncios en la muestra"
+  },
+  {
+   "platform": "meta",
+   "id": "107980557594328",
+   "name": "ganaconpoint.mercadopago",
+   "ad_count": 0,
+   "kind": "",
+   "note": "typeahead; sin anuncios en la muestra"
+  },
+  {
+   "platform": "meta",
+   "id": "102737267772253",
+   "name": "concaran_mercadopago",
+   "ad_count": 0,
+   "kind": "",
+   "note": "typeahead; sin anuncios en la muestra"
+  },
+  {
+   "platform": "meta",
+   "id": "106769461402313",
+   "name": "emprendedores_mercadopago",
+   "ad_count": 0,
+   "kind": "",
+   "note": "typeahead; sin anuncios en la muestra"
+  },
+  {
+   "platform": "meta",
+   "id": "108618468064061",
+   "name": "Mercado Pago Cataratas Shop",
+   "ad_count": 0,
+   "kind": "",
+   "note": "typeahead; sin anuncios en la muestra"
+  },
+  {
+   "platform": "meta",
+   "id": "113999013764970",
+   "name": "paypal.mercadopago1",
+   "ad_count": 0,
+   "kind": "",
+   "note": "typeahead; sin anuncios en la muestra"
+  }
+ ],
+ "advertiser": {
+  "platform": "meta",
+  "id": "146814615361772",
+  "name": "Mercado Pago",
+  "ad_count": 11,
+  "kind": "",
+  "note": "11 de 12 anuncios de la muestra en AR"
+ },
+ "ads": [
+  {
+   "platform": "meta",
+   "advertiser": "Mercado Pago",
+   "advertiser_id": "146814615361772",
+   "ad_id": "1162244099892190",
+   "text": "Cobrá con Point Smart, recibí el dinero de tus ventas al instante para reponer mercadería, y tu plata crece todos los días.🏆",
+   "title": "Llegó Cuenta Negocio de Mercado Pago",
+   "link": "https://852u.adj.st/webview/?url=https%3A%2F%2Fwww.mercadopago.com.ar%2Fcuenta-negocio&adj_t=261kxju4&adj_fallback=https%3A%2F%2Fwww.mercadopago.com.ar%2Fcuenta-negocio%3Fmatt_tool%3D82790857%26utm_source%3Dmeta%26utm_medium%3Dmeta-mreach%26utm_content%3Dvideo%26utm_campaign%3Dmla_mp_meta-mreach_sell_all_uf-con-med_alls_reach_cta-neg-lanz_x_82790857%26utm_term%3Dmedios&adj_redirect_macos=https%3A%2F%2Fwww.mercadopago.com.ar%2Fcuenta-negocio%3Fmatt_tool%3D82790857%26utm_source%3Dmeta%26utm_medium%3Dmeta-mreach%26utm_content%3Dvideo%26utm_campaign%3Dmla_mp_meta-mreach_sell_all_uf-con-med_alls_reach_cta-neg-lanz_x_82790857%26utm_term%3Dmedios",
+   "media_urls": [
+    "https://video.fepa5-1.fna.fbcdn.net/o1/v/t2/f2/m366/AQOcpa85Gx6E_W7AwbmgA-R8qJzfeKP4D-qxo56GTm3-0tLqDnOaCiYa_SVTU13_fzeOtPycjqoHnTVG4wuPiHbhuOpNeXHB76yBrauW2RXS3A.mp4?_nc_cat=102&_nc_oc=Ado_ryBiRXDfoWLOPUFO_StK1WEANQEb75wk5KzHlNXxe5n_j3F6nPW4quY8lc330bkANXZFhenSxmNcmzr2nG6s&_nc_sid=b66105&_nc_ht=video.fepa5-1.fna.fbcdn.net&_nc_ohc=YIHUQEFFRg8Q7kNvwH6hm2A&efg=eyJ2ZW5jb2RlX3RhZyI6Inhwdl9wcm9ncmVzc2l2ZS5WSV9VU0VDQVNFX1BST0RVQ1RfVFlQRS4uQzMuNzIwLmRhc2hfaDI2NC1iYXNpYy1nZW4yXzcyMHAiLCJ4cHZfYXNzZXRfaWQiOjExNDA5MzQ2MzUzNjY5MDgsImFzc2V0X2FnZV9kYXlzIjozNCwidmlfdXNlY2FzZV9pZCI6MTA3OTksImR1cmF0aW9uX3MiOjE1LCJ1cmxnZW5fc291cmNlIjoid3d3In0%3D&ccb=17-1&vs=acd0a0565bbdefe1&_nc_vs=HBksFQIYRWZiX2VwaGVtZXJhbC8zNkZBRjA4MTJEQkU0ODBFOTNERUM2RUIwNEI1MEYwQV9tdF8xX3ZpZGVvX2Rhc2hpbml0Lm1wNBUAAsgBEgAVAhhAZmJfcGVybWFuZW50LzE0OEVFMTdERDA5QjQwODU4OTY2OTc5NzlCM0MzNTkzX2F1ZGlvX2Rhc2hpbml0Lm1wNBUCAsgBEgAoABgAGwOIB3VzZV9vaWwBMRJwcm9ncmVzc2l2ZV9yZWNpcGUBMRJjb3B5X3NhbXBsZV9ncm91cHMBMRUAACb4p7m6keuGBBUCKAJDMywXQC4AAAAAAAAYGWRhc2hfaDI2NC1iYXNpYy1nZW4yXzcyMHARAHUAZd6oAQA&_nc_gid=zwETNATxJVYU9av9aY-Yrg&_nc_map=urlgen_bucketless&_nc_zt=28&_nc_enc=U8sPz1opCQLsTyCo5_-ILE6y4Xyhm5eo-T21_yjcuCuXOaOAnjRrOt4ZHM6DA4wLv2xX0k1jQoBngIB2Xltze0S-TI3b_SakViz9FT-sExUtJ8xfwuL5UlEitLM&oh=00_AQVkYFlSouPSUxGu_GLtWzc50KTculP-puubfTJZZgAfmA&oe=6B25F14E",
+    "https://scontent.fepa4-1.fna.fbcdn.net/v/t39.35426-6/900388612_3603191416504134_8427635209923061154_n.jpg?_nc_cat=105&_nc_map=urlgen_bucketless&ccb=1-7&_nc_sid=c53f8f&_nc_ohc=TRjB8X9EpikQ7kNvwGFKauE&_nc_oc=Adpt6B6z5vwilZQGENntrhVEPp1mQ0hrRUuYR9HcPpAoXV3myWStZTjZDYKDaxoQbA8nKIlHdwANawL4VaffQSwx&_nc_zt=14&_nc_ht=scontent.fepa4-1.fna&_nc_gid=zwETNATxJVYU9av9aY-Yrg&_nc_ss=79389&oh=00_AQUI_d4hA8EwVCBVEN5HQTHZtSrrFhmq0g5UvMOpZ6O3tQ&oe=6B25E496",
+    "https://video.faep31-1.fna.fbcdn.net/o1/v/t2/f2/m366/AQNCab07WFQ6W6_t59OjE2tPixEZWLZoraDy9aYI8ygT3XM_lUung0SB2hATWdYLTsKcPK7Eh-DGUKsFfIxYqSBIIM4FF89Bwut1AJon4dnF3w.mp4?_nc_cat=108&_nc_oc=AdowZUvoVJP-Sz_izX3gCNQYR9JM53Tj_ZonEApCYeH51keT-w6Ga88Itrh11BRCnGzUBp4DUlvn6kubWuX8sy6P&_nc_sid=b66105&_nc_ht=video.faep31-1.fna.fbcdn.net&_nc_ohc=NBzF6593m6YQ7kNvwFlBstQ&efg=eyJ2ZW5jb2RlX3RhZyI6Inhwdl9wcm9ncmVzc2l2ZS5WSV9VU0VDQVNFX1BST0RVQ1RfVFlQRS4uQzMuMTI4MC5kYXNoX2gyNjQtYmFzaWMtZ2VuMl83MjBwIiwieHB2X2Fzc2V0X2lkIjoxNjcwMTA5NDE4MDgzNDI2LCJhc3NldF9hZ2VfZGF5cyI6MzQsInZpX3VzZWNhc2VfaWQiOjEwNzk5LCJkdXJhdGlvbl9zIjoxNSwidXJsZ2VuX3NvdXJjZSI6Ind3dyJ9&ccb=17-1&vs=f4418f43a4fe92a3&_nc_vs=HBksFQIYRWZiX2VwaGVtZXJhbC8wNEI1NUY4QzI2OUM0MzdGOUNBMTQwMzA3RkVCM0JEQV9tdF8xX3ZpZGVvX2Rhc2hpbml0Lm1wNBUAAsgBEgAVAhhAZmJfcGVybWFuZW50L0JFODczMTVERENCOTQ5MzE4M0Y5MzhCRTAwQ0Q4OEE0X2F1ZGlvX2Rhc2hpbml0Lm1wNBUCAsgBEgAoABgAGwOIB3VzZV9vaWwBMRJwcm9ncmVzc2l2ZV9yZWNpcGUBMRJjb3B5X3NhbXBsZV9ncm91cHMBMRUAACbE0c7plL33BRUCKAJDMywXQC4AAAAAAAAYGWRhc2hfaDI2NC1iYXNpYy1nZW4yXzcyMHARAHUAZd6oAQA&_nc_gid=zwETNATxJVYU9av9aY-Yrg&_nc_map=urlgen_bucketless&_nc_zt=28&_nc_enc=U0hR9hM0IiV_fLnbD7JqxaQWqiLUj7HBGUX4pouz528hWTYX9tYWKYz7v7m3RPYaMh1B0kdCEyU6RpqXXx_awOb83GiPSqC_AT4Bdnj0MIpM9J_yd-12zDchkTY&oh=00_AQVrpYWSpFqffk8hUlJ5_hC4P2ssdc-x6fl9O09Teo2KdQ&oe=6B260380",
+    "https://scontent.fepa5-1.fna.fbcdn.net/v/t39.35426-6/899447032_1882240942946785_6018552630593081567_n.jpg?_nc_cat=111&_nc_map=urlgen_bucketless&ccb=1-7&_nc_sid=c53f8f&_nc_ohc=-4VcezoV_KwQ7kNvwG5lsxc&_nc_oc=AdpW4vfDmBaBbNVz05XdAYGZe9bU-v2MEX2iouvLP_zPFVmyECOhfYbc9P5HWNcRJZfPJJSxgMkLeC_W7TyKNshG&_nc_zt=14&_nc_ht=scontent.fepa5-1.fna&_nc_gid=zwETNATxJVYU9av9aY-Yrg&_nc_ss=79389&oh=00_AQU_Ltccyhnhx7mCMYgzcko0FafLuTIVtksL8oLa8jq1GA&oe=6B25FF91",
+    "https://video.faep31-1.fna.fbcdn.net/o1/v/t2/f2/m366/AQMtvOpbMQ1gVD97SLbWnwgQKO9W7hAzU2RZihufq8nT6Op2_FwHDXHo6KjrG9EBtY0_FKLQNEuy3mV2kA6rXeauWNc0j3VaM8cEBbRAZKb35A.mp4?_nc_cat=102&_nc_oc=AdoG0klOr84JkdN2eG8LE__i7u86l9IfHXSIRPRZZOnhW8YC8wJXOZwtKJOgYMsr0aI3TM36Ohc8L1XuqGxTyVW5&_nc_sid=b66105&_nc_ht=video.faep31-1.fna.fbcdn.net&_nc_ohc=DYqocSZL5CYQ7kNvwEMbde0&efg=eyJ2ZW5jb2RlX3RhZyI6Inhwdl9wcm9ncmVzc2l2ZS5WSV9VU0VDQVNFX1BST0RVQ1RfVFlQRS4uQzMuNzIwLmRhc2hfaDI2NC1iYXNpYy1nZW4yXzcyMHAiLCJ4cHZfYXNzZXRfaWQiOjI5MDM4NDgzODg1Nzk0NDU1LCJhc3NldF9hZ2VfZGF5cyI6MzQsInZpX3VzZWNhc2VfaWQiOjEwNzk5LCJkdXJhdGlvbl9zIjoxNSwidXJsZ2VuX3NvdXJjZSI6Ind3dyJ9&ccb=17-1&vs=fc76452539b25c73&_nc_vs=HBksFQIYRWZiX2VwaGVtZXJhbC83MjUyNjQyRjBBMEI0M0JDOTA4NEI2NEQyQkQ4Mzg0MF9tdF8xX3ZpZGVvX2Rhc2hpbml0Lm1wNBUAAsgBEgAVAhhAZmJfcGVybWFuZW50L0NGQTlBOTNBRkIzODQ3RTM5M0UwRDQ3RTMwNTUwRjk1X2F1ZGlvX2Rhc2hpbml0Lm1wNBUCAsgBEgAoABgAGwOIB3VzZV9vaWwBMRJwcm9ncmVzc2l2ZV9yZWNpcGUBMRJjb3B5X3NhbXBsZV9ncm91cHMBMRUAACaukqHNnJaVZxUCKAJDMywXQC4AAAAAAAAYGWRhc2hfaDI2NC1iYXNpYy1nZW4yXzcyMHARAHUAZd6oAQA&_nc_gid=zwETNATxJVYU9av9aY-Yrg&_nc_map=urlgen_bucketless&_nc_zt=28&_nc_enc=U3StQ7_PbwG9MRjD51_3GL38wOEXN53s3SOshZWuaObo9C4ixJIlkM422qA-JSz15axURCUArk03V5mm4ARhEiwmk3W9rXv7plkY8u6ywnn6BZ2IQXVieJWoUHg&oh=00_AQUaECQae2IVN9Sb6sOV1teqDeOlkGnkMc_OJaA6FxarZg&oe=6B26020E",
+    "https://scontent.fepa4-1.fna.fbcdn.net/v/t39.35426-6/901641487_4851703838394392_478373728857453490_n.jpg?_nc_cat=104&_nc_map=urlgen_bucketless&ccb=1-7&_nc_sid=c53f8f&_nc_ohc=78o1KW_BuigQ7kNvwFqsA46&_nc_oc=AdqNR98VKEvTkAZ0UpEypuPqqUy2FrQx_R3en5rsUkZ5n6D7I1b2yAlqink91WC5W7X99-7RNFkU2yMxZun05Vm3&_nc_zt=14&_nc_ht=scontent.fepa4-1.fna&_nc_gid=zwETNATxJVYU9av9aY-Yrg&_nc_ss=79389&oh=00_AQUNTL8maz5CK3Q6Yt1tgHvXwfhTZApBygCxycDArwdsIQ&oe=6B25E72D"
+   ],
+   "first_shown": "2026-11-10",
+   "last_shown": "2026-12-14",
+   "placements": [
+    "FACEBOOK",
+    "INSTAGRAM"
+   ],
+   "country": "AR",
+   "reach": null,
+   "active": true,
+   "format": "DCO",
+   "library_url": "https://www.facebook.com/ads/library/?id=1162244099892190"
+  },
+  {
+   "platform": "meta",
+   "advertiser": "Mercado Pago",
+   "advertiser_id": "146814615361772",
+   "ad_id": "2334345907109910",
+   "text": "Cobrá con Point Smart, recibí el dinero de tus ventas al instante para reponer mercadería, y tu plata crece todos los días.🏆",
+   "title": "Llegó Cuenta Negocio de Mercado Pago",
+   "link": "https://852u.adj.st/webview/?url=https%3A%2F%2Fwww.mercadopago.com.ar%2Fcuenta-negocio&adj_t=261kxju4&adj_fallback=https%3A%2F%2Fwww.mercadopago.com.ar%2Fcuenta-negocio%3Fmatt_tool%3D82790857%26utm_source%3Dmeta%26utm_medium%3Dmeta-mreach%26utm_content%3Dvideo%26utm_campaign%3Dmla_mp_meta-mreach_sell_all_uf-con-med_alls_reach_cta-neg-lanz_x_82790857%26utm_term%3Dmedios&adj_redirect_macos=https%3A%2F%2Fwww.mercadopago.com.ar%2Fcuenta-negocio%3Fmatt_tool%3D82790857%26utm_source%3Dmeta%26utm_medium%3Dmeta-mreach%26utm_content%3Dvideo%26utm_campaign%3Dmla_mp_meta-mreach_sell_all_uf-con-med_alls_reach_cta-neg-lanz_x_82790857%26utm_term%3Dmedios",
+   "media_urls": [
+    "https://video.fepa5-1.fna.fbcdn.net/o1/v/t2/f2/m366/AQOcpa85Gx6E_W7AwbmgA-R8qJzfeKP4D-qxo56GTm3-0tLqDnOaCiYa_SVTU13_fzeOtPycjqoHnTVG4wuPiHbhuOpNeXHB76yBrauW2RXS3A.mp4?_nc_cat=102&_nc_oc=Ado_ryBiRXDfoWLOPUFO_StK1WEANQEb75wk5KzHlNXxe5n_j3F6nPW4quY8lc330bkANXZFhenSxmNcmzr2nG6s&_nc_sid=b66105&_nc_ht=video.fepa5-1.fna.fbcdn.net&_nc_ohc=YIHUQEFFRg8Q7kNvwH6hm2A&efg=eyJ2ZW5jb2RlX3RhZyI6Inhwdl9wcm9ncmVzc2l2ZS5WSV9VU0VDQVNFX1BST0RVQ1RfVFlQRS4uQzMuNzIwLmRhc2hfaDI2NC1iYXNpYy1nZW4yXzcyMHAiLCJ4cHZfYXNzZXRfaWQiOjExNDA5MzQ2MzUzNjY5MDgsImFzc2V0X2FnZV9kYXlzIjozNCwidmlfdXNlY2FzZV9pZCI6MTA3OTksImR1cmF0aW9uX3MiOjE1LCJ1cmxnZW5fc291cmNlIjoid3d3In0%3D&ccb=17-1&vs=acd0a0565bbdefe1&_nc_vs=HBksFQIYRWZiX2VwaGVtZXJhbC8zNkZBRjA4MTJEQkU0ODBFOTNERUM2RUIwNEI1MEYwQV9tdF8xX3ZpZGVvX2Rhc2hpbml0Lm1wNBUAAsgBEgAVAhhAZmJfcGVybWFuZW50LzE0OEVFMTdERDA5QjQwODU4OTY2OTc5NzlCM0MzNTkzX2F1ZGlvX2Rhc2hpbml0Lm1wNBUCAsgBEgAoABgAGwOIB3VzZV9vaWwBMRJwcm9ncmVzc2l2ZV9yZWNpcGUBMRJjb3B5X3NhbXBsZV9ncm91cHMBMRUAACb4p7m6keuGBBUCKAJDMywXQC4AAAAAAAAYGWRhc2hfaDI2NC1iYXNpYy1nZW4yXzcyMHARAHUAZd6oAQA&_nc_gid=zwETNATxJVYU9av9aY-Yrg&_nc_map=urlgen_bucketless&_nc_zt=28&_nc_enc=U65rXAtFEJZ8Ct1IOCMgK7in0hOgHjsVO8wJWhqMWW5fqJk4Lhp--QLiisPCgsE6AUFSOkLox60MOwrKfXnrXlnu3ff0YVibcfsJWFMuxL2JR8FlBDUlG2iBSQk&oh=00_AQUGupMO5mYwzcEvxXJb9K2Pm_XZAE4XS9z6l0SROT331A&oe=6B25F14E",
+    "https://scontent.faep31-1.fna.fbcdn.net/v/t39.35426-6/903576580_1932292427742507_2697835863157103111_n.jpg?_nc_cat=108&_nc_map=urlgen_bucketless&ccb=1-7&_nc_sid=c53f8f&_nc_ohc=IsYENOZ52loQ7kNvwE41KZP&_nc_oc=AdoMFxjBKcxe0gI6dc6mLx56-MBIKaY__HCjnQuEw-clgztDcIFVtX8A27litb0R19-lao-7EzeDBAhET-8_38hx&_nc_zt=14&_nc_ht=scontent.faep31-1.fna&_nc_gid=zwETNATxJVYU9av9aY-Yrg&_nc_ss=79389&oh=00_AQWOuzWaquL0nxcy_VtExnATfooLtaaFCdBUxFe_HIfelg&oe=6B25F87E",
+    "https://video.faep31-1.fna.fbcdn.net/o1/v/t2/f2/m366/AQNCab07WFQ6W6_t59OjE2tPixEZWLZoraDy9aYI8ygT3XM_lUung0SB2hATWdYLTsKcPK7Eh-DGUKsFfIxYqSBIIM4FF89Bwut1AJon4dnF3w.mp4?_nc_cat=108&_nc_oc=AdowZUvoVJP-Sz_izX3gCNQYR9JM53Tj_ZonEApCYeH51keT-w6Ga88Itrh11BRCnGzUBp4DUlvn6kubWuX8sy6P&_nc_sid=b66105&_nc_ht=video.faep31-1.fna.fbcdn.net&_nc_ohc=NBzF6593m6YQ7kNvwFlBstQ&efg=eyJ2ZW5jb2RlX3RhZyI6Inhwdl9wcm9ncmVzc2l2ZS5WSV9VU0VDQVNFX1BST0RVQ1RfVFlQRS4uQzMuMTI4MC5kYXNoX2gyNjQtYmFzaWMtZ2VuMl83MjBwIiwieHB2X2Fzc2V0X2lkIjoxNjcwMTA5NDE4MDgzNDI2LCJhc3NldF9hZ2VfZGF5cyI6MzQsInZpX3VzZWNhc2VfaWQiOjEwNzk5LCJkdXJhdGlvbl9zIjoxNSwidXJsZ2VuX3NvdXJjZSI6Ind3dyJ9&ccb=17-1&vs=f4418f43a4fe92a3&_nc_vs=HBksFQIYRWZiX2VwaGVtZXJhbC8wNEI1NUY4QzI2OUM0MzdGOUNBMTQwMzA3RkVCM0JEQV9tdF8xX3ZpZGVvX2Rhc2hpbml0Lm1wNBUAAsgBEgAVAhhAZmJfcGVybWFuZW50L0JFODczMTVERENCOTQ5MzE4M0Y5MzhCRTAwQ0Q4OEE0X2F1ZGlvX2Rhc2hpbml0Lm1wNBUCAsgBEgAoABgAGwOIB3VzZV9vaWwBMRJwcm9ncmVzc2l2ZV9yZWNpcGUBMRJjb3B5X3NhbXBsZV9ncm91cHMBMRUAACbE0c7plL33BRUCKAJDMywXQC4AAAAAAAAYGWRhc2hfaDI2NC1iYXNpYy1nZW4yXzcyMHARAHUAZd6oAQA&_nc_gid=zwETNATxJVYU9av9aY-Yrg&_nc_map=urlgen_bucketless&_nc_zt=28&_nc_enc=U_NaaE0YqA7aWDBcaBs-ZYPuWj3FgGEw73IWEzcJcGheC0zKcJzJVQfMs5dxABfdRpTgwBe1Gsq2ccXaP6rC9pS5BxQX1u7aDxxXm11CLNfvRzeNBGjAzqka6o4&oh=00_AQXextmgM8GR6kz6KKyTG_MwgGHC0C1xni9YISFhQ9QBww&oe=6B260380",
+    "https://scontent.faep33-1.fna.fbcdn.net/v/t39.35426-6/896425325_1736468150785375_3671646063163542122_n.jpg?_nc_cat=102&_nc_map=urlgen_bucketless&ccb=1-7&_nc_sid=c53f8f&_nc_ohc=1tvDXyyzK-QQ7kNvwEa4tfn&_nc_oc=AdqwXp8RQ1bj7hAMimmSG1F7AJ-Ecpmkf9Yh4t98zauSTOAFrm4Dbep5XakDVU9f5KiBQAHfneJGtkEfsr4uUZ_Q&_nc_zt=14&_nc_ht=scontent.faep33-1.fna&_nc_gid=zwETNATxJVYU9av9aY-Yrg&_nc_ss=79389&oh=00_AQVCh5DEBYqwh9v9ryRdIXSPkw31j6W9b8B4P6z2sPQe7Q&oe=6B25DF89",
+    "https://video.faep31-1.fna.fbcdn.net/o1/v/t2/f2/m366/AQMtvOpbMQ1gVD97SLbWnwgQKO9W7hAzU2RZihufq8nT6Op2_FwHDXHo6KjrG9EBtY0_FKLQNEuy3mV2kA6rXeauWNc0j3VaM8cEBbRAZKb35A.mp4?_nc_cat=102&_nc_oc=AdoG0klOr84JkdN2eG8LE__i7u86l9IfHXSIRPRZZOnhW8YC8wJXOZwtKJOgYMsr0aI3TM36Ohc8L1XuqGxTyVW5&_nc_sid=b66105&_nc_ht=video.faep31-1.fna.fbcdn.net&_nc_ohc=DYqocSZL5CYQ7kNvwEMbde0&efg=eyJ2ZW5jb2RlX3RhZyI6Inhwdl9wcm9ncmVzc2l2ZS5WSV9VU0VDQVNFX1BST0RVQ1RfVFlQRS4uQzMuNzIwLmRhc2hfaDI2NC1iYXNpYy1nZW4yXzcyMHAiLCJ4cHZfYXNzZXRfaWQiOjI5MDM4NDgzODg1Nzk0NDU1LCJhc3NldF9hZ2VfZGF5cyI6MzQsInZpX3VzZWNhc2VfaWQiOjEwNzk5LCJkdXJhdGlvbl9zIjoxNSwidXJsZ2VuX3NvdXJjZSI6Ind3dyJ9&ccb=17-1&vs=fc76452539b25c73&_nc_vs=HBksFQIYRWZiX2VwaGVtZXJhbC83MjUyNjQyRjBBMEI0M0JDOTA4NEI2NEQyQkQ4Mzg0MF9tdF8xX3ZpZGVvX2Rhc2hpbml0Lm1wNBUAAsgBEgAVAhhAZmJfcGVybWFuZW50L0NGQTlBOTNBRkIzODQ3RTM5M0UwRDQ3RTMwNTUwRjk1X2F1ZGlvX2Rhc2hpbml0Lm1wNBUCAsgBEgAoABgAGwOIB3VzZV9vaWwBMRJwcm9ncmVzc2l2ZV9yZWNpcGUBMRJjb3B5X3NhbXBsZV9ncm91cHMBMRUAACaukqHNnJaVZxUCKAJDMywXQC4AAAAAAAAYGWRhc2hfaDI2NC1iYXNpYy1nZW4yXzcyMHARAHUAZd6oAQA&_nc_gid=zwETNATxJVYU9av9aY-Yrg&_nc_map=urlgen_bucketless&_nc_zt=28&_nc_enc=U5eYL1CUFcFvTIOnk3oeNOf2_J66CwK1QQOCzpc0q0z4nYBFWAMj6iZDG-TqbrFU8LOABXwbh7HhCKWJK2sHL0WE_8fUFN0bMoH7S-rbEGvgxts5WmbMtvusG-A&oh=00_AQWoH-C4pNQStnZVTg_2O4YYgsJU3bUH8xMV_cRpgXFvcA&oe=6B26020E",
+    "https://scontent.faep31-1.fna.fbcdn.net/v/t39.35426-6/903576125_1155617847423778_3825119720878391259_n.jpg?_nc_cat=110&_nc_map=urlgen_bucketless&ccb=1-7&_nc_sid=c53f8f&_nc_ohc=h4Osg8r3RwkQ7kNvwEDNqDG&_nc_oc=Ado1FYT4dcZhrFVwfdAgvBUwF4R1OtxJGGITTUP5ZvMSReQ4ZaBKEHQBk3aEPdHhhsZz9CCEIypc6cGKHCO3L25X&_nc_zt=14&_nc_ht=scontent.faep31-1.fna&_nc_gid=zwETNATxJVYU9av9aY-Yrg&_nc_ss=79389&oh=00_AQWY4gaWr9d_MSIEqeVdb5R_rnOsAFiq-13MNg2HWS7Gyg&oe=6B25FB62"
+   ],
+   "first_shown": "2026-11-10",
+   "last_shown": "2026-12-14",
+   "placements": [
+    "FACEBOOK",
+    "INSTAGRAM"
+   ],
+   "country": "AR",
+   "reach": null,
+   "active": true,
+   "format": "DCO",
+   "library_url": "https://www.facebook.com/ads/library/?id=2334345907109910"
+  },
+  {
+   "platform": "meta",
+   "advertiser": "Mercado Pago",
+   "advertiser_id": "146814615361772",
+   "ad_id": "2694342534326032",
+   "text": "¡Impulse sus ventas con Point Smart! Recibí el dinero de sus cobros al instante en tu cuenta y disfruta de los beneficios. 💳🚀",
+   "title": "Recibí el dinero de tus ventas al instante con Point Smart ⚡",
+   "link": "https://www.mercadopago.com.ar/herramientas-para-vender/lectores-point/point-smart?code=V1C70X&device=29&matt_tool=94182028&matt_word=MLA_MP_AGO_26_AG_BAU_MULTI_RIIS_J_KV_PRECO_W32&utm_campaign=MLA_MP_Sellers_AO_Point_FB_WEB_APP_NS_UNENGAGED_V2&utm_medium=display&utm_source=facebook&utm_content=promocional_pom",
+   "media_urls": [
+    "https://scontent.fepa5-1.fna.fbcdn.net/v/t39.35426-6/856008497_1647730450183453_6078916051265844811_n.jpg?stp=dst-jpg_s600x600_tt6&_nc_cat=100&_nc_map=urlgen_bucketless&ccb=1-7&_nc_sid=c53f8f&_nc_ohc=pPVIe72XfIcQ7kNvwGcn4Sx&_nc_oc=AdrKoMEsc7mypUw87SNkvb4OBS11DUGOZGo5lSVKMp8_XguXfSKBvuWVUZK_rymRtb43AM-jv0WANjZAZJog7qg3&_nc_zt=14&_nc_ht=scontent.fepa5-1.fna&_nc_gid=zwETNATxJVYU9av9aY-Yrg&_nc_ss=79389&oh=00_AQWgNvOQhbwK0NKnlrmujiuaXvYMkph8YoSU86zswdygTQ&oe=6B25E0F1",
+    "https://scontent.faep31-1.fna.fbcdn.net/v/t39.35426-6/858357686_28410351711997677_2427973519540225852_n.jpg?stp=dst-jpg_s600x600_tt6&_nc_cat=104&_nc_map=urlgen_bucketless&ccb=1-7&_nc_sid=c53f8f&_nc_ohc=H7bs00xApIsQ7kNvwGIoUkG&_nc_oc=AdobgMO4Yot11yYG-jZASaHTN3LqyXeLWfP__X6_np7EazNb7bNm0FpFFhZdMXD220Rdxq5aRtbbnNNj9CTrjcXI&_nc_zt=14&_nc_ht=scontent.faep31-1.fna&_nc_gid=zwETNATxJVYU9av9aY-Yrg&_nc_ss=79389&oh=00_AQUEK30k0H0P5ffsrOYxXHlNDZB1x6EdWibjxrFe0Lzy1g&oe=6B25F0E0",
+    "https://scontent.faep33-1.fna.fbcdn.net/v/t39.35426-6/856534904_3009096462786384_7086707560370334231_n.jpg?stp=dst-jpg_s600x600_tt6&_nc_cat=106&_nc_map=urlgen_bucketless&ccb=1-7&_nc_sid=c53f8f&_nc_ohc=lFiY6MaTUEIQ7kNvwFkCNG0&_nc_oc=AdpNI3L01jkLvc_GfGUOQmabsnzyymqT2aSwzlVTyrW2iByI0qUOWAXArkZ6jiyE21tn3uO3jBd-pa_pvF-1bIDV&_nc_zt=14&_nc_ht=scontent.faep33-1.fna&_nc_gid=zwETNATxJVYU9av9aY-Yrg&_nc_ss=79389&oh=00_AQUMfDTQbDIn6txWoambp7ulqo6r-975V6SaMgd0gLo0gw&oe=6B25DB3D"
+   ],
+   "first_shown": "2026-11-03",
+   "last_shown": "2026-12-14",
+   "placements": [
+    "FACEBOOK",
+    "INSTAGRAM",
+    "AUDIENCE_NETWORK",
+    "THREADS"
+   ],
+   "country": "AR",
+   "reach": null,
+   "active": true,
+   "format": "DCO",
+   "library_url": "https://www.facebook.com/ads/library/?id=2694342534326032"
+  },
+  {
+   "platform": "meta",
+   "advertiser": "Mercado Pago",
+   "advertiser_id": "146814615361772",
+   "ad_id": "1434691618588166",
+   "text": "Uno recibe ropa nueva… otro una manzana mordida 😭\nPor suerte, con la Tarjeta de Crédito Mercado Pago podés comprar en cuotas sin interés y sin costo de emisión 🙌💳\nSacá la tuya ahora 😉\n#mercadopago #humor #viral",
+   "title": "play.google.com",
+   "link": "http://play.google.com/store/apps/details?id=com.mercadopago.wallet",
+   "media_urls": [
+    "https://video.fepa4-1.fna.fbcdn.net/o1/v/t2/f2/m86/AQOJLJ43GBduyH4LOQFKJZbURV1bH86KfcOfvAtJtbgmiihjLefXbQWssOUwCQvtbzPjbE_ISswC3xurR_I-il2qj7d76HL-gAezW_0.mp4?_nc_cat=109&_nc_oc=AdrgRs2--WOy3oGFIe68Zc0fuWiAuf0CIO_f-Dn-D1S6Tt2ebSjMM8sgCJEejQq94LVY8-nwkGtIPQ1AW-qpNJnF&_nc_sid=b66105&_nc_ht=video.fepa4-1.fna.fbcdn.net&_nc_ohc=8rrDHksUcegQ7kNvwEfFGmU&efg=eyJ2ZW5jb2RlX3RhZyI6Inhwdl9wcm9ncmVzc2l2ZS5WSV9VU0VDQVNFX1BST0RVQ1RfVFlQRS4uQzMuNzIwLmRhc2hfYmFzZWxpbmVfMV92MSIsInhwdl9hc3NldF9pZCI6MjE4OTk2MDkxODQ4OTY5MCwiYXNzZXRfYWdlX2RheXMiOjE5OSwidmlfdXNlY2FzZV9pZCI6MTIzNzQsImR1cmF0aW9uX3MiOjM2LCJ1cmxnZW5fc291cmNlIjoid3d3In0%3D&ccb=17-1&vs=545eb8f01f326b4d&_nc_vs=HBksFQIYUmlnX3hwdl9yZWVsc19wZXJtYW5lbnRfc3JfcHJvZC8xOTQyOTdCNUJDRDU4MjlBRkUxRTRERjY3MDM0NERBMF92aWRlb19kYXNoaW5pdC5tcDQVAALIARIAFQIYUWlnX3hwdl9wbGFjZW1lbnRfcGVybWFuZW50X3YyLzU5NEE4NUQ2NDY3NTU3NzBDNEM1NkY1QjYzMTM1QTgwX2F1ZGlvX2Rhc2hpbml0Lm1wNBUCAsgBEgAoABgAGwOIB3VzZV9vaWwBMRJwcm9ncmVzc2l2ZV9yZWNpcGUBMRJjb3B5X3NhbXBsZV9ncm91cHMBMRUAACa06fKpwPDjBxUCKAJDMywXQEIIcrAgxJwYEmRhc2hfYmFzZWxpbmVfMV92MREAdQBlrMEBAA&_nc_gid=zwETNATxJVYU9av9aY-Yrg&_nc_map=urlgen_bucketless&_nc_zt=28&_nc_enc=U9tVPD4njUwwLsXcnZyPSPmpx1US9llOgVbhoWiAPQP8CpKa6LCyoW_YQx09fAVoC2-5NR68ab54DPoS9xq_4qADOJPmBuCMtUknaY8aWRd87pS44BZ-gJ8jR6E&oh=00_AQXd_6oWUDAOUZenxKzKS2yDcRPD6cvOjiCtEIiqeIT8pQ&oe=6B21F6FE",
+    "https://scontent.faep33-1.fna.fbcdn.net/v/t39.35426-6/707855580_1481572593138113_6095347679522429927_n.jpg?_nc_cat=101&_nc_map=urlgen_bucketless&ccb=1-7&_nc_sid=c53f8f&_nc_ohc=7Kv3aO8FcWwQ7kNvwFt-tz3&_nc_oc=AdprwDfXPhKDwNx0pRXe5gcOBQCV3L9_y90IM91CS-qroIEZGFh2kdt-yZTh6Gy5ChjSd9pX60vMUm-YeQ_6tlUH&_nc_zt=14&_nc_ht=scontent.faep33-1.fna&_nc_gid=zwETNATxJVYU9av9aY-Yrg&_nc_ss=79389&oh=00_AQVFJ1oaPbIJB8Q1Uvj09ncrTLvXtjI8nZ2Qxzrx8GxwHQ&oe=6B25E5F4"
+   ],
+   "first_shown": "2026-09-15",
+   "last_shown": "2026-12-14",
+   "placements": [
+    "FACEBOOK",
+    "INSTAGRAM"
+   ],
+   "country": "AR",
+   "reach": null,
+   "active": true,
+   "format": "VIDEO",
+   "library_url": "https://www.facebook.com/ads/library/?id=1434691618588166"
+  },
+  {
+   "platform": "meta",
+   "advertiser": "Mercado Pago",
+   "advertiser_id": "146814615361772",
+   "ad_id": "1850607946308593",
+   "text": "Uno recibe ropa nueva… otro una manzana mordida 😭\nPor suerte, con la Tarjeta de Crédito Mercado Pago podés comprar en cuotas sin interés y sin costo de emisión 🙌💳\nSacá la tuya ahora 😉\n#mercadopago #humor #viral",
+   "title": "play.google.com",
+   "link": "http://play.google.com/store/apps/details?id=com.mercadopago.wallet",
+   "media_urls": [
+    "https://video.fepa4-1.fna.fbcdn.net/o1/v/t2/f2/m86/AQOJLJ43GBduyH4LOQFKJZbURV1bH86KfcOfvAtJtbgmiihjLefXbQWssOUwCQvtbzPjbE_ISswC3xurR_I-il2qj7d76HL-gAezW_0.mp4?_nc_cat=109&_nc_oc=AdrgRs2--WOy3oGFIe68Zc0fuWiAuf0CIO_f-Dn-D1S6Tt2ebSjMM8sgCJEejQq94LVY8-nwkGtIPQ1AW-qpNJnF&_nc_sid=b66105&_nc_ht=video.fepa4-1.fna.fbcdn.net&_nc_ohc=8rrDHksUcegQ7kNvwEfFGmU&efg=eyJ2ZW5jb2RlX3RhZyI6Inhwdl9wcm9ncmVzc2l2ZS5WSV9VU0VDQVNFX1BST0RVQ1RfVFlQRS4uQzMuNzIwLmRhc2hfYmFzZWxpbmVfMV92MSIsInhwdl9hc3NldF9pZCI6MjE4OTk2MDkxODQ4OTY5MCwiYXNzZXRfYWdlX2RheXMiOjE5OSwidmlfdXNlY2FzZV9pZCI6MTIzNzQsImR1cmF0aW9uX3MiOjM2LCJ1cmxnZW5fc291cmNlIjoid3d3In0%3D&ccb=17-1&vs=545eb8f01f326b4d&_nc_vs=HBksFQIYUmlnX3hwdl9yZWVsc19wZXJtYW5lbnRfc3JfcHJvZC8xOTQyOTdCNUJDRDU4MjlBRkUxRTRERjY3MDM0NERBMF92aWRlb19kYXNoaW5pdC5tcDQVAALIARIAFQIYUWlnX3hwdl9wbGFjZW1lbnRfcGVybWFuZW50X3YyLzU5NEE4NUQ2NDY3NTU3NzBDNEM1NkY1QjYzMTM1QTgwX2F1ZGlvX2Rhc2hpbml0Lm1wNBUCAsgBEgAoABgAGwOIB3VzZV9vaWwBMRJwcm9ncmVzc2l2ZV9yZWNpcGUBMRJjb3B5X3NhbXBsZV9ncm91cHMBMRUAACa06fKpwPDjBxUCKAJDMywXQEIIcrAgxJwYEmRhc2hfYmFzZWxpbmVfMV92MREAdQBlrMEBAA&_nc_gid=zwETNATxJVYU9av9aY-Yrg&_nc_map=urlgen_bucketless&_nc_zt=28&_nc_enc=U5El0sSawJLjgb0SuRPRQH-XPivuvzJJBwFP8SQVRi1RVFkpfUpbzNXl3GGDQiJOpiWB7iuQJbG8hlwFxZrj2TOj7IZqF7VqrCmQXbc3cq6Sm1i631Hm3FMSiPo&oh=00_AQW9aWYc9VpAZ8UOhdniyxpMBEYFzUb27_MsLnL7MHk02g&oe=6B21F6FE",
+    "https://scontent.faep33-1.fna.fbcdn.net/v/t39.35426-6/707855580_1481572593138113_6095347679522429927_n.jpg?_nc_cat=101&_nc_map=urlgen_bucketless&ccb=1-7&_nc_sid=c53f8f&_nc_ohc=7Kv3aO8FcWwQ7kNvwFt-tz3&_nc_oc=AdprwDfXPhKDwNx0pRXe5gcOBQCV3L9_y90IM91CS-qroIEZGFh2kdt-yZTh6Gy5ChjSd9pX60vMUm-YeQ_6tlUH&_nc_zt=14&_nc_ht=scontent.faep33-1.fna&_nc_gid=zwETNATxJVYU9av9aY-Yrg&_nc_ss=79389&oh=00_AQVFJ1oaPbIJB8Q1Uvj09ncrTLvXtjI8nZ2Qxzrx8GxwHQ&oe=6B25E5F4"
+   ],
+   "first_shown": "2026-09-15",
+   "last_shown": "2026-12-14",
+   "placements": [
+    "FACEBOOK",
+    "INSTAGRAM"
+   ],
+   "country": "AR",
+   "reach": null,
+   "active": true,
+   "format": "VIDEO",
+   "library_url": "https://www.facebook.com/ads/library/?id=1850607946308593"
+  }
+ ],
+ "ok": true,
+ "seconds": 16.4,
+ "cmd": "ad-libraries ads meta mercadopago.com.ar --country AR --limit 5"
+}

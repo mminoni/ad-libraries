@@ -1,0 +1,11 @@
+{
+ "platform": "apple",
+ "command": "ads",
+ "query": "naranjax.com",
+ "country": "AR",
+ "advertisers": [],
+ "ok": false,
+ "error": "SourceError: ningún anunciante coincide con 'naranjax.com'",
+ "seconds": 0.8,
+ "cmd": "ad-libraries ads apple naranjax.com --country AR --limit 5"
+}

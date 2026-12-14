@@ -1,0 +1,11 @@
+{
+ "platform": "apple",
+ "command": "ads",
+ "query": "Naranja X",
+ "country": "AR",
+ "advertisers": [],
+ "ok": false,
+ "error": "SourceError: ningún anunciante coincide con 'Naranja X'",
+ "seconds": 0.7,
+ "cmd": "ad-libraries ads apple \"Naranja X\" --country AR --limit 5"
+}

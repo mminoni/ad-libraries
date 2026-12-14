@@ -1,0 +1,11 @@
+{
+ "platform": "apple",
+ "command": "ads",
+ "query": "Mercado Pago",
+ "country": "AR",
+ "advertisers": [],
+ "ok": false,
+ "error": "SourceError: ningún anunciante coincide con 'Mercado Pago'",
+ "seconds": 0.8,
+ "cmd": "ad-libraries ads apple \"Mercado Pago\" --country AR --limit 5"
+}

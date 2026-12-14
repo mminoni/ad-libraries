@@ -1,0 +1,169 @@
+{
+ "platform": "apple",
+ "command": "ads",
+ "query": "Temu",
+ "country": "DE",
+ "advertisers": [
+  {
+   "platform": "apple",
+   "id": "1641486560",
+   "name": "Temu",
+   "ad_count": null,
+   "kind": "DEVELOPER",
+   "note": ""
+  },
+  {
+   "platform": "apple",
+   "id": "6780947346",
+   "name": "Temurbek Rakhimov",
+   "ad_count": null,
+   "kind": "DEVELOPER",
+   "note": ""
+  },
+  {
+   "platform": "apple",
+   "id": "1641486558",
+   "name": "Temu: Shop Like a Billionaire",
+   "ad_count": null,
+   "kind": "APP",
+   "note": ""
+  }
+ ],
+ "advertiser": {
+  "platform": "apple",
+  "id": "1641486560",
+  "name": "Temu",
+  "ad_count": null,
+  "kind": "DEVELOPER",
+  "note": ""
+ },
+ "ads": [
+  {
+   "platform": "apple",
+   "advertiser": "Temu",
+   "advertiser_id": "1641486560",
+   "ad_id": "05f9af7305d37f1bb201b430b230b503",
+   "text": "Shoppe für exklusive Angebote auf Temu. Gratis Versand überall hin!\n\nEgal, wonach du suchst, Temu hat es. Mode, Deko für Zuhause, Beauty & Kosmetik, Kleidung, Schuhe und noch viel mehr.\n\nDownloade Temu noch heute und profitiere von unglaublichen Angeboten jeden Tag neu.\n\nGROSSE AUSWAHL\nEntdecke tausende neue Produkte und Shops.\n\nPRAKTISCH UND BEQUEM\nSchneller und sicherer Bezahlungsvorgang.\nKostenloser Versand & kostenlose Rückgaben innerhalb von 90 Tagen.\n\"Andere Konditionen könnten gelten.\n\nBesuche temu.com oder folge uns auf:\nInstagram: https://www.instagram.com/temu/\nTikTok: https://www.tiktok.com/@temu\nFacebook: https://www.facebook.com/shoptemu\nYoutube: https://www.youtube.com/@temu",
+   "title": "Temu: Shoppe wie Milliardäre — Entdecke tolle Deals auf Temu!",
+   "link": "https://apps.apple.com/de/app/id1641486558",
+   "media_urls": [
+    "https://is5-ssl.mzstatic.com/image/thumb/Purple221/v4/5b/61/ab/5b61abad-d17d-4a0c-63fe-2f3f962d9b9f/AppIcon-0-0-1x_U007epad-0-1-0-85-220.png/1024x1024.png",
+    "https://is5-ssl.mzstatic.com/image/thumb/PurpleSource211/v4/40/75/4f/40754f26-f0d0-2a7e-6a1b-699a018e696a/6c1f32ce-2e1b-4c45-b035-8e555049dc09.png/2796x1290.png",
+    "https://is5-ssl.mzstatic.com/image/thumb/PurpleSource221/v4/32/67/4a/32674abb-f0a8-d7f0-f5e0-a8ad5baa837d/60d52254-fb9a-4ecc-a6e5-f7f2b13911f9.png/2796x1290.png",
+    "https://is5-ssl.mzstatic.com/image/thumb/PurpleSource211/v4/ff/37/84/ff3784ff-ab98-2f04-8e42-992b73556e8c/df39b5ee-b335-452d-9bc8-86cb29562a99.png/2796x1290.png"
+   ],
+   "first_shown": "2026-12-05",
+   "last_shown": "2026-12-09",
+   "placements": [
+    "APPSTORE_SEARCH_TAB"
+   ],
+   "country": "DE",
+   "reach": null,
+   "active": true,
+   "format": "Icon Ad",
+   "library_url": ""
+  },
+  {
+   "platform": "apple",
+   "advertiser": "Temu",
+   "advertiser_id": "1641486560",
+   "ad_id": "12958c105813d7edd0830a0e9180b99d",
+   "text": "Shoppe für exklusive Angebote auf Temu. Gratis Versand überall hin!\n\nEgal, wonach du suchst, Temu hat es. Mode, Deko für Zuhause, Beauty & Kosmetik, Kleidung, Schuhe und noch viel mehr.\n\nDownloade Temu noch heute und profitiere von unglaublichen Angeboten jeden Tag neu.\n\nGROSSE AUSWAHL\nEntdecke tausende neue Produkte und Shops.\n\nPRAKTISCH UND BEQUEM\nSchneller und sicherer Bezahlungsvorgang.\nKostenloser Versand & kostenlose Rückgaben innerhalb von 90 Tagen.\n\"Andere Konditionen könnten gelten.\n\nBesuche temu.com oder folge uns auf:\nInstagram: https://www.instagram.com/temu/\nTikTok: https://www.tiktok.com/@temu\nFacebook: https://www.facebook.com/shoptemu\nYoutube: https://www.youtube.com/@temu",
+   "title": "Temu: Shoppe wie Milliardäre — Entdecke tolle Deals auf Temu!",
+   "link": "https://apps.apple.com/de/app/id1641486558",
+   "media_urls": [
+    "https://is5-ssl.mzstatic.com/image/thumb/Purple221/v4/5b/61/ab/5b61abad-d17d-4a0c-63fe-2f3f962d9b9f/AppIcon-0-0-1x_U007epad-0-1-0-85-220.png/1024x1024.png",
+    "https://is5-ssl.mzstatic.com/image/thumb/PurpleSource221/v4/47/c1/a9/47c1a9e9-a9e8-6a77-9490-20ae5e2e41b8/9777a5ec939a8e3a4711442522a8c461.png/2796x1290.png",
+    "https://is5-ssl.mzstatic.com/image/thumb/PurpleSource221/v4/fb/3d/14/fb3d14e8-6f21-dd75-7200-fc1344f28d67/16a3764cbdbf4449ec0eac514dd55f1b.png/2796x1290.png",
+    "https://is5-ssl.mzstatic.com/image/thumb/PurpleSource211/v4/bb/bf/30/bbbf302e-08b4-24e1-061b-fe7b7abfe757/e33049946c86da3398783cfbfb5bb5dc.png/2796x1290.png"
+   ],
+   "first_shown": "2026-12-05",
+   "last_shown": "2026-12-09",
+   "placements": [
+    "APPSTORE_SEARCH_TAB"
+   ],
+   "country": "DE",
+   "reach": null,
+   "active": true,
+   "format": "Icon Ad",
+   "library_url": ""
+  },
+  {
+   "platform": "apple",
+   "advertiser": "Temu",
+   "advertiser_id": "1641486560",
+   "ad_id": "19b9e84a39f3bf2f5268261854fd2110",
+   "text": "Shoppe für exklusive Angebote auf Temu. Gratis Versand überall hin!\n\nEgal, wonach du suchst, Temu hat es. Mode, Deko für Zuhause, Beauty & Kosmetik, Kleidung, Schuhe und noch viel mehr.\n\nDownloade Temu noch heute und profitiere von unglaublichen Angeboten jeden Tag neu.\n\nGROSSE AUSWAHL\nEntdecke tausende neue Produkte und Shops.\n\nPRAKTISCH UND BEQUEM\nSchneller und sicherer Bezahlungsvorgang.\nKostenloser Versand & kostenlose Rückgaben innerhalb von 90 Tagen.\n\"Andere Konditionen könnten gelten.\n\nBesuche temu.com oder folge uns auf:\nInstagram: https://www.instagram.com/temu/\nTikTok: https://www.tiktok.com/@temu\nFacebook: https://www.facebook.com/shoptemu\nYoutube: https://www.youtube.com/@temu",
+   "title": "Temu: Shoppe wie Milliardäre — Entdecke tolle Deals auf Temu!",
+   "link": "https://apps.apple.com/de/app/id1641486558",
+   "media_urls": [
+    "https://is5-ssl.mzstatic.com/image/thumb/Purple221/v4/5b/61/ab/5b61abad-d17d-4a0c-63fe-2f3f962d9b9f/AppIcon-0-0-1x_U007epad-0-1-0-85-220.png/1024x1024.png",
+    "https://is5-ssl.mzstatic.com/image/thumb/PurpleSource221/v4/47/c1/a9/47c1a9e9-a9e8-6a77-9490-20ae5e2e41b8/9777a5ec939a8e3a4711442522a8c461.png/2796x1290.png",
+    "https://is5-ssl.mzstatic.com/image/thumb/PurpleSource221/v4/fb/3d/14/fb3d14e8-6f21-dd75-7200-fc1344f28d67/16a3764cbdbf4449ec0eac514dd55f1b.png/2796x1290.png",
+    "https://is5-ssl.mzstatic.com/image/thumb/PurpleSource211/v4/bb/bf/30/bbbf302e-08b4-24e1-061b-fe7b7abfe757/e33049946c86da3398783cfbfb5bb5dc.png/2796x1290.png"
+   ],
+   "first_shown": "2026-12-05",
+   "last_shown": "2026-12-09",
+   "placements": [
+    "APPSTORE_SEARCH_RESULTS"
+   ],
+   "country": "DE",
+   "reach": null,
+   "active": true,
+   "format": "Icon Ad",
+   "library_url": ""
+  },
+  {
+   "platform": "apple",
+   "advertiser": "Temu",
+   "advertiser_id": "1641486560",
+   "ad_id": "1adbfbe6af61ca95886a8e8b1b6eddef",
+   "text": "Shoppe für exklusive Angebote auf Temu. Gratis Versand überall hin!\n\nEgal, wonach du suchst, Temu hat es. Mode, Deko für Zuhause, Beauty & Kosmetik, Kleidung, Schuhe und noch viel mehr.\n\nDownloade Temu noch heute und profitiere von unglaublichen Angeboten jeden Tag neu.\n\nGROSSE AUSWAHL\nEntdecke tausende neue Produkte und Shops.\n\nPRAKTISCH UND BEQUEM\nSchneller und sicherer Bezahlungsvorgang.\nKostenloser Versand & kostenlose Rückgaben innerhalb von 90 Tagen.\n\"Andere Konditionen könnten gelten.\n\nBesuche temu.com oder folge uns auf:\nInstagram: https://www.instagram.com/temu/\nTikTok: https://www.tiktok.com/@temu\nFacebook: https://www.facebook.com/shoptemu\nYoutube: https://www.youtube.com/@temu",
+   "title": "Temu: Shoppe wie Milliardäre — Entdecke tolle Deals auf Temu!",
+   "link": "https://apps.apple.com/de/app/id1641486558",
+   "media_urls": [
+    "https://is5-ssl.mzstatic.com/image/thumb/Purple221/v4/5b/61/ab/5b61abad-d17d-4a0c-63fe-2f3f962d9b9f/AppIcon-0-0-1x_U007epad-0-1-0-85-220.png/1024x1024.png",
+    "https://is5-ssl.mzstatic.com/image/thumb/PurpleSource211/v4/40/75/4f/40754f26-f0d0-2a7e-6a1b-699a018e696a/6c1f32ce-2e1b-4c45-b035-8e555049dc09.png/2796x1290.png",
+    "https://is5-ssl.mzstatic.com/image/thumb/PurpleSource221/v4/32/67/4a/32674abb-f0a8-d7f0-f5e0-a8ad5baa837d/60d52254-fb9a-4ecc-a6e5-f7f2b13911f9.png/2796x1290.png",
+    "https://is5-ssl.mzstatic.com/image/thumb/PurpleSource211/v4/ff/37/84/ff3784ff-ab98-2f04-8e42-992b73556e8c/df39b5ee-b335-452d-9bc8-86cb29562a99.png/2796x1290.png"
+   ],
+   "first_shown": "2026-12-05",
+   "last_shown": "2026-12-09",
+   "placements": [
+    "APPSTORE_SEARCH_RESULTS"
+   ],
+   "country": "DE",
+   "reach": null,
+   "active": true,
+   "format": "Icon Ad",
+   "library_url": ""
+  },
+  {
+   "platform": "apple",
+   "advertiser": "Temu",
+   "advertiser_id": "1641486560",
+   "ad_id": "65a6ab59527982b50ae4b1a11f58db77",
+   "text": "Shoppe für exklusive Angebote auf Temu. Gratis Versand überall hin!\n\nEgal, wonach du suchst, Temu hat es. Mode, Deko für Zuhause, Beauty & Kosmetik, Kleidung, Schuhe und noch viel mehr.\n\nDownloade Temu noch heute und profitiere von unglaublichen Angeboten jeden Tag neu.\n\nGROSSE AUSWAHL\nEntdecke tausende neue Produkte und Shops.\n\nPRAKTISCH UND BEQUEM\nSchneller und sicherer Bezahlungsvorgang.\nKostenloser Versand & kostenlose Rückgaben innerhalb von 90 Tagen.\n\"Andere Konditionen könnten gelten.\n\nBesuche temu.com oder folge uns auf:\nInstagram: https://www.instagram.com/temu/\nTikTok: https://www.tiktok.com/@temu\nFacebook: https://www.facebook.com/shoptemu\nYoutube: https://www.youtube.com/@temu",
+   "title": "Temu: Shoppe wie Milliardäre — Entdecke tolle Deals auf Temu!",
+   "link": "https://apps.apple.com/de/app/id1641486558",
+   "media_urls": [
+    "https://is5-ssl.mzstatic.com/image/thumb/Purple221/v4/5b/61/ab/5b61abad-d17d-4a0c-63fe-2f3f962d9b9f/AppIcon-0-0-1x_U007epad-0-1-0-85-220.png/1024x1024.png",
+    "https://is5-ssl.mzstatic.com/image/thumb/PurpleSource211/v4/40/75/4f/40754f26-f0d0-2a7e-6a1b-699a018e696a/6c1f32ce-2e1b-4c45-b035-8e555049dc09.png/2796x1290.png",
+    "https://is5-ssl.mzstatic.com/image/thumb/PurpleSource221/v4/32/67/4a/32674abb-f0a8-d7f0-f5e0-a8ad5baa837d/60d52254-fb9a-4ecc-a6e5-f7f2b13911f9.png/2796x1290.png",
+    "https://is5-ssl.mzstatic.com/image/thumb/PurpleSource211/v4/ff/37/84/ff3784ff-ab98-2f04-8e42-992b73556e8c/df39b5ee-b335-452d-9bc8-86cb29562a99.png/2796x1290.png"
+   ],
+   "first_shown": "2026-12-05",
+   "last_shown": "2026-12-09",
+   "placements": [
+    "APPSTORE_PRODUCT_PAGE"
+   ],
+   "country": "DE",
+   "reach": null,
+   "active": true,
+   "format": "Icon Ad",
+   "library_url": ""
+  }
+ ],
+ "ok": true,
+ "seconds": 1.5
+}

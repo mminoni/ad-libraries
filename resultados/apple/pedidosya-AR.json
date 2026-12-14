@@ -1,0 +1,11 @@
+{
+ "platform": "apple",
+ "command": "ads",
+ "query": "PedidosYa",
+ "country": "AR",
+ "advertisers": [],
+ "ok": false,
+ "error": "SourceError: ningún anunciante coincide con 'PedidosYa'",
+ "seconds": 0.8,
+ "cmd": "ad-libraries ads apple PedidosYa --country AR --limit 5"
+}

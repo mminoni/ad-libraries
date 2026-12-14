@@ -1,0 +1,33 @@
+HTTP/2 200 
+content-type: application/json
+content-length: 0
+bdturing-verify: {"code":"10000","from":"","type":"verify","version":"","region":"sg","subtype":"3d","ui_type":"","detail":"zAu2KXt3iTKh8vOvFiCIlNRQiyCS7lyP*s1HNStOUwHhKVAq6LuOVtm9wWmqSuz8rOqaTWf*nqfuf373bOg4QCCOr2qzkZLeuvw*6giJg0v8xJeAXbL26qLGCnpQjiBZXCUrQVCmwYQ6Gxdo7X4qKDEDsGSyO7IoLUE38UDgGoWYRSGCvnmWIreoWi4yhsnVwyf-zG2VW0sn08mAm1Dea6H31T-VDd9v9XVtovSy3Z6AAFrSvLsc7pZkJf7E-eUljcprn3pUmSvgfpVwOs98C-7CqsozS*KUKbnWxxVK3YDYvdJjjSgpl2NMQxUfcx-B6EKL1zPIZB8U0i*HoRWzQ0lGfGWZ1t4IpEzTIotiXYe6MyEAnlbOwROYXIV2mncCIEBbDZZOc0Oz*YQE9tWeidWM0yRnFT0rErn9QoAEIQZM73pkqy6OVDKhbrLZZmMHktIW0RfVBhsbl93dziG6","verify_event":"","fp":"verify_mxnizkvs_qcwTezwH_xVsf_4rM6_9s8P_ZLy4Uubr7hCv","server_sdk_env":"{\"idc\":\"sg1\",\"region\":\"ALISG\",\"server_type\":\"business\"}","log_id":"2026121501072228372D0174BBB00DB642","is_assist_mobile":false,"is_complex_sms":false,"identity_action":"","identity_scene":""}
+x-vc-bdturing-parameters: {"code":"10000","from":"","type":"verify","version":"","region":"sg","subtype":"3d","ui_type":"","detail":"zAu2KXt3iTKh8vOvFiCIlNRQiyCS7lyP*s1HNStOUwHhKVAq6LuOVtm9wWmqSuz8rOqaTWf*nqfuf373bOg4QCCOr2qzkZLeuvw*6giJg0v8xJeAXbL26qLGCnpQjiBZXCUrQVCmwYQ6Gxdo7X4qKDEDsGSyO7IoLUE38UDgGoWYRSGCvnmWIreoWi4yhsnVwyf-zG2VW0sn08mAm1Dea6H31T-VDd9v9XVtovSy3Z6AAFrSvLsc7pZkJf7E-eUljcprn3pUmSvgfpVwOs98C-7CqsozS*KUKbnWxxVK3YDYvdJjjSgpl2NMQxUfcx-B6EKL1zPIZB8U0i*HoRWzQ0lGfGWZ1t4IpEzTIotiXYe6MyEAnlbOwROYXIV2mncCIEBbDZZOc0Oz*YQE9tWeidWM0yRnFT0rErn9QoAEIQZM73pkqy6OVDKhbrLZZmMHktIW0RfVBhsbl93dziG6","verify_event":"","fp":"verify_mxnizkvs_qcwTezwH_xVsf_4rM6_9s8P_ZLy4Uubr7hCv","server_sdk_env":"{\"idc\":\"sg1\",\"region\":\"ALISG\",\"server_type\":\"business\"}","log_id":"2026121501072228372D0174BBB00DB642","is_assist_mobile":false,"is_complex_sms":false,"identity_action":"","identity_scene":""}
+access-control-allow-origin: https://library.tiktok.com
+access-control-allow-credentials: true
+access-control-expose-headers: x-tt-traceflag,x-tt-logid
+tt_stable: 1
+x-tt-logid: 2026121501072228372D0174BBB00DB642
+strict-transport-security: max-age=31536000;includeSubDomains
+access-control-expose-headers: Content-Type,Bdturing-Verify,x-vc-bdturing-parameters
+x-tt-trace-host: 01770b8eb8de21d3a7d3bf2b7f0d332733e25929f0edc0c4690643c43b796c2a3e75ee520b167714256f00d64439ff9c47fb7aefc9b3fcf3f60d27956b94160b2ffd7f0c0508462c0c34621d9f3d32514e7f648d86543a36cfa0d87b170e803d2b61391eb3d61bfbefd073ef1fc5a68f5f6adb0a18c646eb7f6c0075e954c4891b
+x-tt-trace-id: 00-26121501072228372D0174BBB00DB642-158EAA984A48AC1E-00
+server: TLB
+access-control-allow-origin: *
+access-control-allow-credentials: true
+access-control-allow-methods: *
+access-control-allow-headers: *
+x-origin-response-time: 32,23.75.21.13
+x-akamai-request-id: 403ed19.ba44fc6c.39fd2e9
+x-parent-response-time: 104,23.49.99.46
+expires: Mon, 14 Dec 2026 17:07:22 GMT
+cache-control: max-age=0, no-cache, no-store
+pragma: no-cache
+date: Mon, 14 Dec 2026 17:07:22 GMT
+x-cache: TCP_MISS from a184-28-234-68.deploy.akamaitechnologies.com (AkamaiGHost/22.7.2.2-394fcedaff0e361a93cfa3245baa0ff2) (-)
+x-cache-remote: TCP_MISS from a23-49-99-46.deploy.akamaitechnologies.com (AkamaiGHost/22.7.1-a99db5fb656d033f98675045e2711319) (-)
+x-tt-trace-tag: id=16;cdn-cache=miss;type=dyn
+server-timing: cdn-cache; desc=MISS, edge; dur=300, origin; dur=32
+server-timing: inner; dur=19
+x-parent-response-time: 332,184.28.234.68
+

@@ -1,0 +1,161 @@
+{
+ "platform": "google",
+ "command": "ads",
+ "query": "Rappi",
+ "country": "AR",
+ "advertisers": [
+  {
+   "platform": "google",
+   "id": "AR11291769926592757761",
+   "name": "Rappi ARG S.A.S.",
+   "ad_count": 2000,
+   "kind": "",
+   "note": "AR"
+  },
+  {
+   "platform": "google",
+   "id": "AR11877675844556029953",
+   "name": "RAPPI INC",
+   "ad_count": 4000,
+   "kind": "",
+   "note": "US"
+  },
+  {
+   "platform": "google",
+   "id": "AR12811373800239136769",
+   "name": "Rappit B.V.",
+   "ad_count": 8,
+   "kind": "",
+   "note": "NL"
+  },
+  {
+   "platform": "google",
+   "id": "AR11142436971727552513",
+   "name": "Emilie RAPPIN",
+   "ad_count": 8,
+   "kind": "",
+   "note": "FR"
+  },
+  {
+   "platform": "google",
+   "id": "AR08663103972682235905",
+   "name": "Rappiel Tech",
+   "ad_count": 3,
+   "kind": "",
+   "note": "DE"
+  },
+  {
+   "platform": "google",
+   "id": "AR10097568907188502529",
+   "name": "Rappit Sports Pty",
+   "ad_count": 3,
+   "kind": "",
+   "note": "ZA"
+  },
+  {
+   "platform": "google",
+   "id": "AR09033801947164966913",
+   "name": "RAPPING",
+   "ad_count": 2,
+   "kind": "",
+   "note": "GR"
+  },
+  {
+   "platform": "google",
+   "id": "AR04219167771834974209",
+   "name": "Rappident AG",
+   "ad_count": 2,
+   "kind": "",
+   "note": "CH"
+  },
+  {
+   "platform": "google",
+   "id": "AR15505966849308229633",
+   "name": "RAPPIN MYRIAM",
+   "ad_count": 2,
+   "kind": "",
+   "note": "FR"
+  },
+  {
+   "platform": "google",
+   "id": "AR07077814501298405377",
+   "name": "Giancarlo Rappini",
+   "ad_count": 1,
+   "kind": "",
+   "note": "IT"
+  }
+ ],
+ "advertiser": {
+  "platform": "google",
+  "id": "AR11291769926592757761",
+  "name": "Rappi ARG S.A.S.",
+  "ad_count": 2000,
+  "kind": "",
+  "note": "AR"
+ },
+ "ads": [
+  {
+   "platform": "google",
+   "advertiser": "Rappi ARG S.A.S.",
+   "advertiser_id": "AR11291769926592757761",
+   "ad_id": "CR11356902263823007745",
+   "text": "",
+   "title": "",
+   "link": "",
+   "media_urls": [
+    "https://tpc.googlesyndication.com/archive/simgad/6790090883779363887"
+   ],
+   "first_shown": "2023-04-18",
+   "last_shown": "2026-12-14",
+   "placements": [],
+   "country": "AR",
+   "reach": null,
+   "active": true,
+   "format": "image",
+   "library_url": "https://adstransparency.google.com/advertiser/AR11291769926592757761/creative/CR11356902263823007745?region=AR"
+  },
+  {
+   "platform": "google",
+   "advertiser": "Rappi ARG S.A.S.",
+   "advertiser_id": "AR11291769926592757761",
+   "ad_id": "CR01875690360798183425",
+   "text": "",
+   "title": "",
+   "link": "",
+   "media_urls": [
+    "https://www.youtube.com/watch?v=HeThcZ2kHX4"
+   ],
+   "first_shown": "2026-08-22",
+   "last_shown": "2026-12-14",
+   "placements": [],
+   "country": "AR",
+   "reach": null,
+   "active": true,
+   "format": "video",
+   "library_url": "https://adstransparency.google.com/advertiser/AR11291769926592757761/creative/CR01875690360798183425?region=AR"
+  },
+  {
+   "platform": "google",
+   "advertiser": "Rappi ARG S.A.S.",
+   "advertiser_id": "AR11291769926592757761",
+   "ad_id": "CR17385483124024016897",
+   "text": "",
+   "title": "",
+   "link": "",
+   "media_urls": [
+    "https://tpc.googlesyndication.com/archive/simgad/17434800388674858839"
+   ],
+   "first_shown": "2026-11-04",
+   "last_shown": "2026-12-14",
+   "placements": [],
+   "country": "AR",
+   "reach": null,
+   "active": true,
+   "format": "image",
+   "library_url": "https://adstransparency.google.com/advertiser/AR11291769926592757761/creative/CR17385483124024016897?region=AR"
+  }
+ ],
+ "ok": true,
+ "seconds": 12.6,
+ "cmd": "ad-libraries ads google Rappi --country AR --limit 3"
+}

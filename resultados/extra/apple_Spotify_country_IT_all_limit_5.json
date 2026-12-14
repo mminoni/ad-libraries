@@ -1,0 +1,169 @@
+{
+ "platform": "apple",
+ "command": "ads",
+ "query": "Spotify",
+ "country": "IT",
+ "advertisers": [
+  {
+   "platform": "apple",
+   "id": "324684583",
+   "name": "Spotify",
+   "ad_count": null,
+   "kind": "DEVELOPER",
+   "note": ""
+  },
+  {
+   "platform": "apple",
+   "id": "6811946263",
+   "name": "Spotify Stats: Music & Artists",
+   "ad_count": null,
+   "kind": "APP",
+   "note": ""
+  },
+  {
+   "platform": "apple",
+   "id": "324684580",
+   "name": "Spotify: Music and Podcasts",
+   "ad_count": null,
+   "kind": "APP",
+   "note": ""
+  }
+ ],
+ "advertiser": {
+  "platform": "apple",
+  "id": "324684583",
+  "name": "Spotify",
+  "ad_count": null,
+  "kind": "DEVELOPER",
+  "note": ""
+ },
+ "ads": [
+  {
+   "platform": "apple",
+   "advertiser": "Spotify",
+   "advertiser_id": "324684583",
+   "ad_id": "a90183ec1106a5cefea5d3d86f74bacc",
+   "text": "Con l’app Spotify puoi esplorare un’ampia libreria di musica e podcast gratis. Personalizza le migliori playlist e ascolta milioni di brani, album e podcast originali gratis su dispositivi mobili o tablet. Abbonati a Spotify Premium per scaricare musica e ascoltare musica in modalità offline ovunque ti trovi e sbloccare il nostro catalogo di audiolibri.\n\nPerché scegliere Spotify come app di musica e podcast? Spotify ti offre le seguenti funzionalità:\n• Ascolta oltre 100 milioni di brani e 6 milioni di podcast.\n• Esplora la nostra selezione di playlist degli artisti create appositamente.\n• Cerca facilmente la musica, gli album, gli artisti e i podcast che preferisci.\n• Scopri consigli musicali personalizzati in base ai tuoi gusti.\n• Abbonati ai tuoi podcast gratuiti preferiti per non perderti mai un episodio e crea la tua playlist di podcast personale.\n\nSpotify Free è molto più di un semplice lettore audio: trova i contenuti che ami e ascolta gratis musica e podcast online. Ascolta le playlist personalizzate o creale tu e condividile, non perderti le ultime uscite più interessanti, scopri i prossimi eventi dei tuoi artisti preferiti e molto altro ancora:\n• Ascolta milioni di brani e podcast gratis.\n• Crea playlist con la tua musica preferita.\n• Condividi i brani e le playlist con gli amici e i familiari (in alcune regioni questa funzionalità potrebbe essere limitata).\n• Scopri playlist personalizzate create solo per te e collabora a playlist con gli amici.\n•  Ascolta la tua playlist Discover Weekly personale ogni settimana.\n• Non perderti le novità con le playlist Release Radar e Le novità del venerdì.\n• Trova eventi e concerti dei tuoi artisti preferiti vicino a te.\n• Scopri i  brani, i generi e gli artisti che hai ascoltato di più e molto altro con l’annuale Spotify Wrapped.\n• Ascolta musica su tutti i tuoi dispositivi con Spotify.\n• Utilizza Spotify Connect e ascolta su altoparlanti smart, computer, laptop, smart TV, Chromecast, PlayStation®, XBOX®, smartwatch, in auto e molto altro. Il numero di modelli di dispositivi compatibili è limitato.\n\nSpotify Premium: un ottimo modo per approfittare dei vantaggi di un lettore audio in modalità offline e per ascoltare musica senza Wi-Fi. Premendo Download, puoi accedere a brani, playlist, podcast e audiolibri in modalità offline, ovunque ti trovi.\n• Ascolta musica, podcast e audiolibri, tutto in un unico posto.\n• Ascolta musica senza pubblicità: ascolta la musica senza interruzioni pubblicitarie.\n• Approfitta della riproduzione completa on demand.\n• Gli audiolibri nell’offerta Spotify Premium sono attualmente disponibili in Australia, Canada, Irlanda, Nuova Zelanda, Regno Unito e Stati Uniti. Scopri oltre 250.000 titoli di audiolibri con 15 ore al mese di tempo di ascolto per gli abbonati Premium Individual e per i gestori di piani Duo e Family.\n• Qualità audio superiore su dispositivi supportati.\n• DJ IA: una guida personalizzata che conosce così bene i tuoi gusti musicali da sapere cosa farti ascoltare.\n• Ascolta su computer, dispositivo mobile, tablet, computer, smartwatch e in auto.\n• Ascolta e controlla la sessione di ascolto insieme agli amici avviando una Jam in tempo reale.\n• Scarica brani, podcast e audiolibri per ascoltarli in modalità offline, senza connessione a Internet.\n• Nessun contratto richiesto. Annulla l’abbonamento quando vuoi.\n\nCon Spotify puoi ascoltare la musica ovunque ti trovi. Ascolta la tua musica preferita e scopri nuova musica, podcast e audiolibri con l’app Spotify.\n\nTI PIACE SPOTIFY?\nSeguici su Instagram:\nhttps://www.instagram.com/spotifyitaly\nSeguici su TikTok:\nhttps://www.tiktok.com/@spotify",
+   "title": "Spotify: musica e podcast — Ascolta brani e playlist",
+   "link": "https://apps.apple.com/it/app/id324684580",
+   "media_urls": [
+    "https://is5-ssl.mzstatic.com/image/thumb/Purple211/v4/fd/b0/e6/fdb0e66d-165c-aa66-ac6b-1ee1e01911e8/AppIcon-0-0-1x_U007epad-0-1-0-0-sRGB-85-220.png/1024x1024.png",
+    "https://is5-ssl.mzstatic.com/image/thumb/PurpleSource221/v4/33/4e/97/334e97f9-fb2e-50f5-fd4e-fff027cc120c/IOS_-_6.9_-_S01_-__U005bItalian__U0028Italy_U0029_U005d.png/2796x1290.png",
+    "https://is5-ssl.mzstatic.com/image/thumb/PurpleSource211/v4/e8/7a/22/e87a228f-0782-9872-b50b-c348bbb6aa13/IOS_-_6.9_-_S02_-__U005bItalian__U0028Italy_U0029_U005d.png/2796x1290.png",
+    "https://is5-ssl.mzstatic.com/image/thumb/PurpleSource221/v4/e6/a7/4d/e6a74d54-9239-3124-69e7-71bf0268ffb7/IOS_-_6.9_-_S03_-__U005bItalian__U0028Italy_U0029_U005d.png/2796x1290.png"
+   ],
+   "first_shown": "2026-09-22",
+   "last_shown": "2026-09-29",
+   "placements": [
+    "APPSTORE_SEARCH_RESULTS"
+   ],
+   "country": "IT",
+   "reach": null,
+   "active": false,
+   "format": "Icon + Asset Ad",
+   "library_url": ""
+  },
+  {
+   "platform": "apple",
+   "advertiser": "Spotify",
+   "advertiser_id": "324684583",
+   "ad_id": "b2f37a01664e28bb0b86a434f4a87e7a",
+   "text": "Con l’app Spotify puoi esplorare un’ampia libreria di musica e podcast gratis. Personalizza le migliori playlist e ascolta milioni di brani, album e podcast originali gratis su dispositivi mobili o tablet. Abbonati a Spotify Premium per scaricare musica e ascoltare musica in modalità offline ovunque ti trovi e sbloccare il nostro catalogo di audiolibri.\n\nPerché scegliere Spotify come app di musica e podcast? Spotify ti offre le seguenti funzionalità:\n• Ascolta oltre 100 milioni di brani e 6 milioni di podcast.\n• Esplora la nostra selezione di playlist degli artisti create appositamente.\n• Cerca facilmente la musica, gli album, gli artisti e i podcast che preferisci.\n• Scopri consigli musicali personalizzati in base ai tuoi gusti.\n• Abbonati ai tuoi podcast gratuiti preferiti per non perderti mai un episodio e crea la tua playlist di podcast personale.\n\nSpotify Free è molto più di un semplice lettore audio: trova i contenuti che ami e ascolta gratis musica e podcast online. Ascolta le playlist personalizzate o creale tu e condividile, non perderti le ultime uscite più interessanti, scopri i prossimi eventi dei tuoi artisti preferiti e molto altro ancora:\n• Ascolta milioni di brani e podcast gratis.\n• Crea playlist con la tua musica preferita.\n• Condividi i brani e le playlist con gli amici e i familiari (in alcune regioni questa funzionalità potrebbe essere limitata).\n• Scopri playlist personalizzate create solo per te e collabora a playlist con gli amici.\n•  Ascolta la tua playlist Discover Weekly personale ogni settimana.\n• Non perderti le novità con le playlist Release Radar e Le novità del venerdì.\n• Trova eventi e concerti dei tuoi artisti preferiti vicino a te.\n• Scopri i  brani, i generi e gli artisti che hai ascoltato di più e molto altro con l’annuale Spotify Wrapped.\n• Ascolta musica su tutti i tuoi dispositivi con Spotify.\n• Utilizza Spotify Connect e ascolta su altoparlanti smart, computer, laptop, smart TV, Chromecast, PlayStation®, XBOX®, smartwatch, in auto e molto altro. Il numero di modelli di dispositivi compatibili è limitato.\n\nSpotify Premium: un ottimo modo per approfittare dei vantaggi di un lettore audio in modalità offline e per ascoltare musica senza Wi-Fi. Premendo Download, puoi accedere a brani, playlist, podcast e audiolibri in modalità offline, ovunque ti trovi.\n• Ascolta musica, podcast e audiolibri, tutto in un unico posto.\n• Ascolta musica senza pubblicità: ascolta la musica senza interruzioni pubblicitarie.\n• Approfitta della riproduzione completa on demand.\n• Gli audiolibri nell’offerta Spotify Premium sono attualmente disponibili in Australia, Canada, Irlanda, Nuova Zelanda, Regno Unito e Stati Uniti. Scopri oltre 250.000 titoli di audiolibri con 15 ore al mese di tempo di ascolto per gli abbonati Premium Individual e per i gestori di piani Duo e Family.\n• Qualità audio superiore su dispositivi supportati.\n• DJ IA: una guida personalizzata che conosce così bene i tuoi gusti musicali da sapere cosa farti ascoltare.\n• Ascolta su computer, dispositivo mobile, tablet, computer, smartwatch e in auto.\n• Ascolta e controlla la sessione di ascolto insieme agli amici avviando una Jam in tempo reale.\n• Scarica brani, podcast e audiolibri per ascoltarli in modalità offline, senza connessione a Internet.\n• Nessun contratto richiesto. Annulla l’abbonamento quando vuoi.\n\nCon Spotify puoi ascoltare la musica ovunque ti trovi. Ascolta la tua musica preferita e scopri nuova musica, podcast e audiolibri con l’app Spotify.\n\nTI PIACE SPOTIFY?\nSeguici su Instagram:\nhttps://www.instagram.com/spotifyitaly\nSeguici su TikTok:\nhttps://www.tiktok.com/@spotify",
+   "title": "Spotify: musica e podcast — Ascolta brani e playlist",
+   "link": "https://apps.apple.com/it/app/id324684580",
+   "media_urls": [
+    "https://is5-ssl.mzstatic.com/image/thumb/Purple221/v4/5f/b6/e0/5fb6e0c6-cea6-e107-8d54-8e8fcec573ce/AppIcon-0-0-1x_U007epad-0-1-0-0-sRGB-85-220.png/1024x1024.png",
+    "https://is5-ssl.mzstatic.com/image/thumb/PurpleSource221/v4/33/4e/97/334e97f9-fb2e-50f5-fd4e-fff027cc120c/IOS_-_6.9_-_S01_-__U005bItalian__U0028Italy_U0029_U005d.png/2796x1290.png",
+    "https://is5-ssl.mzstatic.com/image/thumb/PurpleSource211/v4/e8/7a/22/e87a228f-0782-9872-b50b-c348bbb6aa13/IOS_-_6.9_-_S02_-__U005bItalian__U0028Italy_U0029_U005d.png/2796x1290.png",
+    "https://is5-ssl.mzstatic.com/image/thumb/PurpleSource221/v4/e6/a7/4d/e6a74d54-9239-3124-69e7-71bf0268ffb7/IOS_-_6.9_-_S03_-__U005bItalian__U0028Italy_U0029_U005d.png/2796x1290.png"
+   ],
+   "first_shown": "2026-09-29",
+   "last_shown": "2026-09-29",
+   "placements": [
+    "APPSTORE_SEARCH_RESULTS"
+   ],
+   "country": "IT",
+   "reach": null,
+   "active": false,
+   "format": "Icon + Asset Ad",
+   "library_url": ""
+  },
+  {
+   "platform": "apple",
+   "advertiser": "Spotify",
+   "advertiser_id": "324684583",
+   "ad_id": "b783fd971f0fe57783f05b131498c558",
+   "text": "Con l’app Spotify puoi esplorare un’ampia libreria di musica e podcast gratis. Personalizza le migliori playlist e ascolta milioni di brani, album e podcast originali gratis su dispositivi mobili o tablet. Abbonati a Spotify Premium per scaricare musica e ascoltare musica in modalità offline ovunque ti trovi e sbloccare il nostro catalogo di audiolibri.\n\nPerché scegliere Spotify come app di musica e podcast? Spotify ti offre le seguenti funzionalità:\n• Ascolta oltre 100 milioni di brani e 6 milioni di podcast.\n• Esplora la nostra selezione di playlist degli artisti create appositamente.\n• Cerca facilmente la musica, gli album, gli artisti e i podcast che preferisci.\n• Scopri consigli musicali personalizzati in base ai tuoi gusti.\n• Abbonati ai tuoi podcast gratuiti preferiti per non perderti mai un episodio e crea la tua playlist di podcast personale.\n\nSpotify Free è molto più di un semplice lettore audio: trova i contenuti che ami e ascolta gratis musica e podcast online. Ascolta le playlist personalizzate o creale tu e condividile, non perderti le ultime uscite più interessanti, scopri i prossimi eventi dei tuoi artisti preferiti e molto altro ancora:\n• Ascolta milioni di brani e podcast gratis.\n• Crea playlist con la tua musica preferita.\n• Condividi i brani e le playlist con gli amici e i familiari (in alcune regioni questa funzionalità potrebbe essere limitata).\n• Scopri playlist personalizzate create solo per te e collabora a playlist con gli amici.\n•  Ascolta la tua playlist Discover Weekly personale ogni settimana.\n• Non perderti le novità con le playlist Release Radar e Le novità del venerdì.\n• Trova eventi e concerti dei tuoi artisti preferiti vicino a te.\n• Scopri i  brani, i generi e gli artisti che hai ascoltato di più e molto altro con l’annuale Spotify Wrapped.\n• Ascolta musica su tutti i tuoi dispositivi con Spotify.\n• Utilizza Spotify Connect e ascolta su altoparlanti smart, computer, laptop, smart TV, Chromecast, PlayStation®, XBOX®, smartwatch, in auto e molto altro. Il numero di modelli di dispositivi compatibili è limitato.\n\nSpotify Premium: un ottimo modo per approfittare dei vantaggi di un lettore audio in modalità offline e per ascoltare musica senza Wi-Fi. Premendo Download, puoi accedere a brani, playlist, podcast e audiolibri in modalità offline, ovunque ti trovi.\n• Ascolta musica, podcast e audiolibri, tutto in un unico posto.\n• Ascolta musica senza pubblicità: ascolta la musica senza interruzioni pubblicitarie.\n• Approfitta della riproduzione completa on demand.\n• Gli audiolibri nell’offerta Spotify Premium sono attualmente disponibili in Australia, Canada, Irlanda, Nuova Zelanda, Regno Unito e Stati Uniti. Scopri oltre 250.000 titoli di audiolibri con 15 ore al mese di tempo di ascolto per gli abbonati Premium Individual e per i gestori di piani Duo e Family.\n• Qualità audio superiore su dispositivi supportati.\n• DJ IA: una guida personalizzata che conosce così bene i tuoi gusti musicali da sapere cosa farti ascoltare.\n• Ascolta su computer, dispositivo mobile, tablet, computer, smartwatch e in auto.\n• Ascolta e controlla la sessione di ascolto insieme agli amici avviando una Jam in tempo reale.\n• Scarica brani, podcast e audiolibri per ascoltarli in modalità offline, senza connessione a Internet.\n• Nessun contratto richiesto. Annulla l’abbonamento quando vuoi.\n\nCon Spotify puoi ascoltare la musica ovunque ti trovi. Ascolta la tua musica preferita e scopri nuova musica, podcast e audiolibri con l’app Spotify.\n\nTI PIACE SPOTIFY?\nSeguici su Instagram:\nhttps://www.instagram.com/spotifyitaly\nSeguici su TikTok:\nhttps://www.tiktok.com/@spotify",
+   "title": "Spotify: musica e podcast — Ascolta brani e playlist",
+   "link": "https://apps.apple.com/it/app/id324684580",
+   "media_urls": [
+    "https://is5-ssl.mzstatic.com/image/thumb/Purple221/v4/5f/b6/e0/5fb6e0c6-cea6-e107-8d54-8e8fcec573ce/AppIcon-0-0-1x_U007epad-0-1-0-0-sRGB-85-220.png/1024x1024.png",
+    "https://is5-ssl.mzstatic.com/image/thumb/PurpleSource221/v4/33/4e/97/334e97f9-fb2e-50f5-fd4e-fff027cc120c/IOS_-_6.9_-_S01_-__U005bItalian__U0028Italy_U0029_U005d.png/2796x1290.png",
+    "https://is5-ssl.mzstatic.com/image/thumb/PurpleSource211/v4/e8/7a/22/e87a228f-0782-9872-b50b-c348bbb6aa13/IOS_-_6.9_-_S02_-__U005bItalian__U0028Italy_U0029_U005d.png/2796x1290.png",
+    "https://is5-ssl.mzstatic.com/image/thumb/PurpleSource221/v4/e6/a7/4d/e6a74d54-9239-3124-69e7-71bf0268ffb7/IOS_-_6.9_-_S03_-__U005bItalian__U0028Italy_U0029_U005d.png/2796x1290.png"
+   ],
+   "first_shown": "2026-09-29",
+   "last_shown": "2026-09-29",
+   "placements": [
+    "APPSTORE_SEARCH_RESULTS"
+   ],
+   "country": "IT",
+   "reach": null,
+   "active": false,
+   "format": "Icon Ad",
+   "library_url": ""
+  },
+  {
+   "platform": "apple",
+   "advertiser": "Spotify",
+   "advertiser_id": "324684583",
+   "ad_id": "e1dcda459615284ce46c25e675e4f502",
+   "text": "Con l’app Spotify puoi esplorare un’ampia libreria di musica e podcast gratis. Personalizza le migliori playlist e ascolta milioni di brani, album e podcast originali gratis su dispositivi mobili o tablet. Abbonati a Spotify Premium per scaricare musica e ascoltare musica in modalità offline ovunque ti trovi e sbloccare il nostro catalogo di audiolibri.\n\nPerché scegliere Spotify come app di musica e podcast? Spotify ti offre le seguenti funzionalità:\n• Ascolta oltre 100 milioni di brani e 6 milioni di podcast.\n• Esplora la nostra selezione di playlist degli artisti create appositamente.\n• Cerca facilmente la musica, gli album, gli artisti e i podcast che preferisci.\n• Scopri consigli musicali personalizzati in base ai tuoi gusti.\n• Abbonati ai tuoi podcast gratuiti preferiti per non perderti mai un episodio e crea la tua playlist di podcast personale.\n\nSpotify Free è molto più di un semplice lettore audio: trova i contenuti che ami e ascolta gratis musica e podcast online. Ascolta le playlist personalizzate o creale tu e condividile, non perderti le ultime uscite più interessanti, scopri i prossimi eventi dei tuoi artisti preferiti e molto altro ancora:\n• Ascolta milioni di brani e podcast gratis.\n• Crea playlist con la tua musica preferita.\n• Condividi i brani e le playlist con gli amici e i familiari (in alcune regioni questa funzionalità potrebbe essere limitata).\n• Scopri playlist personalizzate create solo per te e collabora a playlist con gli amici.\n•  Ascolta la tua playlist Discover Weekly personale ogni settimana.\n• Non perderti le novità con le playlist Release Radar e Le novità del venerdì.\n• Trova eventi e concerti dei tuoi artisti preferiti vicino a te.\n• Scopri i  brani, i generi e gli artisti che hai ascoltato di più e molto altro con l’annuale Spotify Wrapped.\n• Ascolta musica su tutti i tuoi dispositivi con Spotify.\n• Utilizza Spotify Connect e ascolta su altoparlanti smart, computer, laptop, smart TV, Chromecast, PlayStation®, XBOX®, smartwatch, in auto e molto altro. Il numero di modelli di dispositivi compatibili è limitato.\n\nSpotify Premium: un ottimo modo per approfittare dei vantaggi di un lettore audio in modalità offline e per ascoltare musica senza Wi-Fi. Premendo Download, puoi accedere a brani, playlist, podcast e audiolibri in modalità offline, ovunque ti trovi.\n• Ascolta musica, podcast e audiolibri, tutto in un unico posto.\n• Ascolta musica senza pubblicità: ascolta la musica senza interruzioni pubblicitarie.\n• Approfitta della riproduzione completa on demand.\n• Gli audiolibri nell’offerta Spotify Premium sono attualmente disponibili in Australia, Canada, Irlanda, Nuova Zelanda, Regno Unito e Stati Uniti. Scopri oltre 250.000 titoli di audiolibri con 15 ore al mese di tempo di ascolto per gli abbonati Premium Individual e per i gestori di piani Duo e Family.\n• Qualità audio superiore su dispositivi supportati.\n• DJ IA: una guida personalizzata che conosce così bene i tuoi gusti musicali da sapere cosa farti ascoltare.\n• Ascolta su computer, dispositivo mobile, tablet, computer, smartwatch e in auto.\n• Ascolta e controlla la sessione di ascolto insieme agli amici avviando una Jam in tempo reale.\n• Scarica brani, podcast e audiolibri per ascoltarli in modalità offline, senza connessione a Internet.\n• Nessun contratto richiesto. Annulla l’abbonamento quando vuoi.\n\nCon Spotify puoi ascoltare la musica ovunque ti trovi. Ascolta la tua musica preferita e scopri nuova musica, podcast e audiolibri con l’app Spotify.\n\nTI PIACE SPOTIFY?\nSeguici su Instagram:\nhttps://www.instagram.com/spotifyitaly\nSeguici su TikTok:\nhttps://www.tiktok.com/@spotify",
+   "title": "Spotify: musica e podcast — Ascolta brani e playlist",
+   "link": "https://apps.apple.com/it/app/id324684580",
+   "media_urls": [
+    "https://is5-ssl.mzstatic.com/image/thumb/Purple211/v4/fd/b0/e6/fdb0e66d-165c-aa66-ac6b-1ee1e01911e8/AppIcon-0-0-1x_U007epad-0-1-0-0-sRGB-85-220.png/1024x1024.png",
+    "https://is5-ssl.mzstatic.com/image/thumb/PurpleSource221/v4/33/4e/97/334e97f9-fb2e-50f5-fd4e-fff027cc120c/IOS_-_6.9_-_S01_-__U005bItalian__U0028Italy_U0029_U005d.png/2796x1290.png",
+    "https://is5-ssl.mzstatic.com/image/thumb/PurpleSource211/v4/e8/7a/22/e87a228f-0782-9872-b50b-c348bbb6aa13/IOS_-_6.9_-_S02_-__U005bItalian__U0028Italy_U0029_U005d.png/2796x1290.png",
+    "https://is5-ssl.mzstatic.com/image/thumb/PurpleSource221/v4/e6/a7/4d/e6a74d54-9239-3124-69e7-71bf0268ffb7/IOS_-_6.9_-_S03_-__U005bItalian__U0028Italy_U0029_U005d.png/2796x1290.png"
+   ],
+   "first_shown": "2026-09-22",
+   "last_shown": "2026-09-29",
+   "placements": [
+    "APPSTORE_SEARCH_RESULTS"
+   ],
+   "country": "IT",
+   "reach": null,
+   "active": false,
+   "format": "Icon Ad",
+   "library_url": ""
+  },
+  {
+   "platform": "apple",
+   "advertiser": "Spotify",
+   "advertiser_id": "324684583",
+   "ad_id": "17799af7fdf24d306a32a015e3a1480f",
+   "text": "Con l’app Spotify puoi esplorare un’ampia libreria di musica e podcast gratis. Personalizza le migliori playlist e ascolta milioni di brani, album e podcast originali gratis su dispositivi mobili o tablet. Abbonati a Spotify Premium per scaricare musica e ascoltare musica in modalità offline ovunque ti trovi e sbloccare il nostro catalogo di audiolibri.\n\nPerché scegliere Spotify come app di musica e podcast? Spotify ti offre le seguenti funzionalità:\n• Ascolta oltre 100 milioni di brani e 6 milioni di podcast.\n• Esplora la nostra selezione di playlist degli artisti create appositamente.\n• Cerca facilmente la musica, gli album, gli artisti e i podcast che preferisci.\n• Scopri consigli musicali personalizzati in base ai tuoi gusti.\n• Abbonati ai tuoi podcast gratuiti preferiti per non perderti mai un episodio e crea la tua playlist di podcast personale.\n\nSpotify Free è molto più di un semplice lettore audio: trova i contenuti che ami e ascolta gratis musica e podcast online. Ascolta le playlist personalizzate o creale tu e condividile, non perderti le ultime uscite più interessanti, scopri i prossimi eventi dei tuoi artisti preferiti e molto altro ancora:\n• Ascolta milioni di brani e podcast gratis.\n• Crea playlist con la tua musica preferita.\n• Condividi i brani e le playlist con gli amici e i familiari (in alcune regioni questa funzionalità potrebbe essere limitata).\n• Scopri playlist personalizzate create solo per te e collabora a playlist con gli amici.\n•  Ascolta la tua playlist Discover Weekly personale ogni settimana.\n• Non perderti le novità con le playlist Release Radar e Le novità del venerdì.\n• Trova eventi e concerti dei tuoi artisti preferiti vicino a te.\n• Scopri i  brani, i generi e gli artisti che hai ascoltato di più e molto altro con l’annuale Spotify Wrapped.\n• Ascolta musica su tutti i tuoi dispositivi con Spotify.\n• Utilizza Spotify Connect e ascolta su altoparlanti smart, computer, laptop, smart TV, Chromecast, PlayStation®, XBOX®, smartwatch, in auto e molto altro. Il numero di modelli di dispositivi compatibili è limitato.\n\nSpotify Premium: un ottimo modo per approfittare dei vantaggi di un lettore audio in modalità offline e per ascoltare musica senza Wi-Fi. Premendo Download, puoi accedere a brani, playlist, podcast e audiolibri in modalità offline, ovunque ti trovi.\n• Ascolta musica, podcast e audiolibri, tutto in un unico posto.\n• Ascolta musica senza pubblicità: ascolta la musica senza interruzioni pubblicitarie.\n• Approfitta della riproduzione completa on demand.\n• Gli audiolibri nell’offerta Spotify Premium sono attualmente disponibili in Australia, Canada, Irlanda, Nuova Zelanda, Regno Unito e Stati Uniti. Scopri oltre 250.000 titoli di audiolibri con 15 ore al mese di tempo di ascolto per gli abbonati Premium Individual e per i gestori di piani Duo e Family.\n• Qualità audio superiore su dispositivi supportati.\n• DJ IA: una guida personalizzata che conosce così bene i tuoi gusti musicali da sapere cosa farti ascoltare.\n• Ascolta su computer, dispositivo mobile, tablet, computer, smartwatch e in auto.\n• Ascolta e controlla la sessione di ascolto insieme agli amici avviando una Jam in tempo reale.\n• Scarica brani, podcast e audiolibri per ascoltarli in modalità offline, senza connessione a Internet.\n• Nessun contratto richiesto. Annulla l’abbonamento quando vuoi.\n\nCon Spotify puoi ascoltare la musica ovunque ti trovi. Ascolta la tua musica preferita e scopri nuova musica, podcast e audiolibri con l’app Spotify.\n\nTI PIACE SPOTIFY?\nSeguici su Instagram:\nhttps://www.instagram.com/spotifyitaly\nSeguici su TikTok:\nhttps://www.tiktok.com/@spotify",
+   "title": "Spotify: musica e podcast — Ascolta brani e playlist",
+   "link": "https://apps.apple.com/it/app/id324684580",
+   "media_urls": [
+    "https://is5-ssl.mzstatic.com/image/thumb/Purple211/v4/97/1a/25/971a25f3-2f18-8d3f-892a-ab5eea139e78/AppIcon-0-0-1x_U007epad-0-1-0-0-sRGB-85-220.png/1024x1024.png",
+    "https://is5-ssl.mzstatic.com/image/thumb/PurpleSource221/v4/33/4e/97/334e97f9-fb2e-50f5-fd4e-fff027cc120c/IOS_-_6.9_-_S01_-__U005bItalian__U0028Italy_U0029_U005d.png/2796x1290.png",
+    "https://is5-ssl.mzstatic.com/image/thumb/PurpleSource211/v4/e8/7a/22/e87a228f-0782-9872-b50b-c348bbb6aa13/IOS_-_6.9_-_S02_-__U005bItalian__U0028Italy_U0029_U005d.png/2796x1290.png",
+    "https://is5-ssl.mzstatic.com/image/thumb/PurpleSource221/v4/e6/a7/4d/e6a74d54-9239-3124-69e7-71bf0268ffb7/IOS_-_6.9_-_S03_-__U005bItalian__U0028Italy_U0029_U005d.png/2796x1290.png"
+   ],
+   "first_shown": "2026-09-17",
+   "last_shown": "2026-09-23",
+   "placements": [
+    "APPSTORE_SEARCH_RESULTS"
+   ],
+   "country": "IT",
+   "reach": null,
+   "active": false,
+   "format": "Icon Ad",
+   "library_url": ""
+  }
+ ],
+ "ok": true,
+ "seconds": 1.3
+}

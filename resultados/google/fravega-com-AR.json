@@ -1,0 +1,89 @@
+{
+ "platform": "google",
+ "command": "ads",
+ "query": "fravega.com",
+ "country": "AR",
+ "advertisers": [
+  {
+   "platform": "google",
+   "id": "AR04274173469534453761",
+   "name": "Fravega Saciei",
+   "ad_count": 4000,
+   "kind": "",
+   "note": ""
+  }
+ ],
+ "advertiser": {
+  "platform": "google",
+  "id": "AR04274173469534453761",
+  "name": "Fravega Saciei",
+  "ad_count": 4000,
+  "kind": "",
+  "note": ""
+ },
+ "ads": [
+  {
+   "platform": "google",
+   "advertiser": "Fravega Saciei",
+   "advertiser_id": "AR04274173469534453761",
+   "ad_id": "CR11151204649246130177",
+   "text": "",
+   "title": "",
+   "link": "",
+   "media_urls": [
+    "https://tpc.googlesyndication.com/archive/simgad/3226257556421095702"
+   ],
+   "first_shown": "2025-05-15",
+   "last_shown": "2026-12-14",
+   "placements": [],
+   "country": "AR",
+   "reach": null,
+   "active": true,
+   "format": "image",
+   "library_url": "https://adstransparency.google.com/advertiser/AR04274173469534453761/creative/CR11151204649246130177?region=AR"
+  },
+  {
+   "platform": "google",
+   "advertiser": "Fravega Saciei",
+   "advertiser_id": "AR04274173469534453761",
+   "ad_id": "CR17017872655501492225",
+   "text": "",
+   "title": "",
+   "link": "",
+   "media_urls": [
+    "https://tpc.googlesyndication.com/archive/simgad/12912804414651371126"
+   ],
+   "first_shown": "2024-09-16",
+   "last_shown": "2026-12-14",
+   "placements": [],
+   "country": "AR",
+   "reach": null,
+   "active": true,
+   "format": "image",
+   "library_url": "https://adstransparency.google.com/advertiser/AR04274173469534453761/creative/CR17017872655501492225?region=AR"
+  },
+  {
+   "platform": "google",
+   "advertiser": "Fravega Saciei",
+   "advertiser_id": "AR04274173469534453761",
+   "ad_id": "CR16600722427869134849",
+   "text": "",
+   "title": "",
+   "link": "",
+   "media_urls": [
+    "https://tpc.googlesyndication.com/archive/simgad/14707113982029554302"
+   ],
+   "first_shown": "2024-02-28",
+   "last_shown": "2026-12-14",
+   "placements": [],
+   "country": "AR",
+   "reach": null,
+   "active": true,
+   "format": "image",
+   "library_url": "https://adstransparency.google.com/advertiser/AR04274173469534453761/creative/CR16600722427869134849?region=AR"
+  }
+ ],
+ "ok": true,
+ "seconds": 15.7,
+ "cmd": "ad-libraries ads google fravega.com --country AR --limit 3"
+}

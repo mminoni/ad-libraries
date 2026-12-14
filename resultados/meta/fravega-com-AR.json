@@ -1,0 +1,294 @@
+{
+ "platform": "meta",
+ "command": "ads",
+ "query": "fravega.com",
+ "country": "AR",
+ "advertisers": [
+  {
+   "platform": "meta",
+   "id": "246298762055609",
+   "name": "Frávega",
+   "ad_count": 8,
+   "kind": "",
+   "note": "8 de 8 anuncios de la muestra en AR"
+  },
+  {
+   "platform": "meta",
+   "id": "1034077883132937",
+   "name": "Fravega",
+   "ad_count": 0,
+   "kind": "",
+   "note": "typeahead; sin anuncios en la muestra"
+  },
+  {
+   "platform": "meta",
+   "id": "1041226645730155",
+   "name": "fravega",
+   "ad_count": 0,
+   "kind": "",
+   "note": "typeahead; sin anuncios en la muestra"
+  },
+  {
+   "platform": "meta",
+   "id": "944156922113274",
+   "name": "FRAVEGA",
+   "ad_count": 0,
+   "kind": "",
+   "note": "typeahead; sin anuncios en la muestra"
+  },
+  {
+   "platform": "meta",
+   "id": "900500373147755",
+   "name": "fravega",
+   "ad_count": 0,
+   "kind": "",
+   "note": "typeahead; sin anuncios en la muestra"
+  },
+  {
+   "platform": "meta",
+   "id": "504268036095521",
+   "name": "Fravega",
+   "ad_count": 0,
+   "kind": "",
+   "note": "typeahead; sin anuncios en la muestra"
+  },
+  {
+   "platform": "meta",
+   "id": "997040673500617",
+   "name": "fravega",
+   "ad_count": 0,
+   "kind": "",
+   "note": "typeahead; sin anuncios en la muestra"
+  },
+  {
+   "platform": "meta",
+   "id": "923051464231923",
+   "name": "FRAVEGA",
+   "ad_count": 0,
+   "kind": "",
+   "note": "typeahead; sin anuncios en la muestra"
+  },
+  {
+   "platform": "meta",
+   "id": "1002952899564661",
+   "name": "Fravega",
+   "ad_count": 0,
+   "kind": "",
+   "note": "typeahead; sin anuncios en la muestra"
+  },
+  {
+   "platform": "meta",
+   "id": "637646546090680",
+   "name": "Promociones Fravega",
+   "ad_count": 0,
+   "kind": "",
+   "note": "typeahead; sin anuncios en la muestra"
+  },
+  {
+   "platform": "meta",
+   "id": "1238708382658624",
+   "name": "Marcos Frávega - Trading Para CEOs, Directivos y Líderes",
+   "ad_count": 0,
+   "kind": "",
+   "note": "typeahead; sin anuncios en la muestra"
+  },
+  {
+   "platform": "meta",
+   "id": "1227273587128269",
+   "name": "Frávega.arg",
+   "ad_count": 0,
+   "kind": "",
+   "note": "typeahead; sin anuncios en la muestra"
+  },
+  {
+   "platform": "meta",
+   "id": "988800427641365",
+   "name": "Marcos Fravega A&O",
+   "ad_count": 0,
+   "kind": "",
+   "note": "typeahead; sin anuncios en la muestra"
+  },
+  {
+   "platform": "meta",
+   "id": "106215322264041",
+   "name": "Frávega - Argentina",
+   "ad_count": 0,
+   "kind": "",
+   "note": "typeahead; sin anuncios en la muestra"
+  },
+  {
+   "platform": "meta",
+   "id": "115623928192718",
+   "name": "Fravega-Liquidación",
+   "ad_count": 0,
+   "kind": "",
+   "note": "typeahead; sin anuncios en la muestra"
+  }
+ ],
+ "advertiser": {
+  "platform": "meta",
+  "id": "246298762055609",
+  "name": "Frávega",
+  "ad_count": 8,
+  "kind": "",
+  "note": "8 de 8 anuncios de la muestra en AR"
+ },
+ "ads": [
+  {
+   "platform": "meta",
+   "advertiser": "Frávega",
+   "advertiser_id": "246298762055609",
+   "ad_id": "1802548820837980",
+   "text": "Navidad en Frávega 🎁 Aprovechá las ofertas en Celulares!",
+   "title": "Ofertas de Navidad!🎄",
+   "link": "https://fravega.com/p/celular-motorola-moto-e14-64-gb-lavanda-2-gb-ram-22007540",
+   "media_urls": [
+    "https://scontent.flpg4-1.fna.fbcdn.net/v/t39.35426-6/933594709_1467297592048766_1304762829356326507_n.jpg?stp=dst-jpg_s600x600_tt6&_nc_cat=107&_nc_map=urlgen_bucketless&ccb=1-7&_nc_sid=c53f8f&_nc_ohc=9wciXFM1pR8Q7kNvwH3ylbV&_nc_oc=AdorJfTSjyjCvyJHDTAqTXbO8nWZ5wn2ul9gx3Ar77NE4OEP753ZhNV5EwWuwe4m0Emv-0o8lfZwN2EWLh8q4ylf&_nc_zt=14&_nc_ht=scontent.flpg4-1.fna&_nc_gid=4kDusGqakQyHXqwCmuo45w&_nc_ss=7a389&oh=00_AQVaQM9rS5VtuvLZ3dvi5tswtRSHgkx0IsDog6GpL_9SAQ&oe=6B25DF1D",
+    "https://scontent.flpg4-1.fna.fbcdn.net/v/t39.35426-6/933700952_1462748652639168_7365724109782471126_n.jpg?stp=dst-jpg_s600x600_tt6&_nc_cat=103&_nc_map=urlgen_bucketless&ccb=1-7&_nc_sid=c53f8f&_nc_ohc=HA0n4YZZiFgQ7kNvwFo692T&_nc_oc=AdpSv0GdulbofPjNgPRMwZes0EENfIrgA6mjFzHNiKnyALEJ02rapM_eiE5fMM219v9eBsUY13vOAJIS8ldQorku&_nc_zt=14&_nc_ht=scontent.flpg4-1.fna&_nc_gid=4kDusGqakQyHXqwCmuo45w&_nc_ss=7a389&oh=00_AQWPIGdk4fzs5Kkx9QK55NL021x_JMMiJZMQ2BVnVGCaUA&oe=6B260092",
+    "https://scontent.fepa5-1.fna.fbcdn.net/v/t39.35426-6/932417755_1455403716759794_7478277226861728980_n.jpg?stp=dst-jpg_s600x600_tt6&_nc_cat=101&_nc_map=urlgen_bucketless&ccb=1-7&_nc_sid=c53f8f&_nc_ohc=im6iTZ8MtpQQ7kNvwFK2rzR&_nc_oc=Adovh8ow8jRhwcw2qxtQRVt2F7dTts25yyCitx7JD1kuM4HC69kIHCG93mhjLx4ThFsj7zcWlQOrvqv4xqY7TDuP&_nc_zt=14&_nc_ht=scontent.fepa5-1.fna&_nc_gid=4kDusGqakQyHXqwCmuo45w&_nc_ss=7a389&oh=00_AQVuRU-u7EZvspWVrU_7UmsAcvW0AQnCp0bB5cg4tMSV5w&oe=6B2611A1",
+    "https://scontent.fepa5-1.fna.fbcdn.net/v/t39.35426-6/931529005_1853934155648452_9071458005185033157_n.jpg?stp=dst-jpg_s600x600_tt6&_nc_cat=105&_nc_map=urlgen_bucketless&ccb=1-7&_nc_sid=c53f8f&_nc_ohc=C_BBFfTLHgwQ7kNvwHroS1X&_nc_oc=Adra3lB_MqGkt5GIDIa0PAv-TuinYu38rq2KIqqUok_iiP8vm_01_yehR2BSHhkUBHj2dCfINUFGfbvifNGLhGx6&_nc_zt=14&_nc_ht=scontent.fepa5-1.fna&_nc_gid=4kDusGqakQyHXqwCmuo45w&_nc_ss=7a389&oh=00_AQWlDR7cMJgIddYPP2mfjdQLQtQWu7Alw5rf618O5ANvXQ&oe=6B25DBBD",
+    "https://scontent.fepa4-1.fna.fbcdn.net/v/t39.35426-6/929764240_1156832976718473_5893509331094756547_n.jpg?stp=dst-jpg_s600x600_tt6&_nc_cat=100&_nc_map=urlgen_bucketless&ccb=1-7&_nc_sid=c53f8f&_nc_ohc=ssvAgX-bJ88Q7kNvwEcSMwM&_nc_oc=AdrsOIMoF5wYpBMlvOHHMHAmDEeQRuUFPesXbkGaO6kHnG38U6vqbDbJYhvNQxuDxqlwNcYZQOvZ4-50ZqSsHGY0&_nc_zt=14&_nc_ht=scontent.fepa4-1.fna&_nc_gid=4kDusGqakQyHXqwCmuo45w&_nc_ss=7a389&oh=00_AQXMWRP9q6VVMAGuef4OerBGUz-Qxepg8yYmkmEL-XYq2w&oe=6B25F304",
+    "https://scontent.faep33-1.fna.fbcdn.net/v/t39.35426-6/929764240_2734148527041227_6735868898812539629_n.jpg?stp=dst-jpg_s600x600_tt6&_nc_cat=106&_nc_map=urlgen_bucketless&ccb=1-7&_nc_sid=c53f8f&_nc_ohc=YkNSI63Nxz8Q7kNvwGLaubr&_nc_oc=AdrfQdFCYN_YyTXsZlRe5_sxrwloc4U0aJcDzVyWNE3UiTWPgGHZZubzitYoUWBScDtgj1UqQ7D-8ChkDJtP0e-d&_nc_zt=14&_nc_ht=scontent.faep33-1.fna&_nc_gid=4kDusGqakQyHXqwCmuo45w&_nc_ss=7a389&oh=00_AQWzBMBlYW4z1FYS1GUnGYBfjCIZK7S1Dq__pBybxJkoIg&oe=6B25FB20"
+   ],
+   "first_shown": "2026-12-09",
+   "last_shown": "2026-12-14",
+   "placements": [
+    "FACEBOOK",
+    "INSTAGRAM",
+    "AUDIENCE_NETWORK",
+    "MESSENGER",
+    "THREADS"
+   ],
+   "country": "AR",
+   "reach": null,
+   "active": true,
+   "format": "DPA",
+   "library_url": "https://www.facebook.com/ads/library/?id=1802548820837980"
+  },
+  {
+   "platform": "meta",
+   "advertiser": "Frávega",
+   "advertiser_id": "246298762055609",
+   "ad_id": "1414236000592480",
+   "text": "¡Te lo llevás hoy, lo pagás tranqui! 💸\nCuotas sin tarjeta, gestión rápida y sin vueltas. Fijate en Frávega 💜",
+   "title": "¡Hacela simple con Frávega! 📲",
+   "link": "https://simulador-creditos.fravega.com/simulador/",
+   "media_urls": [
+    "https://scontent.faep31-1.fna.fbcdn.net/v/t39.35426-6/525803101_1392576768508643_2574284692099566541_n.jpg?stp=dst-jpg_s600x600_tt6&_nc_cat=107&_nc_map=urlgen_bucketless&ccb=1-7&_nc_sid=c53f8f&_nc_ohc=VHSdVIoeWZMQ7kNvwEws64M&_nc_oc=AdqeG4ZDf7EaJs-AsQLVA770ksQjQGevlsgBEt2Xw5FmhrenafG7Lm7QNnu9vPV0qnDIyvegjViVeKVYtawEP4R5&_nc_zt=14&_nc_ht=scontent.faep31-1.fna&_nc_gid=4kDusGqakQyHXqwCmuo45w&_nc_ss=7a389&oh=00_AQVmj-61B6K-S6A7B_ESt9NuMKNpZ1JuEYbYALG45i8EUQ&oe=6B25ED9F",
+    "https://scontent.faep33-1.fna.fbcdn.net/v/t39.35426-6/526389550_1315941889936045_670789915882387285_n.jpg?stp=dst-jpg_s600x600_tt6&_nc_cat=100&_nc_map=urlgen_bucketless&ccb=1-7&_nc_sid=c53f8f&_nc_ohc=sCIM1p8Tt4QQ7kNvwHwHKaW&_nc_oc=AdqrNaoRpZ0SOes-tCUWIaZZ4n1l-Row3kgPeLBkANT2TRq8WsatejIml7RACCalJEXUgFi92oe5xtleJr_GCD8d&_nc_zt=14&_nc_ht=scontent.faep33-1.fna&_nc_gid=4kDusGqakQyHXqwCmuo45w&_nc_ss=7a389&oh=00_AQU1uzzVJxOM5laOdAXgIt4X9iv05viivkipi6QxwPWLuA&oe=6B25F65A",
+    "https://scontent.fepa4-1.fna.fbcdn.net/v/t39.35426-6/525954120_1038882298054649_5352587464110405411_n.jpg?stp=dst-jpg_s600x600_tt6&_nc_cat=109&_nc_map=urlgen_bucketless&ccb=1-7&_nc_sid=c53f8f&_nc_ohc=rXDMBmLsSm0Q7kNvwG7YWWi&_nc_oc=AdpwYtCBKn8CRcfbw-gHIV2uw2tDSxujrkuqJ86hG_Ilvjg6khF_ehiQfXZodcOG4va58qz1JikZNYXPyth4VsTb&_nc_zt=14&_nc_ht=scontent.fepa4-1.fna&_nc_gid=4kDusGqakQyHXqwCmuo45w&_nc_ss=7a389&oh=00_AQVN-CyXnLrEgTq6nKXEbTN5q0JGntws15AThJYFtMaOuw&oe=6B25DCAC"
+   ],
+   "first_shown": "2026-08-24",
+   "last_shown": "2026-12-14",
+   "placements": [
+    "FACEBOOK",
+    "INSTAGRAM",
+    "AUDIENCE_NETWORK",
+    "MESSENGER",
+    "WHATSAPP",
+    "THREADS"
+   ],
+   "country": "AR",
+   "reach": null,
+   "active": true,
+   "format": "DCO",
+   "library_url": "https://www.facebook.com/ads/library/?id=1414236000592480"
+  },
+  {
+   "platform": "meta",
+   "advertiser": "Frávega",
+   "advertiser_id": "246298762055609",
+   "ad_id": "1533788748592271",
+   "text": "Aprovechá las ofertas navideñas en Frávega 🎁 Hasta 40% OFF y hasta 12 cuotas sin interés!",
+   "title": "Ofertas de Navidad!🎄",
+   "link": "https://fravega.com/p/heladera-samsung-inverter-rb31fsrndsa-no-frost-bottom-328-l-160856",
+   "media_urls": [
+    "https://scontent.faep31-1.fna.fbcdn.net/v/t39.35426-6/930588262_2548637225625069_7341904977394398334_n.jpg?stp=dst-jpg_s600x600_tt6&_nc_cat=110&_nc_map=urlgen_bucketless&ccb=1-7&_nc_sid=c53f8f&_nc_ohc=rjW7gjajsT8Q7kNvwGxEuaW&_nc_oc=Ado6nr_i8Y30ylJXznB2cSgR-ESENXv4SALKbR88Yza2Dz73TxcpaUSRoG-Nhm_sJgGuIIvcaVjGbQHRRYFYD-uA&_nc_zt=14&_nc_ht=scontent.faep31-1.fna&_nc_gid=4kDusGqakQyHXqwCmuo45w&_nc_ss=7a389&oh=00_AQWjEZ7Q4R-yfAn8e5he656fxCPatSNSyj_A6yqmRguHbQ&oe=6B25FE85",
+    "https://scontent.fepa5-1.fna.fbcdn.net/v/t39.35426-6/935409730_1629846382163357_487984572221425956_n.jpg?stp=dst-jpg_s600x600_tt6&_nc_cat=101&_nc_map=urlgen_bucketless&ccb=1-7&_nc_sid=c53f8f&_nc_ohc=czRL2E_lL24Q7kNvwELCuXF&_nc_oc=AdorcJVbtymMXbuFyJQKVMrC_RZpFmp8KWhi7aLwglTjbsaY4bgXQ_LltpXHV9tg1r7MEY5DTomcVv5R4mZV-B_I&_nc_zt=14&_nc_ht=scontent.fepa5-1.fna&_nc_gid=4kDusGqakQyHXqwCmuo45w&_nc_ss=7a389&oh=00_AQX-07n-uSW-wjmCdrHbisBh-QNSD8u6SU1I7WB7E6q8Kw&oe=6B25E3BA",
+    "https://scontent.faep33-1.fna.fbcdn.net/v/t39.35426-6/936171217_1185339090683306_7256535721499505858_n.jpg?stp=dst-jpg_s600x600_tt6&_nc_cat=109&_nc_map=urlgen_bucketless&ccb=1-7&_nc_sid=c53f8f&_nc_ohc=pS7JwBngmqQQ7kNvwELTeTB&_nc_oc=AdrFIV1jN2rQDKYg2tO7b-jVr2ELEE-j8d5bBw-JrLSOkJBSuZb3GPSwpLEB2GFF4hF-g-8WnP1wm4gy9bvy67Nz&_nc_zt=14&_nc_ht=scontent.faep33-1.fna&_nc_gid=4kDusGqakQyHXqwCmuo45w&_nc_ss=7a389&oh=00_AQVyXMcQKG-_eea5soiRrt7AKW5Ee-Ny5UFbWqcZ9f2TAg&oe=6B25F914",
+    "https://scontent.fepa4-1.fna.fbcdn.net/v/t39.35426-6/936170740_2123159785009548_5407260047563297742_n.jpg?stp=dst-jpg_s600x600_tt6&_nc_cat=106&_nc_map=urlgen_bucketless&ccb=1-7&_nc_sid=c53f8f&_nc_ohc=CIPnw5kzv_oQ7kNvwFa2tAJ&_nc_oc=AdrOyrXlCTwwvj0fN3Pz9_vyheTYWD-vW5zS6f-jjnPk-EPn5sUsQN5mrQoZdy-qdBy8_biVygn7Ri8eIgbjjCzT&_nc_zt=14&_nc_ht=scontent.fepa4-1.fna&_nc_gid=4kDusGqakQyHXqwCmuo45w&_nc_ss=7a389&oh=00_AQXOcIyCUwBF-sNfsouCgsqmZ4RlyGuJPkR-E1K83EZ1Mg&oe=6B25FE4E",
+    "https://scontent.fepa5-1.fna.fbcdn.net/v/t39.35426-6/935467371_2216883985580176_4797437234416458692_n.jpg?stp=dst-jpg_s600x600_tt6&_nc_cat=100&_nc_map=urlgen_bucketless&ccb=1-7&_nc_sid=c53f8f&_nc_ohc=bJ1KTdZk5boQ7kNvwF2c8hc&_nc_oc=Adp8-7jH_gKswIlibSwkQihWZQFn_YZZBiFUU6jn3UyF_rXNrJqNdKZnErmCovjm7dHJ-cSJSOkxYjp37j71GKuY&_nc_zt=14&_nc_ht=scontent.fepa5-1.fna&_nc_gid=4kDusGqakQyHXqwCmuo45w&_nc_ss=7a389&oh=00_AQXyae4IN8qWGDWaOjXV2vZsLMCXzxP3_L0q-7EYaqf_qQ&oe=6B25DF26",
+    "https://scontent.faep33-1.fna.fbcdn.net/v/t39.35426-6/925124917_1500957525252649_2609677514831319342_n.jpg?stp=dst-jpg_s600x600_tt6&_nc_cat=101&_nc_map=urlgen_bucketless&ccb=1-7&_nc_sid=c53f8f&_nc_ohc=whYw-vT7HOoQ7kNvwHISaJg&_nc_oc=AdpWl85yLpybQjlskXaHYKGmn-hTjomMeVIK7jWAEYyJMm_k5Bzwer2ob-ixyMYHXTMM_sMsXheEwJIdo1GBVcWI&_nc_zt=14&_nc_ht=scontent.faep33-1.fna&_nc_gid=4kDusGqakQyHXqwCmuo45w&_nc_ss=7a389&oh=00_AQVRc754XmkSqHrt77yjURAjw1vXQJpg7N-dfTeOBkdUJg&oe=6B260360"
+   ],
+   "first_shown": "2026-12-09",
+   "last_shown": "2026-12-14",
+   "placements": [
+    "FACEBOOK",
+    "INSTAGRAM",
+    "AUDIENCE_NETWORK",
+    "MESSENGER",
+    "THREADS"
+   ],
+   "country": "AR",
+   "reach": null,
+   "active": true,
+   "format": "DPA",
+   "library_url": "https://www.facebook.com/ads/library/?id=1533788748592271"
+  },
+  {
+   "platform": "meta",
+   "advertiser": "Frávega",
+   "advertiser_id": "246298762055609",
+   "ad_id": "1743106127156658",
+   "text": "Aprovechá las ofertas navideñas en Frávega 🎁 Hasta 40% OFF y hasta 12 cuotas sin interés!",
+   "title": "Ofertas de Navidad!🎄",
+   "link": "https://fravega.com/p/mueble-de-cocina-triplo-kit-color-blanco-10006776",
+   "media_urls": [
+    "https://scontent.faep33-1.fna.fbcdn.net/v/t39.35426-6/933422944_910942068730602_3487151198232607302_n.jpg?stp=dst-jpg_s600x600_tt6&_nc_cat=109&_nc_map=urlgen_bucketless&ccb=1-7&_nc_sid=c53f8f&_nc_ohc=Kql66PW7j6oQ7kNvwFAaywo&_nc_oc=Adr7C56P_agBaryzM_rUEcMLIi5m4wN8TSHoIi-WSgtLejlJkGtPEmrcheMYSX9ihrnSmp_c0TENPeMp6KtXW2b5&_nc_zt=14&_nc_ht=scontent.faep33-1.fna&_nc_gid=4kDusGqakQyHXqwCmuo45w&_nc_ss=7a389&oh=00_AQX2WWLL1d7eS4lPz8wUTl5mdeVPOnHXRBDKmi86ZQZmTw&oe=6B260EBE",
+    "https://scontent.fepa4-1.fna.fbcdn.net/v/t39.35426-6/933423298_1212419721140624_8599241001471314134_n.jpg?stp=dst-jpg_s600x600_tt6&_nc_cat=103&_nc_map=urlgen_bucketless&ccb=1-7&_nc_sid=c53f8f&_nc_ohc=L0Sg7qXLdKoQ7kNvwHZQWBL&_nc_oc=AdrkyoD98tEvRBYaVvaVWEc95A8TpzZ4RomW1tH5M6CfqfQt-PYQPGRxtKTTOqJ7MPnY3TSvm-gtet2CCoIGivwi&_nc_zt=14&_nc_ht=scontent.fepa4-1.fna&_nc_gid=4kDusGqakQyHXqwCmuo45w&_nc_ss=7a389&oh=00_AQXc7cs_1ZFaaJoFgrOqMN8jRaG4PE0BmbLW9xEgowtgvg&oe=6B25DFB4",
+    "https://scontent.fepa4-1.fna.fbcdn.net/v/t39.35426-6/933422290_1915090396167077_7638196561792963193_n.jpg?stp=dst-jpg_s600x600_tt6&_nc_cat=110&_nc_map=urlgen_bucketless&ccb=1-7&_nc_sid=c53f8f&_nc_ohc=xC6UaRnPIb4Q7kNvwE-mN2d&_nc_oc=AdrgbECC6D6Q6wPiyG2p_PgU0o2jLvHzp3Ni9oD7uwsm2MdR55V2NEtY3oI-6xsWvpKw4GTFNOrUXrEKyA1TbwZa&_nc_zt=14&_nc_ht=scontent.fepa4-1.fna&_nc_gid=4kDusGqakQyHXqwCmuo45w&_nc_ss=7a389&oh=00_AQXMlPPjpVB4cDwkNcmGNl1nqFDfFhFLXLlNSUK2yVGSLg&oe=6B260AF9",
+    "https://scontent.fepa5-1.fna.fbcdn.net/v/t39.35426-6/934844122_1208126455536919_1206506590950482109_n.jpg?stp=dst-jpg_s600x600_tt6&_nc_cat=111&_nc_map=urlgen_bucketless&ccb=1-7&_nc_sid=c53f8f&_nc_ohc=YGNb_GNJSycQ7kNvwEthn3U&_nc_oc=Adr0D_bQQmqhP0zbhZiA19Q3_Kwsj6mhgxDIku5OMcPyG4yUoU7f60ADYuOvIGdB47MjW7UxPeqUmHy7bjDktaXp&_nc_zt=14&_nc_ht=scontent.fepa5-1.fna&_nc_gid=4kDusGqakQyHXqwCmuo45w&_nc_ss=7a389&oh=00_AQX_KrAjruSFfaSwfEee8rH8g4aj39eSm9Wc-t02z2edMA&oe=6B2604DD",
+    "https://scontent.fepa4-1.fna.fbcdn.net/v/t39.35426-6/933164673_1639971610689355_8052516170863689040_n.jpg?stp=dst-jpg_s600x600_tt6&_nc_cat=107&_nc_map=urlgen_bucketless&ccb=1-7&_nc_sid=c53f8f&_nc_ohc=S2F1aKAAW4gQ7kNvwFZRnPO&_nc_oc=Adq3vbDq4ipttjF7t8RT4ErFpMrHU5MlZancvuc5YGKZwUeGFxu-kPIFf51Q8JEhRpb4uF-scNQD97e45U8WulLJ&_nc_zt=14&_nc_ht=scontent.fepa4-1.fna&_nc_gid=4kDusGqakQyHXqwCmuo45w&_nc_ss=7a389&oh=00_AQWCmEVNYYlcnBLU1JP-yB_3YTwNC2SAhHBrI3azV79iIQ&oe=6B25F064",
+    "https://scontent.flpg4-1.fna.fbcdn.net/v/t39.35426-6/933324331_4529473963975180_4369640500613845102_n.jpg?stp=dst-jpg_s600x600_tt6&_nc_cat=111&_nc_map=urlgen_bucketless&ccb=1-7&_nc_sid=c53f8f&_nc_ohc=MHJ-76JeB1cQ7kNvwHgonyJ&_nc_oc=AdrJ2pRYixD7iEifaB27AOW3mjmnfdG9S7t7TZ7DTYjXF4trbRqTJWh3uqm6JjompTlFYbA5aAbkG54ReoJrg8mD&_nc_zt=14&_nc_ht=scontent.flpg4-1.fna&_nc_gid=4kDusGqakQyHXqwCmuo45w&_nc_ss=7a389&oh=00_AQVayw6yZJZ-R8xLxTw1UcMBWXjOfdyEoEKMpphTl_Qi-w&oe=6B25E7CC"
+   ],
+   "first_shown": "2026-12-09",
+   "last_shown": "2026-12-14",
+   "placements": [
+    "FACEBOOK",
+    "INSTAGRAM",
+    "AUDIENCE_NETWORK",
+    "MESSENGER",
+    "THREADS"
+   ],
+   "country": "AR",
+   "reach": null,
+   "active": true,
+   "format": "DPA",
+   "library_url": "https://www.facebook.com/ads/library/?id=1743106127156658"
+  },
+  {
+   "platform": "meta",
+   "advertiser": "Frávega",
+   "advertiser_id": "246298762055609",
+   "ad_id": "1821207209197319",
+   "text": "Gama en Frávega",
+   "title": "Gama en Frávega",
+   "link": "https://fravega.com/p/secador-de-pelo-gama-iq-lite-ultra-liviano-profesional-color-rojo-13974",
+   "media_urls": [
+    "https://scontent.flpg4-1.fna.fbcdn.net/v/t39.35426-6/903460503_1641690681036551_8322351640795347696_n.jpg?stp=dst-jpg_s600x600_tt6&_nc_cat=104&_nc_map=urlgen_bucketless&ccb=1-7&_nc_sid=c53f8f&_nc_ohc=tR3Qc2PZuJcQ7kNvwHNRQh9&_nc_oc=AdomIgn_YoObyY8ytHe-9amgGnH7TMQNNQ_6ZqzTFA__67CXFvIp2Dg-_PDdNHj4qDHYgj1HulM7n1_Jh5UVHxo6&_nc_zt=14&_nc_ht=scontent.flpg4-1.fna&_nc_gid=4kDusGqakQyHXqwCmuo45w&_nc_ss=7a389&oh=00_AQX5K9F1TM22CJ1xMDGLNSoeVSNk9JfUZcQEcCKeUSFUaw&oe=6B25FD55",
+    "https://scontent.faep33-1.fna.fbcdn.net/v/t39.35426-6/904179300_1837161200810343_8616242231174597494_n.jpg?stp=dst-jpg_s600x600_tt6&_nc_cat=107&_nc_map=urlgen_bucketless&ccb=1-7&_nc_sid=c53f8f&_nc_ohc=Ba1dYwCFQNQQ7kNvwEaP_zy&_nc_oc=Adqr3gYsn64bQHcZ01rtgdmuXt0Yah6Ar0TwFPOSEwrPji-x6awt9zPTwNtulV1kWy9ycXqbNviahyLJIsycetIb&_nc_zt=14&_nc_ht=scontent.faep33-1.fna&_nc_gid=4kDusGqakQyHXqwCmuo45w&_nc_ss=7a389&oh=00_AQWGCl_R9DaJaerHIAocvXsqyx_hb4A3O7SaGZWU6m-fVA&oe=6B25EA46",
+    "https://scontent.fepa5-1.fna.fbcdn.net/v/t39.35426-6/905291526_1125589897112287_6800463175898305341_n.jpg?stp=dst-jpg_s600x600_tt6&_nc_cat=110&_nc_map=urlgen_bucketless&ccb=1-7&_nc_sid=c53f8f&_nc_ohc=c4eHnbUyRSsQ7kNvwF6Z1Rg&_nc_oc=AdqNEhLFaqtGCevzIhdORb6ePB-Ug8Pi2EjHhstgOoJqwODJRWGZbVijuBn2oJgyeXPXGpEJ1kUG7YR_R1yEjeZb&_nc_zt=14&_nc_ht=scontent.fepa5-1.fna&_nc_gid=4kDusGqakQyHXqwCmuo45w&_nc_ss=7a389&oh=00_AQVxbBoj2MvDg0UfjwI3NncaNxzvV3uXlTKa5RVCdONang&oe=6B25F2A8",
+    "https://scontent.faep31-1.fna.fbcdn.net/v/t39.35426-6/903496624_1103356176039979_2605242328561150667_n.jpg?stp=dst-jpg_s600x600_tt6&_nc_cat=101&_nc_map=urlgen_bucketless&ccb=1-7&_nc_sid=c53f8f&_nc_ohc=uDi8oTs6uVUQ7kNvwEuw21Q&_nc_oc=AdoCNKE_KGCedSevN3Bl1HfsZuU2KhX9wZpGrNv3vBP0mea4FkV7ngQyP5P0PdG1sIyL0n9vd-ptwao2249_xjkn&_nc_zt=14&_nc_ht=scontent.faep31-1.fna&_nc_gid=4kDusGqakQyHXqwCmuo45w&_nc_ss=7a389&oh=00_AQXQBcMv22ymeoZ9mSFOgo0oooW-ZqJWX4kaLtMkMXDbfA&oe=6B25E750",
+    "https://scontent.faep33-1.fna.fbcdn.net/v/t39.35426-6/904096712_2310070406438012_453653249755233731_n.jpg?stp=dst-jpg_s600x600_tt6&_nc_cat=103&_nc_map=urlgen_bucketless&ccb=1-7&_nc_sid=c53f8f&_nc_ohc=uYcdz6ITdUgQ7kNvwEl7CG3&_nc_oc=AdrPQ6mtc176lO30auU4gPDA3p8-xJezyMAiT5fd1QzdkgX9edK_j9KR9vb1m2uQJ1RXhKb2Dn8P3-rUkDm3WVch&_nc_zt=14&_nc_ht=scontent.faep33-1.fna&_nc_gid=4kDusGqakQyHXqwCmuo45w&_nc_ss=7a389&oh=00_AQWkFbhMGuvdy56ghQjX5CiYR3z90-zNU2iDqVaPqcH-tg&oe=6B25EB2E",
+    "https://scontent.fepa4-1.fna.fbcdn.net/v/t39.35426-6/903328297_1799983464560863_6298978105120716863_n.jpg?stp=dst-jpg_s600x600_tt6&_nc_cat=106&_nc_map=urlgen_bucketless&ccb=1-7&_nc_sid=c53f8f&_nc_ohc=ugJTUyJcrOQQ7kNvwHauhRl&_nc_oc=AdoIpDhlL9l-wg-gNYBSTdTboF448-k8ZtheeggSS5jw48vSEsOOf6E44tCRNFXKRwKEXwN20OJUmTAT4S8-ManV&_nc_zt=14&_nc_ht=scontent.fepa4-1.fna&_nc_gid=4kDusGqakQyHXqwCmuo45w&_nc_ss=7a389&oh=00_AQUgtlE9AVojFg1IuYW5rl8yCQvgZVgJaGFsA_zi5qLIvQ&oe=6B25E2D9"
+   ],
+   "first_shown": "2026-11-12",
+   "last_shown": "2026-12-14",
+   "placements": [
+    "FACEBOOK",
+    "INSTAGRAM",
+    "AUDIENCE_NETWORK",
+    "WHATSAPP",
+    "THREADS"
+   ],
+   "country": "AR",
+   "reach": null,
+   "active": true,
+   "format": "DPA",
+   "library_url": "https://www.facebook.com/ads/library/?id=1821207209197319"
+  }
+ ],
+ "ok": true,
+ "seconds": 15.7,
+ "cmd": "ad-libraries ads meta fravega.com --country AR --limit 5"
+}

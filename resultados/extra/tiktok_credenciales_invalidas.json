@@ -1,0 +1,9 @@
+{
+ "platform": "tiktok",
+ "command": "ads",
+ "query": "Spotify",
+ "country": "FR",
+ "ok": false,
+ "error": "SourceError: TikTok oauth HTTP 200: invalid_client Client info is illegal or malformed.",
+ "seconds": 0.6
+}
