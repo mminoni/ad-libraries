@@ -27,7 +27,7 @@ from starlette.routing import Mount, Route
 from starlette.staticfiles import StaticFiles
 
 from ..brand_site import BrandInputError, rank_sites, search_results, site_for
-from ..competitors import read_competitors
+from ..competitors import ReaderUnavailable, read_competitors
 from ..google import GoogleSource
 from ..meta import MetaSource
 from ..models import Advertiser, SourceError
@@ -296,15 +296,20 @@ async def blocked(request: Request, exc: Exception) -> JSONResponse:
     return JSONResponse({"error": msg, "kind": "bloqueo"}, status_code=503)
 
 
+async def unavailable(request: Request, exc: Exception) -> JSONResponse:
+    """Firecrawl sin clave, sin créditos o limitado: es nuestro, no del sitio de la marca."""
+    log.error("%s %s: el servicio que lee los sitios no está disponible: %s", request.url.path, dict(request.query_params), exc)
+    msg = "El servicio que lee los sitios no está disponible (sin créditos o sin clave). No es tu marca."
+    return JSONResponse({"error": msg, "kind": "servicio"}, status_code=503)
+
+
 async def failed(request: Request, exc: Exception) -> JSONResponse:
     """Un mensaje corto en castellano; la excepción va solo al log del servidor."""
     path = request.url.path
     if isinstance(exc, BrandInputError):
         return JSONResponse({"error": exc.message, "kind": "entrada", "suggestions": exc.suggestions}, status_code=422)
     log.error("%s %s falló", path, dict(request.query_params), exc_info=exc)
-    if isinstance(exc, requests.HTTPError) and exc.response is not None and exc.response.status_code == 402:
-        msg = "Se acabaron los créditos para buscar o leer marcas nuevas. Las ya leídas siguen andando; probá con su dominio."
-    elif path == "/api/marca":
+    if path == "/api/marca":
         msg = "No pudimos leer el sitio de esa marca. Puede estar caído o no dejarse leer; reintentá en un rato o probá con otro dominio."
     elif "meta" in path:
         msg = "Meta no respondió bien. Reintentá en un rato."
@@ -327,7 +332,13 @@ app = Starlette(
         Mount("/static", StaticFiles(directory=STATIC)),
     ],
     # Con su propio manejador, un error de entrada no pasa por el de 500 de Starlette, que deja una traza en el log.
-    exception_handlers={BrandInputError: failed, AdsTransparencyBlocked: blocked, RateLimitError: blocked, Exception: failed},
+    exception_handlers={
+        BrandInputError: failed,
+        ReaderUnavailable: unavailable,
+        AdsTransparencyBlocked: blocked,
+        RateLimitError: blocked,
+        Exception: failed,
+    },
 )
 
 

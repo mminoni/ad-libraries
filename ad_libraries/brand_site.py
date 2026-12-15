@@ -20,7 +20,7 @@ from urllib.parse import urlparse
 
 import requests
 
-from .competitors import FIRECRAWL_KEY_FILE
+from .competitors import UNAVAILABLE, ReaderUnavailable, firecrawl_key
 from .query import normalize_domain
 
 SEARCH_URL = "https://api.firecrawl.dev/v2/search"
@@ -104,10 +104,12 @@ def search_results(name: str, country: str) -> list[dict[str, str]]:
         body.update(query=f"{name} {place}", country=country, location=place)
     resp = requests.post(
         SEARCH_URL,
-        headers={"Authorization": f"Bearer {FIRECRAWL_KEY_FILE.read_text().strip()}"},
+        headers={"Authorization": f"Bearer {firecrawl_key()}"},
         json=body,
         timeout=30,
     )
+    if resp.status_code in UNAVAILABLE:
+        raise ReaderUnavailable(f"Firecrawl respondió {resp.status_code} al buscar «{name}»")
     resp.raise_for_status()
     return [{k: row.get(k, "") for k in ("url", "title", "description")} for row in resp.json()["data"]["web"]]
 
