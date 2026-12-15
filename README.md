@@ -59,6 +59,11 @@ launchctl print gui/$(id -u)/com.argysolutions.playground-deepseek | grep -E "st
 A mano, sin launchd:
 `AD_LIBRARIES_CACHE_DIR=~/.cache/ad-libraries-deepseek .venv/bin/ad-libraries-playground --port 8766`.
 
+La clave de Firecrawl no vive en el repo: se lee del archivo que diga `FIRECRAWL_KEY_FILE`
+(por defecto `~/.orca/bots/forbes/work/adsgpt-competidores/.firecrawl-prod`; el plist de esta
+instancia apunta a `~/.config/adsgpt/firecrawl-prod`, chmod 600). `competitors.py` y
+`brand_site.py` usan esa misma variable.
+
 Qué cambió para que sea rápido y estable:
 
 - **Mi marca en streaming** (`/api/marca/stream`, SSE): el sitio, la marca y los competidores
