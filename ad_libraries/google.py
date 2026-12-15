@@ -69,14 +69,12 @@ class GoogleSource:
 
     def keep_alive(self) -> None:
         """Un GET mínimo por cada túnel abierto: si el proxy lo cierra por ocio, el próximo pedido
-        real pagaría una conexión nueva de 5 a 20 s."""
+        real pagaría una conexión nueva de 5 a 20 s. Un fallo no frena: el próximo latido reintenta."""
         for client in list(self._clients.values()):
-            for _ in range(2):
-                try:
-                    client.session.get("https://adstransparency.google.com/robots.txt", timeout=15)
-                    break
-                except Exception:
-                    continue
+            try:
+                client.session.get("https://adstransparency.google.com/robots.txt", timeout=(3, 6))
+            except Exception:
+                break
 
     def reset(self) -> None:
         """Descarta los clientes: el próximo pedido abre una sesión nueva (y otro IP del proxy)."""

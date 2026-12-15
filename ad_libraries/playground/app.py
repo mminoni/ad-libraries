@@ -42,18 +42,27 @@ STATIC = Path(__file__).parent / "static"
 log = logging.getLogger("ad_libraries.playground")
 
 # Ninguna llamada de red del playground queda colgada para siempre: el cliente de Google del fork
-# no pone timeout en sus sesiones y el proxy puede cortar un túnel a mitad de un pedido.
-HTTP_TIMEOUT = float(os.environ.get("AD_LIBRARIES_HTTP_TIMEOUT", "20"))
+# no pone timeout en sus sesiones y el proxy puede cortar un túnel a mitad de un pedido. El de
+# conexión es corto (un túnel muerto falla en 4 s en vez de esperar minutos); el de lectura deja
+# bajar una portada lenta por el proxy.
+CONNECT_TIMEOUT = float(os.environ.get("AD_LIBRARIES_CONNECT_TIMEOUT", "4"))
+HTTP_TIMEOUT = float(os.environ.get("AD_LIBRARIES_HTTP_TIMEOUT", "10"))
 _original_request = requests.Session.request
 
 
 def _bounded_request(self: requests.Session, method: str, url: str, **kwargs: Any) -> requests.Response:
     if kwargs.get("timeout") is None:
-        kwargs["timeout"] = HTTP_TIMEOUT
+        kwargs["timeout"] = (CONNECT_TIMEOUT, HTTP_TIMEOUT)
     return _original_request(self, method, url, **kwargs)
 
 
 requests.Session.request = _bounded_request  # type: ignore[method-assign]
+
+# El fork reintenta abrir sesión nueva hasta 3 veces por su cuenta; con el proxy caído eso son
+# minutos. Los reintentos acotados los hace google_call (dos intentos, cada uno con sesión nueva).
+import google_ads_transparency_mcp.scraper as _google_scraper  # noqa: E402
+
+_google_scraper.NEW_EXIT_ATTEMPTS = int(os.environ.get("AD_LIBRARIES_GOOGLE_NEW_EXIT", "1"))
 
 cache = default_cache()
 # Los resultados crudos de buscar un nombre (Firecrawl) y la resolución nombre→sitio: 30 días.
@@ -70,8 +79,9 @@ PROXY = PROXY_FILE.read_text().strip() if PROXY_FILE.exists() else ""
 # sesión sale por otra IP); en directo, de a uno y espaciados.
 GOOGLE_INTERVAL = float(os.environ.get("AD_LIBRARIES_GOOGLE_INTERVAL", "0"))
 GOOGLE_WORKERS = int(os.environ.get("AD_LIBRARIES_GOOGLE_WORKERS", "1"))
-GOOGLE_ATTEMPTS = int(os.environ.get("AD_LIBRARIES_GOOGLE_ATTEMPTS", "3"))
-GOOGLE_MAX_RETRIES = int(os.environ.get("AD_LIBRARIES_GOOGLE_MAX_RETRIES", "2"))
+GOOGLE_ATTEMPTS = int(os.environ.get("AD_LIBRARIES_GOOGLE_ATTEMPTS", "2"))
+GOOGLE_MAX_RETRIES = int(os.environ.get("AD_LIBRARIES_GOOGLE_MAX_RETRIES", "1"))
+GOOGLE_BACKOFF = float(os.environ.get("AD_LIBRARIES_GOOGLE_BACKOFF", "8"))
 # Cada cuántos segundos se late la conexión del proxy (si el túnel queda ocioso, se cae).
 GOOGLE_KEEPALIVE = float(os.environ.get("AD_LIBRARIES_GOOGLE_KEEPALIVE", "6"))
 google_queue = GoogleQueue(
@@ -91,8 +101,14 @@ def google_source() -> GoogleSource:
     return src
 
 
+_google_down_until = 0.0
+
+
 async def google_call(label: str, fn: Callable[[GoogleSource], Any]) -> Any:
     """Un pedido a Google con reintentos acotados; ante un bloqueo o túnel caído, sesión nueva."""
+    global _google_down_until
+    if PROXY and time.time() < _google_down_until:
+        raise SourceUnavailable("Google no respondió")
     last: Exception | None = None
     for attempt in range(1, GOOGLE_ATTEMPTS + 1):
         started = time.monotonic()
@@ -115,6 +131,14 @@ async def google_call(label: str, fn: Callable[[GoogleSource], Any]) -> Any:
             if attempt < GOOGLE_ATTEMPTS:
                 await asyncio.sleep(0.4 * attempt)
     log.error("Google: %s agotó los reintentos", label, exc_info=last)
+    if PROXY and (
+        isinstance(last, (requests.RequestException, TimeoutError, ConnectionError, AdsTransparencyBlocked))
+        or "no conectó" in str(last)
+        or "Could not reach" in str(last)
+    ):
+        # El proxy está caído o bloqueado: los próximos competidores fallan rápido con su
+        # tarjeta «Reintentar» en vez de encolar minutos uno detrás de otro.
+        _google_down_until = time.time() + GOOGLE_BACKOFF
     raise SourceUnavailable("Google no respondió")
 
 
@@ -241,9 +265,19 @@ async def google_ads(request: Request) -> JSONResponse:
 
 def find_sites(name: str, country: str, typo: bool = False) -> list[str]:
     """Los sitios de un nombre en un país. Cada búsqueda cuesta créditos: se guardan los resultados
-    crudos, así un cambio en cómo se eligen no obliga a pagarla de nuevo."""
+    crudos, así un cambio en cómo se eligen no obliga a pagarla de nuevo. Para «Todos», si ese
+    nombre ya se buscó en un país, se reutilizan sus resultados crudos y se rankean con el criterio
+    de Todos (no se paga otra búsqueda por el mismo nombre)."""
     key = ["busqueda", name.lower(), country]
-    if hit := brands.get(key):
+    hit = brands.get(key)
+    if hit is None and country == "ALL":
+        for other in ("AR", "MX", "ES", "US", "CL", "CO", "PE", "UY"):
+            shared = brands.get(["busqueda", name.lower(), other])
+            if shared is not None:
+                hit = shared
+                brands.put(key, shared[0])
+                break
+    if hit:
         rows = hit[0]["rows"]
     else:
         rows = search_results(name, country)
@@ -598,6 +632,7 @@ async def mantener_google() -> None:
             log.info("Latido Google en %.2f s", time.monotonic() - started)
         except Exception as exc:
             log.warning("Latido Google falló: %s", exc)
+            await asyncio.sleep(12)
 
 
 @asynccontextmanager
