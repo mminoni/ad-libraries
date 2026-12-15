@@ -56,7 +56,7 @@ async function api(path, params) {
   const res = await fetch(`${path}?${new URLSearchParams(params)}`);
   const body = await res.json().catch(() => ({ error: `El servidor respondió HTTP ${res.status}.`, kind: "error" }));
   if (!res.ok) {
-    const err = new Error(body.error || `HTTP ${res.status}`);
+    const err = new Error(body.error || "El servidor no respondió bien.");
     err.kind = body.kind || "error";
     err.suggestions = body.suggestions || [];
     throw err;
@@ -711,7 +711,7 @@ function renderRivals() {
     const failedN = rivals.filter((r) => r[src] && r[src].error && r[src].error.kind !== "bloqueo").length;
     const parts = [`${answered} con datos`];
     if (blockedN) parts.push(`${blockedN} bloqueados`);
-    if (failedN) parts.push(`${failedN} con error`);
+    if (failedN) parts.push(`${failedN} sin respuesta`);
     return `${SOURCE_NAME[src]}: ${answered === 0 && (blockedN || failedN) ? (blockedN ? "bloqueado" : "sin respuesta") : parts.join(", ")}`;
   };
   // Los anuncios son del país elegido, no del mercado que AdsGPT le asigna a la marca.
