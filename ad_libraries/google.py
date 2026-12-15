@@ -29,6 +29,16 @@ if TYPE_CHECKING:
     from .playground.cache import DiskCache
 
 
+def _format_of(fmt: str, content: dict[str, str]) -> str:
+    """El formato por lo que trae la vista previa, no por la etiqueta: una «imagen» que solo trae
+    título y descripción es un anuncio de texto; una con id de YouTube o video, un video."""
+    if content.get("video_url"):
+        return "video"
+    if content.get("image_url"):
+        return "image"
+    return "text" if content.get("headline") else fmt
+
+
 def _plain(text: str) -> str:
     return unicodedata.normalize("NFKD", text).encode("ascii", "ignore").decode()
 
@@ -158,23 +168,22 @@ class GoogleSource:
         picked = [r for r in rows if r["advertiser_id"] == best and r["active"]][:limit]
 
         def preview(r: dict) -> tuple[str, dict[str, str]]:
-            # La vista previa content.js es otro host, no el RPC que bloquea (ver google_previews.py).
-            # Video: solo el link a la biblioteca. Imagen de catálogo (itemIds): su renderer nunca trae
-            # la imagen, no se pide. Texto e imagen: se lee y queda en caché por creativo.
+            # La vista previa content.js es otro host, no el RPC que bloquea (ver google_previews.py):
+            # trae el texto, la imagen (simgad o, en las de catálogo con itemIds, la foto del producto)
+            # y el id de YouTube de los videos. Se lee una vez y queda en caché por creativo.
             fmt, link = r["format"], r["preview"]
             if "content.js" not in link:
                 return g.preview_content(link, fmt)
-            if fmt == "video" or (fmt == "image" and "itemIds=" in link):
-                return fmt, {}
             key = ["google-preview", r["creative_id"]]
             if self._previews and (hit := self._previews.get(key)):
-                return fmt, hit[0]
+                return _format_of(fmt, hit[0]), hit[0]
             fmt, content = g.preview_content(link, fmt)
-            if "content.js" in content.get("image_url", ""):
-                del content["image_url"]  # el renderer no trajo la imagen: no es una imagen
-            if self._previews and (content.get("headline") or content.get("image_url")):
+            for k in ("image_url", "video_url"):
+                if "content.js" in content.get(k, ""):
+                    del content[k]  # el renderer no trajo el medio: no hay imagen ni video
+            if self._previews and (content.get("headline") or content.get("image_url") or content.get("video_url")):
                 self._previews.put(key, content)
-            return fmt, content
+            return _format_of(fmt, content), content
 
         with ThreadPoolExecutor(6) as pool:  # a lo sumo 6 vistas previas a la vez
             previews = list(pool.map(preview, picked))
@@ -215,7 +224,7 @@ class GoogleSource:
         ads = []
         for creative in g.search_creatives(advertiser.id, limit, active_only=active_only):
             detail = g.get_ad_detail(advertiser.id, creative["creative_id"])
-            content = detail["content"]
+            content = {k: v for k, v in detail["content"].items() if "content.js" not in v}  # renderer sin medio
             media = [content[k] for k in ("image_url", "video_url") if content.get(k)]
             ads.append(
                 Ad(
@@ -231,7 +240,7 @@ class GoogleSource:
                     last_shown=creative["last_shown"] or detail["last_shown"],
                     country=country,
                     active=creative["active"],
-                    format=detail["format"],
+                    format=_format_of(detail["format"], content),
                     library_url=f"https://adstransparency.google.com/advertiser/{advertiser.id}/creative/{creative['creative_id']}?region={country}",
                     cta=content.get("button_label", ""),
                     regions=detail["regions"],

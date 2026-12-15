@@ -490,7 +490,7 @@ wheels = [
 [[package]]
 name = "google-ads-transparency-mcp"
 version = "0.3.0"
-source = { git = "https://github.com/mminoni/google-ads-transparency-mcp?rev=main#6fbf669235c40224e4a1ff7aefd8b9acf30baaff" }
+source = { git = "https://github.com/mminoni/google-ads-transparency-mcp?rev=main#fc86bc5abd29a8c3f2efaf4cc87a56ddf5803607" }
 dependencies = [
     { name = "mcp" },
     { name = "requests", extra = ["socks"] },

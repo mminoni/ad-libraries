@@ -496,6 +496,8 @@ async function runBrand(domain, country, refresh = "") {
   const run = ++brandState.run;
   const typed = cleanBrand(domain);
   Object.assign(brandState, { domain: typed, typed, country, info: null, rivals: [], sites: [], changing: false });
+  brandState.timing = { t0: performance.now(), meta: 0, google: 0, rivals: 0, end: 0, cached: true };
+  tickTiming();
   history.replaceState(null, "", `#${new URLSearchParams({ marca: typed, c: country })}`);
   $("#rivals").replaceChildren();
   $("#no-ads").hidden = true;
@@ -507,7 +509,10 @@ async function runBrand(domain, country, refresh = "") {
     const body = await api("/api/marca", { q: typed, country, refresh: refresh === "all" ? "1" : "0" });
     info = body.data;
     brandState.sites = body.sites;
+    brandState.timing.rivals = performance.now() - brandState.timing.t0;
+    brandState.timing.cached &&= body.from_cache;
   } catch (err) {
+    brandState.timing.stopped = true;
     if (run === brandState.run) brandStatus(err.kind === "entrada" ? inputNotice(err) : notice(err, () => runBrand(domain, country, "all")));
     return;
   }
@@ -517,6 +522,7 @@ async function runBrand(domain, country, refresh = "") {
   history.replaceState(null, "", `#${new URLSearchParams({ marca: brandState.domain, c: country })}`);
   brandState.rivals = info.competitors.map((c) => ({ ...c, meta: null, google: null, el: null }));
   if (!brandState.rivals.length) {
+    brandState.timing.stopped = true;
     brandStatus(h("span", {}, `No se encontraron competidores de ${info.name || brandState.domain}.`));
     return;
   }
@@ -541,7 +547,12 @@ async function loadRival(rival, src, refresh = "0") {
   } catch (err) {
     rival[src] = { error: err };
   }
-  if (run === brandState.run) renderRivals();
+  if (run !== brandState.run) return;
+  const t = brandState.timing;
+  t[src] = performance.now() - t.t0;  // hasta su último resultado, con errores y reintentos
+  t.cached &&= Boolean(rival[src].from_cache);
+  if (brandState.rivals.every((r) => r.meta && r.google)) t.end = performance.now() - t.t0;
+  renderRivals();
 }
 
 /** «Usamos havanna.com.ar para «Havanna» · cambiar»: los otros candidatos, a un clic; o escribir otro dominio. */
@@ -558,6 +569,28 @@ function resolvedLine() {
       ...others.map((d) => h("button", { type: "button", class: "secondary small", onclick: () => use(d) }, d)),
       others.length ? " o " : "", typeOwn, ".") : null,
   );
+}
+
+const seconds = (ms) => `${(ms / 1000).toLocaleString("es-AR", { minimumFractionDigits: 1, maximumFractionDigits: 1 })} s`;
+
+/** «Búsqueda completa en 21,4 s · Meta 12,1 s · Google 19,8 s · competidores 6,2 s», o el tiempo corriendo. */
+function timingText() {
+  const t = brandState.timing;
+  if (!t) return "";
+  if (!t.end) return `Buscando… ${seconds(performance.now() - t.t0)}`;
+  if (t.cached) return `Búsqueda completa desde caché, ${seconds(t.end)}`;
+  return `Búsqueda completa en ${seconds(t.end)} · Meta ${seconds(t.meta)} · Google ${seconds(t.google)} · competidores ${seconds(t.rivals)}`;
+}
+
+/** El tiempo de la búsqueda en curso, cada décima, hasta que termina. */
+function tickTiming() {
+  const run = brandState.run;
+  const tick = () => {
+    const el = $("#brand-status .brand-timing");
+    if (el) el.textContent = timingText();
+    if (run === brandState.run && !brandState.timing.end && !brandState.timing.stopped) setTimeout(tick, 100);
+  };
+  tick();
 }
 
 function brandStatus(...kids) {
@@ -604,6 +637,7 @@ function renderRivals() {
         ? [known ? h("b", {}, `Anuncian ${yes} de ${known} con datos. `) : h("b", {}, "Sin datos todavía. "), `${sourceLine("meta")}; ${sourceLine("google")}.`]
         : h("span", { class: "loading" },
           `Meta ${done("meta")} de ${rivals.length}, Google ${done("google")} de ${rivals.length}.`)),
+    h("p", { class: "brand-timing" }, timingText()),
   );
 
   let metaCount = 0, googleCount = 0;

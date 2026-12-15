@@ -244,6 +244,7 @@ button:disabled { opacity: 0.55; cursor: progress; }
 .notice .brand-alts, .brand-resolved .brand-alts { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; margin-top: 8px; }
 .brand-resolved b { color: var(--ink); font-weight: 600; }
 .brand-sub { margin: 4px 0 0; color: var(--ink-2); }
+.brand-timing { margin: 2px 0 0; color: var(--ink-3); font-size: 13px; font-variant-numeric: tabular-nums; }
 .brand-sub b { color: var(--ink); }
 #brand-toolbar { margin-bottom: 8px; }
 .rivals { display: flex; flex-direction: column; }
