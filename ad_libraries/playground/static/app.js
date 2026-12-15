@@ -543,18 +543,47 @@ function renderBrandReading() {
   );
 }
 
-/** Trae Meta y Google de un competidor en un solo pedido; cada fuente queda o falla por separado. */
+/** Trae Meta y Google de un competidor en un solo pedido; cada fuente queda o falla por separado.
+ *  Si una fuente falla, se reintenta sola hasta dos veces más (con espera creciente) antes de
+ *  dejar la tarjeta de error con «Reintentar». */
 async function loadRival(rival, refresh = false) {
   if (rival.loading) return;
   rival.loading = true;
   const run = brandState.run;
   try {
-    const body = await api("/api/marca/rival", { domain: rival.domain, name: rival.name, country: brandState.country, refresh: refresh ? "1" : "0" });
-    if (run !== brandState.run) return;
-    for (const src of ["meta", "google"]) rival[src] = body[src];
-  } catch (err) {
-    if (run !== brandState.run) return;
-    for (const src of ["meta", "google"]) if (!rival[src]) rival[src] = { error: err };
+    for (let intento = 0; intento <= 2; intento++) {
+      let body;
+      try {
+        body = await api("/api/marca/rival", { domain: rival.domain, name: rival.name, country: brandState.country, refresh: refresh && intento === 0 ? "1" : "0" });
+      } catch (err) {
+        if (run !== brandState.run) return;
+        if (intento < 2) {
+          rival.meta = null;
+          rival.google = null;
+          renderRivals();
+          await new Promise((ok) => setTimeout(ok, intento === 0 ? 1500 : 4000));
+          if (run !== brandState.run) return;
+          continue;
+        }
+        for (const src of ["meta", "google"]) if (!rival[src]) rival[src] = { error: err };
+        break;
+      }
+      if (run !== brandState.run) return;
+      let fallo = false;
+      for (const src of ["meta", "google"]) {
+        const res = body[src];
+        if (res && res.error && intento < 2) {
+          rival[src] = null;
+          fallo = true;
+        } else {
+          rival[src] = res;
+        }
+      }
+      if (!fallo) break;
+      renderRivals();
+      await new Promise((ok) => setTimeout(ok, intento === 0 ? 1500 : 4000));
+      if (run !== brandState.run) return;
+    }
   } finally {
     rival.loading = false;
   }

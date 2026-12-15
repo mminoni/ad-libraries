@@ -81,7 +81,7 @@ GOOGLE_INTERVAL = float(os.environ.get("AD_LIBRARIES_GOOGLE_INTERVAL", "0"))
 GOOGLE_WORKERS = int(os.environ.get("AD_LIBRARIES_GOOGLE_WORKERS", "1"))
 GOOGLE_ATTEMPTS = int(os.environ.get("AD_LIBRARIES_GOOGLE_ATTEMPTS", "2"))
 GOOGLE_MAX_RETRIES = int(os.environ.get("AD_LIBRARIES_GOOGLE_MAX_RETRIES", "1"))
-GOOGLE_BACKOFF = float(os.environ.get("AD_LIBRARIES_GOOGLE_BACKOFF", "8"))
+GOOGLE_BACKOFF = float(os.environ.get("AD_LIBRARIES_GOOGLE_BACKOFF", "6"))
 # Cada cuántos segundos se late la conexión del proxy (si el túnel queda ocioso, se cae).
 GOOGLE_KEEPALIVE = float(os.environ.get("AD_LIBRARIES_GOOGLE_KEEPALIVE", "6"))
 google_queue = GoogleQueue(

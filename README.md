@@ -70,16 +70,25 @@ Qué cambió para que sea rápido y estable:
   marca (Firecrawl + GPT), por dominio y país; la resolución nombre→sitio también 7 días. La
   lectura de AdsGPT no depende del país, así que el contenido se comparte por dominio entre
   países (no se paga dos veces). Los anuncios por competidor siguen 12 h en `~/.cache/ad-libraries-deepseek`.
-- **Reintentos acotados**: Google reintenta hasta 3 veces con sesión nueva del proxy ante 429,
-  bloqueo o túnel caído; Meta hasta 3 veces con sesión nueva. Si una fuente falla después de los
-  reintentos, su tarjeta dice «Google no respondió» / «Meta no respondió» con botón «Reintentar»,
-  sin esconder la otra fuente y sin contarla como «no anuncia».
+- **Reintentos acotados**: Google reintenta hasta 2 veces con sesión nueva del proxy ante 429,
+  bloqueo o túnel caído (el fork además abre una sesión nueva una vez por RPC); si el proxy no
+  conecta, un corte de 6 s hace fallar rápido a los demás competidores en vez de encolarlos
+  minutos. Meta reintenta hasta 3 veces con sesión nueva. La página, al ver una fuente con error,
+  la reintenta sola hasta dos veces más (a los 1,5 s y a los 4 s) antes de mostrar la tarjeta
+  «Google no respondió» / «Meta no respondió» con su botón «Reintentar», sin esconder la otra
+  fuente y sin contarla como «no anuncia».
 - **Más rápido en frío**: Meta elige la página por typeahead cuando hay una sola página con el
   nombre exacto (o una sola verificada) y sólo pide la muestra de anuncios si el nombre es
   ambiguo; las vistas previas de Google se leen directo y en paralelo, fuera del proxy y de la
-  cola; al arrancar se precalientan las sesiones del proxy (cada conexión nueva tarda ~7 s).
+  cola; al arrancar se precalientan las sesiones del proxy (cada conexión nueva tarda ~7 s) y un
+  latido cada 6 s mantiene el túnel abierto sin frenar pedidos reales.
+- **Menos créditos de Firecrawl**: la ficha de la marca la lee un modelo chico y rápido y la
+  búsqueda de competidores pide 10 resultados (2 créditos); para «Todos los países» se reutilizan
+  los resultados crudos ya buscados en un país, rankeados con el criterio de «Todos».
 - **Robustez**: la caché recrea sus carpetas y escribe con archivo temporal + rename; las
-  llamadas de red sin timeout usan 20 s (`AD_LIBRARIES_HTTP_TIMEOUT`).
+  llamadas de red sin timeout usan 4 s de conexión y 10 s de lectura
+  (`AD_LIBRARIES_CONNECT_TIMEOUT`, `AD_LIBRARIES_HTTP_TIMEOUT`); la confirmación de sitio por
+  nombre lee sólo los primeros 160 KB de la portada.
 
 Desde Python, cada fuente tiene la misma interfaz:
 
