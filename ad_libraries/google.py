@@ -42,15 +42,16 @@ class GoogleSource:
     def _client(self, country: str) -> GoogleAdsTransparency:
         if country not in self._clients:
             opts = {"region": country, "min_interval": self._min_interval, "max_retries": self._max_retries}
-            client = None
-            if self._proxy:
-                try:
-                    client = GoogleAdsTransparency(
-                        **opts, proxy={"http": self._proxy, "https": self._proxy}, rotate_every=self._rotate_every
-                    )
-                except AdsTransparencyError:
-                    client = None
-            self._clients[country] = client or GoogleAdsTransparency(**opts)
+            if not self._proxy:
+                self._clients[country] = GoogleAdsTransparency(**opts)
+                return self._clients[country]
+            try:
+                self._clients[country] = GoogleAdsTransparency(
+                    **opts, proxy={"http": self._proxy, "https": self._proxy}, rotate_every=self._rotate_every
+                )
+            except AdsTransparencyError:
+                # El proxy no conectó: esta vez directo, sin guardarlo, así el próximo pedido prueba el proxy.
+                return GoogleAdsTransparency(**opts)
         return self._clients[country]
 
     def search_advertiser(self, query: str, country: str = "AR") -> list[Advertiser]:
