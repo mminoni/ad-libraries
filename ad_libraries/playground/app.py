@@ -53,6 +53,8 @@ google = GoogleSource(
     min_interval=GOOGLE_INTERVAL,
     max_retries=1,
     proxy=PROXY_FILE.read_text().strip() if PROXY_FILE.exists() else "",
+    # La copia de un anuncio de texto no cambia: 30 días por creativo.
+    previews=DiskCache(cache.root / "google-previews", 30 * 86400),
 )
 meta = MetaSource()
 # La sesión de Meta no es segura entre hilos: un pedido a la vez.

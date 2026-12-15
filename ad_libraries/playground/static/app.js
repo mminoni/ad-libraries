@@ -68,6 +68,8 @@ const isDomain = (q) => /\./.test(q) && !/\s/.test(q.trim());
 const hostOf = (url) => {
   try { return new URL(url.includes("://") ? url : `https://${url}`).hostname.replace(/^www\./, ""); } catch { return url; }
 };
+// Un anuncio local de Google trae el nombre del negocio en lugar de la URL visible.
+const isUrl = (link) => !!link && !/\s/.test(link);
 const day = (iso) => (iso ? df.format(new Date(`${iso}T00:00:00Z`)) : "");
 
 function stampText(r) {
@@ -353,12 +355,12 @@ function media(ad) {
 }
 
 function serp(ad) {
-  const host = ad.link ? hostOf(ad.link) : "";
+  const host = isUrl(ad.link) ? hostOf(ad.link) : "";
   return h("div", { class: "serp" },
     h("div", { class: "serp-tag" }, "Patrocinado"),
     h("div", { class: "serp-site" },
       h("span", { class: "serp-fav" }, host ? h("img", { src: `https://www.google.com/s2/favicons?domain=${encodeURIComponent(host)}&sz=32`, alt: "" }) : null),
-      h("span", {}, h("div", { class: "serp-host" }, ad.advertiser || host), h("div", { class: "serp-url" }, host ? `https://${host}` : ""))),
+      h("span", {}, h("div", { class: "serp-host" }, ad.advertiser || host), h("div", { class: "serp-url" }, host ? `https://${host}` : ad.link))),
     ad.title ? h("div", { class: "serp-title" }, ad.title) : null,
     ad.text ? h("div", { class: "serp-desc" }, ad.text) : null);
 }
@@ -400,10 +402,10 @@ function adCard(ad, i) {
       }
     }
   }
-  if (ad.cta || ad.link) {
+  if (ad.cta || isUrl(ad.link)) {
     body.append(h("div", { class: "cta-row" },
       ad.cta ? h("span", { class: "cta" }, ad.cta) : null,
-      ad.link ? h("a", { class: "landing", href: ad.link.includes("://") ? ad.link : `https://${ad.link}`, target: "_blank", rel: "noopener noreferrer", title: ad.link },
+      isUrl(ad.link) ? h("a", { class: "landing", href: ad.link.includes("://") ? ad.link : `https://${ad.link}`, target: "_blank", rel: "noopener noreferrer", title: ad.link },
         icon("arrow-up-right"), h("span", {}, hostOf(ad.link))) : null));
   }
   if (body.childNodes.length) card.append(body);

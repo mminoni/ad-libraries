@@ -10,6 +10,8 @@ from __future__ import annotations
 
 import unicodedata
 from collections import Counter
+from concurrent.futures import ThreadPoolExecutor
+from typing import TYPE_CHECKING
 
 from google_ads_transparency_mcp.analysis import is_parent_entity
 from google_ads_transparency_mcp.scraper import (
@@ -21,6 +23,9 @@ from google_ads_transparency_mcp.scraper import (
 from .models import Ad, Advertiser
 from .query import kind_of_query, normalize_domain
 
+if TYPE_CHECKING:
+    from .playground.cache import DiskCache
+
 
 def _plain(text: str) -> str:
     return unicodedata.normalize("NFKD", text).encode("ascii", "ignore").decode()
@@ -29,8 +34,17 @@ def _plain(text: str) -> str:
 class GoogleSource:
     platform = "google"
 
-    def __init__(self, min_interval: float = 3.0, max_retries: int = 5, proxy: str = "", rotate_every: int = 10):
+    def __init__(
+        self,
+        min_interval: float = 3.0,
+        max_retries: int = 5,
+        proxy: str = "",
+        rotate_every: int = 10,
+        previews: DiskCache | None = None,
+    ):
         self._min_interval = min_interval
+        # Copia de los anuncios de texto leída de su vista previa, por creativo: no cambia.
+        self._previews = previews
         # 1 = cortar en el primer bloqueo en vez de reintentar contra él (insistir alarga el castigo).
         self._max_retries = max_retries
         # Un proxy que cambia la IP de salida por conexión (Netsocks): sesión nueva cada
@@ -115,12 +129,27 @@ class GoogleSource:
         names = {r["advertiser_id"]: r["advertiser_name"] for r in rows}
         best = min(counts, key=lambda a: (is_parent_entity(domain, names[a], name), -counts[a]))
         adv = Advertiser(self.platform, best, names[best], counts[best], note=f"sus anuncios llevan a {domain}")
+        picked = [r for r in rows if r["advertiser_id"] == best and r["active"]][:limit]
+
+        def preview(r: dict) -> tuple[str, dict[str, str]]:
+            # Video con vista previa en content.js: solo el link a la biblioteca. El texto sí se lee
+            # (título, descripción y URL visible): la vista previa es otro host, no el RPC que bloquea.
+            if r["format"] == "video" and "content.js" in r["preview"]:
+                return r["format"], {}
+            if r["format"] != "text" or "content.js" not in r["preview"] or self._previews is None:
+                return g.preview_content(r["preview"], r["format"])
+            key = ["google-preview", r["creative_id"]]
+            if hit := self._previews.get(key):
+                return r["format"], hit[0]
+            fmt, content = g.preview_content(r["preview"], r["format"])
+            if content.get("headline"):
+                self._previews.put(key, content)
+            return fmt, content
+
+        with ThreadPoolExecutor(3) as pool:  # a lo sumo 3 vistas previas a la vez, por la sesión del proxy
+            previews = list(pool.map(preview, picked))
         ads = []
-        for r in [r for r in rows if r["advertiser_id"] == best and r["active"]][:limit]:
-            # Video y texto con vista previa en content.js: solo el link a la biblioteca; leerla es un
-            # pedido más por anuncio. Si la vista previa ya es una imagen, no cuesta nada.
-            bare = r["format"] in ("video", "text") and "content.js" in r["preview"]
-            fmt, content = (r["format"], {}) if bare else g.preview_content(r["preview"], r["format"])
+        for r, (fmt, content) in zip(picked, previews):
             ads.append(
                 Ad(
                     platform=self.platform,
