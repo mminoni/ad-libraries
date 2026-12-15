@@ -27,12 +27,13 @@ class MetaSource:
     def __init__(self, proxy: str | None = None):
         self._collector = MetaAdsCollector(proxy=proxy)
 
-    def search_advertiser(self, query: str, country: str = "AR") -> list[Advertiser]:
+    def search_advertiser(self, query: str, country: str = "AR", active_only: bool = False) -> list[Advertiser]:
         """Id de página, dominio o nombre -> páginas, la que más anuncia en el país primero.
 
         El typeahead de Meta devuelve todas las páginas homónimas (Mercado Pago tiene
         una por país) sin decir cuál anuncia dónde, así que se cruza con una muestra
         de anuncios del país: buscar el nombre o el dominio y contar por página.
+        `active_only`: solo cuentan los anuncios activos de la muestra.
         """
         kind = kind_of_query(query)
         if kind == "id":
@@ -41,6 +42,8 @@ class MetaSource:
         sample = list(
             self._collector.search(query=q, country=country, status="ALL", max_results=SAMPLE)
         )
+        if active_only:
+            sample = [ad for ad in sample if ad.is_active is not False]
         stem = q.split(".")[0] if kind == "domain" else q
         if kind == "domain":
             # El host del link es el dominio o un subdominio: «unity» no vale para unityxsphere.com.
@@ -80,7 +83,8 @@ class MetaSource:
         """
         domain = normalize_domain(domain)
         shared = shared_domain(domain, name)
-        pages = [] if shared else self.search_advertiser(domain, country)
+        # Solo los anuncios activos: «Xbox FR» tuvo anuncios a xbox.com, pero hoy anuncia «XBOX».
+        pages = [] if shared else self.search_advertiser(domain, country, active_only=True)
         # Solo nombres exactos (sin acentos ni espacios): «Luis Pardo» no es Pardo.
         wants = ({_squash(name)} if shared else {_squash(name), _squash(domain.split(".")[0])}) - {""}
         linked = [p for p in pages if p.ad_count and not is_parent_entity(domain, p.name, name)]

@@ -23,7 +23,7 @@ from google_ads_transparency_mcp.scraper import (
 
 from .google_previews import PreviewSession
 from .models import Ad, Advertiser
-from .query import kind_of_query, normalize_domain
+from .query import kind_of_query, named_like, normalize_domain
 
 if TYPE_CHECKING:
     from .playground.cache import DiskCache
@@ -128,19 +128,33 @@ class GoogleSource:
     def ads_by_domain(self, domain: str, name: str = "", country: str = "AR", limit: int = 8) -> tuple[Advertiser | None, list[Ad]]:
         """Anunciante de un dominio y sus anuncios activos, con una sola llamada al Transparency Center.
 
-        La búsqueda por dominio trae los creativos que llevan a ese sitio, de quien sea; el
-        anunciante es el que más tiene, primero los que comparten nombre con el dominio. El texto y
+        La búsqueda por dominio trae los creativos que llevan a ese sitio, de quien sea: también
+        terceros (los juegos de la tienda de epicgames.com). Vale el anunciante con anuncios activos
+        que se llama como la marca o que tiene la mayoría. Si no hay, el anunciante con el nombre
+        exacto de la marca y sus anuncios activos; si tampoco, el que más creativos tiene. El texto y
         los medios salen de la vista previa de cada creativo (otro host, sin límite por IP).
         """
         domain = normalize_domain(domain)
         g = self._client(country)
         rows = g.search_creatives(domain=domain, count=40)  # una página: un solo pedido
-        if not rows:
-            return None, []
         counts = Counter(r["advertiser_id"] for r in rows)
+        active = Counter(r["advertiser_id"] for r in rows if r["active"])
         names = {r["advertiser_id"]: r["advertiser_name"] for r in rows}
-        best = min(counts, key=lambda a: (is_parent_entity(domain, names[a], name), -counts[a]))
-        adv = Advertiser(self.platform, best, names[best], counts[best], note=f"sus anuncios llevan a {domain}")
+        named = {a for a in counts if named_like(names[a], domain, name)}
+        own = [a for a in active if a in named or counts[a] * 2 > len(rows)]
+        by_name = None if own or not name else self._named(g, domain, name)
+        if own:
+            best = min(own, key=lambda a: (is_parent_entity(domain, names[a], name), a not in named, -active[a]))
+        elif by_name:
+            best, names[best] = by_name.id, by_name.name
+            rows = g.search_creatives(best, limit, active_only=True)
+            counts[best] = by_name.ad_count or len(rows)
+        elif rows:
+            best = min(counts, key=lambda a: (is_parent_entity(domain, names[a], name), -counts[a]))
+        else:
+            return None, []
+        note = "anunciante con ese nombre" if by_name else f"sus anuncios llevan a {domain}"
+        adv = Advertiser(self.platform, best, names[best], counts[best], note=note)
         picked = [r for r in rows if r["advertiser_id"] == best and r["active"]][:limit]
 
         def preview(r: dict) -> tuple[str, dict[str, str]]:
@@ -186,6 +200,15 @@ class GoogleSource:
                 )
             )
         return adv, ads
+
+    def _named(self, g: GoogleAdsTransparency, domain: str, name: str) -> Advertiser | None:
+        """El anunciante cuyo nombre es exactamente el de la marca, sin la razón social; el que más anuncia."""
+        found = [s["1"] for s in g.search_suggestions(_plain(name)) if "1" in s]
+        found = [s for s in found if named_like(s.get("1", ""), domain, name, exact=True)]
+        if not found:
+            return None
+        best = max(found, key=lambda s: g._suggestion_to_advertiser(s)["ad_count"] or 0)
+        return Advertiser(self.platform, best.get("2", ""), best.get("1", ""), g._suggestion_to_advertiser(best)["ad_count"])
 
     def list_ads(self, advertiser: Advertiser, country: str = "AR", active_only: bool = True, limit: int = 10) -> list[Ad]:
         g = self._client(country)
