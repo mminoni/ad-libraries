@@ -73,7 +73,7 @@ GOOGLE_WORKERS = int(os.environ.get("AD_LIBRARIES_GOOGLE_WORKERS", "1"))
 GOOGLE_ATTEMPTS = int(os.environ.get("AD_LIBRARIES_GOOGLE_ATTEMPTS", "3"))
 GOOGLE_MAX_RETRIES = int(os.environ.get("AD_LIBRARIES_GOOGLE_MAX_RETRIES", "2"))
 # Cada cuántos segundos se late la conexión del proxy (si el túnel queda ocioso, se cae).
-GOOGLE_KEEPALIVE = float(os.environ.get("AD_LIBRARIES_GOOGLE_KEEPALIVE", "8"))
+GOOGLE_KEEPALIVE = float(os.environ.get("AD_LIBRARIES_GOOGLE_KEEPALIVE", "6"))
 google_queue = GoogleQueue(
     gap=0.0 if PROXY else GOOGLE_INTERVAL,
     workers=GOOGLE_WORKERS,
@@ -576,6 +576,11 @@ async def precalentar() -> None:
             log.info("Google: sesión de %s lista", country)
         except Exception as exc:
             log.warning("No se pudo precalentar Google (%s): %s", country, exc)
+    try:
+        # Latido inmediato: la sesión de AR quedó ociosa mientras se abría la de ALL.
+        await google_queue.run("Latido Google", lambda: google_source().keep_alive())
+    except Exception:
+        pass
 
 
 async def mantener_google() -> None:
@@ -584,12 +589,15 @@ async def mantener_google() -> None:
         return
     while True:
         await asyncio.sleep(GOOGLE_KEEPALIVE)
-        if google_queue.state()["done"] < 1:
-            continue  # todavía no hay sesión que mantener
+        st = google_queue.state()
+        if st["done"] < 1 or st["running"] or st["waiting"]:
+            continue  # espera a que no haya pedidos reales: el latido no los frena
+        started = time.monotonic()
         try:
             await google_queue.run("Latido Google", lambda: google_source().keep_alive())
+            log.info("Latido Google en %.2f s", time.monotonic() - started)
         except Exception as exc:
-            log.debug("Latido Google falló: %s", exc)
+            log.warning("Latido Google falló: %s", exc)
 
 
 @asynccontextmanager

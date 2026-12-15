@@ -59,9 +59,9 @@ const CONTENT_PROMPT = [
 ].join('\n')
 
 // Y las piezas de readCompetitors de AdsGPT (mismos textos y criterios que su PR wortise/adsgpt#1470).
-const RESULTS_LIMIT = 20
+const RESULTS_LIMIT = 10
 const SITE_RESULTS_LIMIT = 5
-const NAME_SEARCHES_LIMIT = 4
+const NAME_SEARCHES_LIMIT = 3
 const COMPETITORS_LIMIT = 8
 
 const urlSchema = z.string().nullable()
