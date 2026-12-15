@@ -390,7 +390,8 @@ function external(ad) {
 
 function adCard(ad, i) {
   const bare = ad.platform === "google" && ["video", "text"].includes(formatKey(ad)) && !ad.media_urls.length && !ad.title;
-  const isSearch = !bare && ad.platform === "google" && formatKey(ad) === "text";
+  // Un aviso de texto sin su copia pero con la imagen de su texto (listado por Firecrawl): la imagen.
+  const isSearch = !bare && ad.platform === "google" && formatKey(ad) === "text" && (ad.title || !ad.media_urls.length);
   const card = h("article", { class: "ad", style: `animation-delay:${Math.min(i, 12) * 30}ms` });
   card.append(h("div", { class: "ad-head" },
     h("span", { class: "ad-src" }, SOURCE_NAME[ad.platform]),
@@ -444,7 +445,7 @@ async function pollQueue() {
   try {
     const q = await api("/api/queue", {}, 1);
     const el = $("#queue");
-    $(".queue-label").textContent = q.via === "proxy" ? "Google por proxy" : "Cola de Google";
+    $(".queue-label").textContent = q.via === "firecrawl" ? "Google por Firecrawl" : q.via === "proxy" ? "Google por proxy" : "Cola de Google";
     if (q.gap_seconds !== gap) setGap(q.gap_seconds);
     let text = `libre, ${nf.format(q.done)} pedidos hechos`;
     let mode = "idle";
@@ -543,7 +544,11 @@ async function runBrand(domain, country, refresh = "") {
 async function loadRival(rival, src, refresh = "0") {
   const run = brandState.run;
   try {
-    rival[src] = await api(`/api/marca/${src}`, { domain: rival.domain, name: rival.name, country: brandState.country, refresh });
+    // El motivo de AdsGPT nombra sus productos (Epic Games: Fortnite): si el dominio y el nombre no dan nada.
+    rival[src] = await api(`/api/marca/${src}`, {
+      domain: rival.domain, name: rival.name, country: brandState.country, refresh,
+      reason: rival.reason || "", brand: (brandState.info && brandState.info.name) || "",
+    });
   } catch (err) {
     rival[src] = { error: err };
   }
@@ -668,12 +673,20 @@ function matchText(rival, src) {
     retry.addEventListener("click", () => { rival[src] = null; renderRivals(); loadRival(rival, src); });
     return h("span", { class: "err" }, `${SOURCE_NAME[src]} no respondió. `, retry);
   }
-  if (r.data.shared) return h("span", {}, `${SOURCE_NAME[src]}: ${rival.domain} es de la empresa madre; Google lista sus anuncios juntos y no se pueden separar.`);
   const who = src === "meta" ? r.data.page : r.data.advertiser;
+  // «Ver en la biblioteca»: la página o el anunciante elegido; si no hay, la búsqueda del dominio.
+  const region = brandState.country === "ALL" ? "anywhere" : brandState.country;
+  const library = src === "meta"
+    ? `https://www.facebook.com/ads/library/?active_status=active&ad_type=all&country=${brandState.country}&` +
+      (who ? `view_all_page_id=${who.id}` : `q=${encodeURIComponent(rival.domain)}&search_type=keyword_unordered`)
+    : who ? `https://adstransparency.google.com/advertiser/${who.id}?region=${region}`
+      : `https://adstransparency.google.com/?region=${region}&domain=${encodeURIComponent(rival.domain)}`;
+  const see = h("a", { href: library, target: "_blank", rel: "noopener noreferrer" }, "ver en la biblioteca");
+  if (r.data.shared) return h("span", {}, `${SOURCE_NAME[src]}: ${rival.domain} es de la empresa madre; Google lista sus anuncios juntos y no se pueden separar (`, see, ").");
   const change = h("a", { href: "#", onclick: (e) => { e.preventDefault(); openManual(src === "meta" ? rival.name : rival.domain); } }, "cambiar");
-  if (!who) return h("span", {}, `${SOURCE_NAME[src]}: ${src === "meta" ? "ninguna página" : "ningún anunciante"} para ${rival.domain} (`, change, ").");
+  if (!who) return h("span", {}, `${SOURCE_NAME[src]}: ${src === "meta" ? "ninguna página" : "ningún anunciante"} para ${rival.domain} (`, see, " · ", change, ").");
   return h("span", {}, `${SOURCE_NAME[src]}: `, h("b", {}, who.name || who.id), who.verified && !who.note.includes("verificada") ? " (verificada)" : "",
-    `, ${who.note}. ${nf.format(r.data.ads.length)} activos${r.from_cache ? ", de la caché" : ""} (`, change, ").");
+    `, ${who.note}. ${nf.format(r.data.ads.length)} activos${r.from_cache ? ", de la caché" : ""} (`, see, " · ", change, ").");
 }
 
 function rivalSection(rival, filter) {

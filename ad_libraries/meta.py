@@ -7,16 +7,29 @@ import unicodedata
 from collections import Counter
 from datetime import datetime
 
-from google_ads_transparency_mcp.analysis import destination_host, is_parent_entity
+from google_ads_transparency_mcp.analysis import destination_host
 from meta_ads_collector import MetaAdsCollector
 from meta_ads_collector.models import Ad as MetaAd
 from meta_ads_collector.models import PageSearchResult
 
-from .models import Ad, Advertiser
-from .query import kind_of_query, normalize_domain, shared_domain
+from .models import Ad, Advertiser, SourceError
+from .query import (
+    kind_of_query,
+    name_keys,
+    named_like,
+    normalize_domain,
+    shared_domain,
+    stem_of,
+)
 
 # Anuncios del país que se miran para elegir la página correcta de un nombre o un dominio.
 SAMPLE = 30
+# Tiendas de apps: un juego o una app lleva ahí, no a su dominio.
+APP_STORES = {"play.google.com", "apps.apple.com", "itunes.apple.com", "store.steampowered.com", "store.epicgames.com"}
+# Anuncios hacia el dominio que necesita una página sin el nombre de la marca para ser la suya.
+MIN_OWN = 5
+# Una búsqueda que siempre trae anuncios activos: si viene vacía, Meta está frenando la IP.
+CANARY = ("nike", "US")
 # Solo en la UE Meta publica el alcance de anuncios comerciales (DSA): se pide con enrich_ad.
 EU = set(["AT", "BE", "BG", "HR", "CY", "CZ", "DK", "EE", "FI", "FR", "DE", "GR", "HU", "IE", "IT", "LV", "LT", "LU", "MT", "NL", "PL", "PT", "RO", "SK", "SI", "ES", "SE"])
 
@@ -72,36 +85,82 @@ class MetaSource:
         found.sort(key=lambda a: want not in _squash(a.name))
         return found
 
-    def page_for(self, domain: str, name: str = "", country: str = "AR") -> Advertiser | None:
-        """La página de un competidor, sin preguntar: la que publica anuncios que llevan a su dominio.
+    def pages_for(self, domain: str, name: str = "", country: str = "AR") -> list[Advertiser]:
+        """Las páginas que pueden ser de un competidor, en el orden en que se prueban; `note` dice por qué.
 
-        El typeahead no trae la web de cada página, así que «su web coincide con el dominio» se lee
-        en sus anuncios. Si ninguna página con ese nombre anuncia hacia el dominio, la del typeahead
-        con el nombre exacto: verificada primero, después la de más seguidores.
-        Si el dominio es de la empresa madre («Google AdMob» en google.com), solo por nombre.
-        `note` dice cómo se eligió.
+        1. Las que hoy publican anuncios activos que llevan a su dominio, si se llaman como la marca o
+           tienen la mayoría de esos anuncios: un revendedor o un juego de la tienda de epicgames.com
+           también lleva al dominio y no es la marca. Después, las que llevan a una tienda de apps
+           (Google Play, App Store) con el nombre de la marca.
+        2. Las del typeahead con el nombre exacto de la marca o del dominio: verificada primero.
+        Si el nombre es la marca del dominio más otra palabra («Apple Music» en apple.com), el dueño del
+        dominio («Apple») anuncia hacia él y el producto tiene página propia, el dominio es compartido:
+        solo cuentan las páginas con el nombre completo.
+        Meta frenada devuelve vacío sin error: si la búsqueda del dominio no trae nada, una búsqueda de
+        control lo confirma; si también viene vacía, es una falla (SourceError), no «no anuncia».
         """
         domain = normalize_domain(domain)
-        shared = shared_domain(domain, name)
-        # Solo los anuncios activos: «Xbox FR» tuvo anuncios a xbox.com, pero hoy anuncia «XBOX».
-        pages = [] if shared else self.search_advertiser(domain, country, active_only=True)
-        # Solo nombres exactos (sin acentos ni espacios): «Luis Pardo» no es Pardo.
-        wants = ({_squash(name)} if shared else {_squash(name), _squash(domain.split(".")[0])}) - {""}
-        linked = [p for p in pages if p.ad_count and not is_parent_entity(domain, p.name, name)]
-        if linked:
-            best = min(linked, key=lambda p: (_squash(p.name) not in wants, -(p.ad_count or 0)))
-            best.note = f"sus anuncios llevan a {domain}"
-            return best
-        seen = {p.id for p in pages}
-        candidates = pages + [p for p in self.search_pages(name, country) if p.id not in seen] if name else pages
-        named = [p for p in candidates if _squash(p.name) in wants]
-        if not named:
-            return None
-        best = min(named, key=lambda p: (not p.verified, -(p.likes or 0)))
-        best.note = "página verificada con ese nombre" if best.verified else "página con ese nombre y más seguidores"
-        if shared:
-            best.note = f"{domain} es compartido; {best.note}"
-        return best
+        stem = stem_of(domain)
+        sample = list(self._collector.search(query=domain, country=country, status="ACTIVE", max_results=SAMPLE))
+        if not sample:
+            self.check_alive()
+        linked, store, names = Counter(), Counter(), {}
+        for ad in sample:
+            if not ad.page:
+                continue
+            names[ad.page.id] = ad.page.name
+            links = [c.link_url or "" for c in ad.creatives]
+            if any(_on_domain(u, domain) for u in links):
+                linked[ad.page.id] += 1
+            elif any(destination_host(u) in APP_STORES for u in links):
+                store[ad.page.id] += 1
+        total = sum(linked.values())
+        # Sin el nombre de la marca, solo una página que domina la muestra: «Aibotagency» con 2 de 3
+        # anuncios hacia epicgames.com es un tercero.
+        own = [pid for pid in linked if named_like(names[pid], domain, name) or (linked[pid] * 2 > total and linked[pid] >= MIN_OWN)]
+        own.sort(key=lambda pid: (not named_like(names[pid], domain, name), -linked[pid]))
+        typeahead = {p.id: p for q in dict.fromkeys(filter(None, [name, stem])) for p in self.search_pages(q, country)}
+        full = name_keys(name)
+        exact = [p for p in typeahead.values() if name_keys(p.name) & (full | {stem})]
+        exact.sort(key=lambda p: (not p.verified, -(p.likes or 0)))
+        product_pages = [p for p in exact if name_keys(p.name) & full and stem not in name_keys(p.name)]
+        owners = [names[pid] for pid in own if stem in name_keys(names[pid])] + [p.name for p in exact if stem in name_keys(p.name)]
+        if shared_domain(domain, name) and owners:
+            # La página del dueño del dominio («Google») anuncia de todo: no es la del producto.
+            for p in product_pages:
+                p.note = f"página de {name}; {domain} es de {owners[0]}"
+            return product_pages
+        out: list[Advertiser] = []
+        for pid in own:
+            page = typeahead.get(pid) or Advertiser(self.platform, pid, names[pid], url=f"https://www.facebook.com/{pid}")
+            page.ad_count, page.note = linked[pid], f"sus anuncios llevan a {domain}"
+            out.append(page)
+        for pid, n in store.most_common():
+            if named_like(names[pid], domain, name):
+                page = typeahead.get(pid) or Advertiser(self.platform, pid, names[pid], url=f"https://www.facebook.com/{pid}")
+                page.ad_count, page.note = n, "sus anuncios llevan a su app en la tienda"
+                out.append(page)
+        for p in exact:
+            p.note = "página verificada con ese nombre" if p.verified else "página con ese nombre"
+            out.append(p)
+        return list({p.id: p for p in reversed(out)}.values())[::-1]
+
+    def product_pages(self, products: list[str], country: str = "AR") -> list[Advertiser]:
+        """Páginas verificadas con el nombre exacto de un producto del competidor («Fortnite» de Epic Games)."""
+        out = []
+        for product in products:
+            for p in self.search_pages(product, country):
+                if p.verified and name_keys(p.name) & name_keys(product):
+                    p.note = f"página verificada de su producto {product}"
+                    out.append(p)
+                    break
+        return out
+
+    def check_alive(self) -> None:
+        """Meta frenada devuelve listas vacías sin error: una búsqueda que siempre trae anuncios lo confirma."""
+        query, where = CANARY
+        if not any(True for _ in self._collector.search(query=query, country=where, status="ACTIVE", max_results=1)):
+            raise SourceError(f"Meta devolvió vacía también la búsqueda de control «{query}» en {where}")
 
     def search_pages(self, query: str, country: str = "AR") -> list[Advertiser]:
         """Páginas del typeahead de la Ad Library (`--search-pages`), en su orden, sin muestra de anuncios."""

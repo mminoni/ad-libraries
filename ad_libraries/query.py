@@ -7,7 +7,7 @@ import unicodedata
 
 from google_ads_transparency_mcp.analysis import normalize_domain
 
-__all__ = ["kind_of_query", "named_like", "normalize_domain", "shared_domain"]
+__all__ = ["kind_of_query", "name_keys", "named_like", "normalize_domain", "products_of", "shared_domain", "stem_of"]
 
 # Ids numéricos (Meta, TikTok, Apple) o de Google (AR + dígitos).
 _ID = re.compile(r"^(AR)?\d{6,}$")
@@ -24,11 +24,10 @@ def kind_of_query(query: str) -> str:
 
 # La razón social que acompaña al nombre: «ROBLOX Corporation», «Epic Games, Inc.».
 _COMPANY = set("sa srl inc llc corp corporation company co ltd limited plc gmbh".split())
-# Palabras que acompañan a una marca sin hacerla otra: «Coppel Argentina», «Naldo Digital»,
-# «Xbox Game Studios».
+# Palabras que acompañan a una marca sin hacerla otra: «Coppel Argentina», «Naldo Digital».
 _SAME_BRAND = _COMPANY | set(
-    "argentina ar chile uruguay mexico brasil brazil peru colombia paraguay espana latam global "
-    "oficial official store tienda online digital shop hogar home group grupo game games studio studios".split()
+    "argentina ar chile uruguay mexico brasil brazil peru colombia paraguay espana latam global us usa "
+    "oficial official store tienda online digital shop hogar home group grupo".split()
 )
 
 
@@ -37,21 +36,64 @@ def _words(text: str) -> list[str]:
     return [w for w in re.split(r"[^a-z0-9]+", plain) if w]
 
 
+def stem_of(domain: str) -> str:
+    """'re-logic.com' -> 'relogic'."""
+    return re.sub(r"[^a-z0-9]", "", normalize_domain(domain).split(".")[0])
+
+
+def name_keys(name: str) -> set[str]:
+    """Formas exactas de un nombre: sin la razón social, sin país ni «oficial», sin lo que va entre paréntesis.
+    «Sony Interactive Entertainment (PlayStation)» -> sonyinteractiveentertainment."""
+    words = _words(re.sub(r"\(.*?\)", " ", name))
+    return {"".join(w for w in words if w not in _COMPANY), "".join(w for w in words if w not in _SAME_BRAND)} - {""}
+
+
 def named_like(advertiser: str, domain: str, name: str, exact: bool = False) -> bool:
     """¿El anunciante se llama como la marca, sin la razón social? «Epic Games, Inc.» es epicgames.com,
     «Nintendo of Europe SE» es nintendo.com (salvo `exact`); «Starform, Inc.» no."""
-    words = [w for w in _words(advertiser) if w not in _COMPANY]
-    stem = re.sub(r"[^a-z0-9]", "", normalize_domain(domain).split(".")[0])
-    own = "".join(w for w in _words(name) if w not in _COMPANY)
-    return "".join(words) in {stem, own} - {""} or (not exact and stem in words)
+    stem = stem_of(domain)
+    return bool(name_keys(advertiser) & ({stem} | name_keys(name))) or (not exact and stem in _words(advertiser))
 
 
 def shared_domain(domain: str, name: str) -> bool:
-    """¿El dominio es de la empresa madre y el competidor, uno de sus productos?
-
-    «Google AdMob» en google.com: buscar por google.com trae a todo Google. Se nota porque el
-    nombre trae la marca del dominio y además otra palabra que no es país ni «oficial».
-    """
+    """¿El nombre es la marca del dominio más otra palabra propia? «Google AdMob» en google.com,
+    «Apple Music» en apple.com. Es solo la condición previa: el dominio es compartido si además su
+    dueño en la biblioteca se llama como el dominio y el producto tiene página o anunciante propio
+    (lo decide cada fuente con lo que encuentra)."""
     stem = normalize_domain(domain).split(".")[0]
-    tokens = set(_words(name))
+    tokens = set(_words(re.sub(r"\(.*?\)", " ", name)))
     return stem in tokens and bool(tokens - {stem} - _SAME_BRAND)
+
+
+# Palabras con mayúscula que no son productos: comienzo de oración habitual, países, siglas comunes.
+_NOT_PRODUCT = set(
+    "the a an it its their this these both global provides offers offering develops competes compete compite compiten "
+    "ofrece ofrecen vende venden una un el la los las su sus en con para de del y and or with through via online us usa "
+    "uk eu pc ai argentina argentinos argentinas mexico chile brasil brazil espana spain europe america latam".split()
+)
+
+
+def products_of(reason: str, name: str, brand: str = "") -> list[str]:
+    """Productos con nombre propio que el motivo de AdsGPT atribuye al competidor: «Epic Games compite
+    con Fortnite» -> Fortnite; «Valve (Steam)» -> Steam. Sin el competidor ni la marca analizada; a lo sumo 3.
+    Sirven para buscar la página o el anunciante del producto cuando el dominio y el nombre no dan nada."""
+    found = re.findall(r"\(([^)]+)\)", name)
+    for sentence in re.split(r"(?<=[.!?])\s+", reason):
+        words = sentence.split()
+        phrase: list[str] = []
+        for i, raw in enumerate([*words, ""]):
+            word = re.sub(r"(['’]s)?[^\w&+-]*$", "", raw).strip("“”\"'(")
+            if i and word[:1].isupper() and word.lower() not in _NOT_PRODUCT:
+                phrase.append(word)
+                continue
+            if phrase:
+                found.append(" ".join(phrase))
+            phrase = []
+    bare = re.sub(r"\(.*?\)", " ", name)
+    own = name_keys(name) | name_keys(brand) | set(_words(bare)) | set(_words(brand))
+    out: list[str] = []
+    for p in found:
+        key = "".join(_words(p))
+        if len(key) >= 4 and key not in own and not (set(_words(p)) <= own) and p not in out:
+            out.append(p)
+    return out[:3]
