@@ -82,9 +82,10 @@ Qué cambió para que sea rápido y estable:
   ambiguo; las vistas previas de Google se leen directo y en paralelo, fuera del proxy y de la
   cola; al arrancar se precalientan las sesiones del proxy (cada conexión nueva tarda ~7 s) y un
   latido cada 6 s mantiene el túnel abierto sin frenar pedidos reales.
-- **Menos créditos de Firecrawl**: la ficha de la marca la lee un modelo chico y rápido y la
-  búsqueda de competidores pide 10 resultados (2 créditos); para «Todos los países» se reutilizan
-  los resultados crudos ya buscados en un país, rankeados con el criterio de «Todos».
+- **Menos créditos de Firecrawl**: la ficha de la marca la lee un modelo chico y rápido, la
+  lectura no pide el HTML crudo ni el mapa del sitio (sólo el markdown) y para «Todos los países»
+  se reutilizan los resultados crudos ya buscados en un país, rankeados con el criterio de
+  «Todos». La búsqueda de competidores pide los mismos 20 resultados que AdsGPT.
 - **Robustez**: la caché recrea sus carpetas y escribe con archivo temporal + rename; las
   llamadas de red sin timeout usan 4 s de conexión y 10 s de lectura
   (`AD_LIBRARIES_CONNECT_TIMEOUT`, `AD_LIBRARIES_HTTP_TIMEOUT`); la confirmación de sitio por
