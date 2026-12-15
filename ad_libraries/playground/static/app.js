@@ -315,10 +315,21 @@ function render() {
 const isVideo = (u) => /\.mp4(\?|$)|googlevideo\.com|videoplayback|\/v\/t42\.|video[-.][^/]*fbcdn/.test(u);
 const youtubeId = (u) => (u.match(/youtube\.com\/watch\?v=([\w-]{6,})/) || [])[1];
 
+// Por el servidor: los bloqueadores de anuncios cortan tpc.googlesyndication.com.
+const viaServer = (u) => (u.startsWith("https://tpc.googlesyndication.com/") ? `/api/google/media?${new URLSearchParams({ u })}` : u);
+const missing = () => h("p", { class: "media-missing" }, "La fuente no dio una vista previa. Abrilo en la biblioteca.");
+/** Si la imagen no carga, el aviso en vez de un hueco. */
+const adImg = (src, alt) => {
+  const img = h("img", { src: viaServer(src), alt, loading: "lazy", referrerpolicy: "no-referrer" });
+  img.addEventListener("error", () => img.replaceWith(missing()), { once: true });
+  return img;
+};
+
 function media(ad) {
-  const yt = ad.media_urls.map(youtubeId).find(Boolean);
-  const videos = ad.media_urls.filter((u) => !youtubeId(u) && isVideo(u));
-  const images = ad.media_urls.filter((u) => !youtubeId(u) && !isVideo(u));
+  const urls = ad.media_urls.filter((u) => /^https?:\/\//.test(u));
+  const yt = urls.map(youtubeId).find(Boolean);
+  const videos = urls.filter((u) => !youtubeId(u) && isVideo(u));
+  const images = urls.filter((u) => !youtubeId(u) && !isVideo(u) && !u.includes("content.js"));
   if (yt) {
     const btn = h("button", { type: "button", class: "yt", "aria-label": "Reproducir el video de YouTube" },
       h("img", { src: `https://i.ytimg.com/vi/${yt}/hqdefault.jpg`, alt: "", loading: "lazy" }), icon("play", true));
@@ -329,16 +340,16 @@ function media(ad) {
     return h("div", { class: "media" }, btn);
   }
   if (videos.length) {
-    return h("div", { class: "media" }, h("video", { src: videos[0], poster: images[0], controls: true, preload: "none", playsinline: true }));
+    return h("div", { class: "media" }, h("video", { src: videos[0], poster: images[0] && viaServer(images[0]), controls: true, preload: "none", playsinline: true }));
   }
   if (images.length > 1) {
     return h("div", { class: "media" },
       h("div", { class: "strip", tabindex: "0", "aria-label": `${images.length} imágenes, deslizá para ver` },
-        images.map((src) => h("img", { src, alt: "", loading: "lazy", referrerpolicy: "no-referrer" }))),
+        images.map((src) => adImg(src, ""))),
       h("span", { class: "strip-count" }, `${images.length} imágenes`));
   }
-  if (images.length) return h("div", { class: "media" }, h("img", { src: images[0], alt: ad.title || "", loading: "lazy", referrerpolicy: "no-referrer" }));
-  return h("div", { class: "media" }, h("p", { class: "media-missing" }, "La fuente no dio una vista previa. Abrilo en la biblioteca."));
+  if (images.length) return h("div", { class: "media" }, adImg(images[0], ad.title || ""));
+  return h("div", { class: "media" }, missing());
 }
 
 function serp(ad) {

@@ -15,12 +15,13 @@ from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 from typing import Any
 
+import requests
 import uvicorn
 from google_ads_transparency_mcp.scraper import AdsTransparencyBlocked
 from meta_ads_collector.exceptions import RateLimitError
 from starlette.applications import Starlette
 from starlette.requests import Request
-from starlette.responses import FileResponse, JSONResponse
+from starlette.responses import FileResponse, JSONResponse, Response
 from starlette.routing import Mount, Route
 from starlette.staticfiles import StaticFiles
 
@@ -198,6 +199,21 @@ async def queue_state(request: Request) -> JSONResponse:
     return JSONResponse({**google_queue.state(), "via": google.via})
 
 
+async def google_media(request: Request) -> Response:
+    """Las imágenes de los anuncios de Google, servidas desde acá: los bloqueadores de anuncios del
+    navegador cortan tpc.googlesyndication.com y la tarjeta quedaba sin imagen."""
+    url = request.query_params.get("u", "")
+    if not url.startswith("https://tpc.googlesyndication.com/"):
+        return Response(status_code=404)
+    resp = await asyncio.to_thread(requests.get, url, timeout=20)
+    return Response(
+        resp.content,
+        status_code=resp.status_code,
+        media_type=resp.headers.get("content-type"),
+        headers={"Cache-Control": "public, max-age=86400"},
+    )
+
+
 async def index(request: Request) -> FileResponse:
     return FileResponse(STATIC / "index.html")
 
@@ -240,6 +256,7 @@ app = Starlette(
         Route("/api/marca/meta", brand_meta),
         Route("/api/marca/google", brand_google),
         Route("/api/queue", queue_state),
+        Route("/api/google/media", google_media),
         Mount("/static", StaticFiles(directory=STATIC)),
     ],
     exception_handlers={AdsTransparencyBlocked: blocked, RateLimitError: blocked, Exception: failed},
