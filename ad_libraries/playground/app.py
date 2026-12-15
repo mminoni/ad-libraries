@@ -265,19 +265,9 @@ async def google_ads(request: Request) -> JSONResponse:
 
 def find_sites(name: str, country: str, typo: bool = False) -> list[str]:
     """Los sitios de un nombre en un país. Cada búsqueda cuesta créditos: se guardan los resultados
-    crudos, así un cambio en cómo se eligen no obliga a pagarla de nuevo. Para «Todos», si ese
-    nombre ya se buscó en un país, se reutilizan sus resultados crudos y se rankean con el criterio
-    de Todos (no se paga otra búsqueda por el mismo nombre)."""
+    crudos, así un cambio en cómo se eligen no obliga a pagarla de nuevo."""
     key = ["busqueda", name.lower(), country]
-    hit = brands.get(key)
-    if hit is None and country == "ALL":
-        for other in ("AR", "MX", "ES", "US", "CL", "CO", "PE", "UY"):
-            shared = brands.get(["busqueda", name.lower(), other])
-            if shared is not None:
-                hit = shared
-                brands.put(key, shared[0])
-                break
-    if hit:
+    if hit := brands.get(key):
         rows = hit[0]["rows"]
     else:
         rows = search_results(name, country)

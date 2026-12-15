@@ -15,13 +15,11 @@ const emit = (event: Record<string, unknown>) => {
   process.stdout.write(`@@${JSON.stringify(event)}\n`)
 }
 
-const { generateText, streamObject, Output, gateway } = await import(Bun.resolveSync('ai', `${repo}/apps/server`))
+const { generateText, streamObject, Output } = await import(Bun.resolveSync('ai', `${repo}/apps/server`))
 const { z } = await import(Bun.resolveSync('zod', `${repo}/apps/server`))
 const { settlePlace } = await import(`${repo}/packages/ai/src/services/brands/settle-place`)
 const { brandKeysOf } = await import(`${repo}/packages/domain/src/modules/brands/utils/brand-keys-of`)
 const { model } = await import(`${repo}/packages/ai/src/agents/assistant/models`)
-// Para leer la ficha de la marca alcanza un modelo chico y rápido; los competidores los elige el de AdsGPT.
-const fastModel = gateway('openai/gpt-4.1-mini')
 const { firecrawl } = await import(`${repo}/packages/libs/src/firecrawl/firecrawl`)
 
 const { domain, page } = brandKeysOf(url)
@@ -191,7 +189,7 @@ async function main() {
   }
 
   const { output: content } = await generateText({
-    model: fastModel,
+    model,
     output: Output.object({ schema: contentSchema }),
     prompt: [
       CONTENT_PROMPT,
