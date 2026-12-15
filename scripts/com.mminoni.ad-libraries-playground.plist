@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<!-- Playground en http://127.0.0.1:8765, levantado por launchd y relanzado si se cae.
+     Instalar, arrancar y parar: ver «Playground local» en el README. -->
+<plist version="1.0">
+<dict>
+  <key>Label</key>
+  <string>com.mminoni.ad-libraries-playground</string>
+  <key>ProgramArguments</key>
+  <array>
+    <string>/Users/matiminoni/orca/workspaces/ad-libraries/driftfish/.venv/bin/ad-libraries-playground</string>
+  </array>
+  <key>WorkingDirectory</key>
+  <string>/Users/matiminoni/orca/workspaces/ad-libraries/driftfish</string>
+  <key>EnvironmentVariables</key>
+  <dict>
+    <!-- bun lee los competidores con el código de AdsGPT. -->
+    <key>PATH</key>
+    <string>/Users/matiminoni/.bun/bin:/opt/homebrew/bin:/usr/bin:/bin</string>
+  </dict>
+  <key>RunAtLoad</key>
+  <true/>
+  <key>KeepAlive</key>
+  <true/>
+  <key>ThrottleInterval</key>
+  <integer>5</integer>
+  <key>StandardOutPath</key>
+  <string>/Users/matiminoni/.orca/bots/forbes/work/ad-libraries/playground/logs/playground.log</string>
+  <key>StandardErrorPath</key>
+  <string>/Users/matiminoni/.orca/bots/forbes/work/ad-libraries/playground/logs/playground.log</string>
+</dict>
+</plist>

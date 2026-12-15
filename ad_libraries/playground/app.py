@@ -9,6 +9,7 @@ import argparse
 import asyncio
 import logging
 import os
+import threading
 import time
 from collections.abc import Awaitable, Callable
 from concurrent.futures import ThreadPoolExecutor
@@ -29,7 +30,7 @@ from ..brand_site import BrandInputError, rank_sites, search_results, site_for
 from ..competitors import read_competitors
 from ..google import GoogleSource
 from ..meta import MetaSource
-from ..models import Advertiser
+from ..models import Advertiser, SourceError
 from ..query import normalize_domain, shared_domain
 from .cache import DiskCache, default_cache
 from .google_queue import GoogleQueue
@@ -45,10 +46,12 @@ brands = DiskCache(cache.root / "marcas", 30 * 86400)
 # salida cambia cada 10; en directo, con 3 s la IP de la Mac quedó bloqueada el 15/12 tras ~40
 # llamadas. Ante el primer 429 se corta (max_retries=1) en vez de insistir.
 GOOGLE_INTERVAL = float(os.environ.get("AD_LIBRARIES_GOOGLE_INTERVAL", "0"))
-google_queue = GoogleQueue(gap=GOOGLE_INTERVAL)
 # Con ~/.config/ad-libraries/proxy (chmod 600; hoy Netsocks con salida US) Google va por ahí,
 # con una sesión nueva cada 10 pedidos y ante cada 429; sin el archivo, o si no conecta, directo.
 PROXY_FILE = Path("~/.config/ad-libraries/proxy").expanduser()
+# Por el proxy cada conexión sale por otra IP: 3 pedidos a la vez (con 8 el proxy se saturó) y un
+# bloqueo no frena la cola. En directo, de a uno y 15 min sin pedir tras un bloqueo.
+google_queue = GoogleQueue(gap=GOOGLE_INTERVAL, workers=3, cooldown=0) if PROXY_FILE.exists() else GoogleQueue(gap=GOOGLE_INTERVAL)
 google = GoogleSource(
     min_interval=GOOGLE_INTERVAL,
     max_retries=1,
@@ -56,9 +59,33 @@ google = GoogleSource(
     # La copia de un anuncio de texto no cambia: 30 días por creativo.
     previews=DiskCache(cache.root / "google-previews", 30 * 86400),
 )
-meta = MetaSource()
-# La sesión de Meta no es segura entre hilos: un pedido a la vez.
-meta_pool = ThreadPoolExecutor(1, thread_name_prefix="meta")
+# La sesión de Meta no es segura entre hilos: 4 hilos, cada uno con la suya. Con 8 a la vez Meta
+# llegó a devolver listas vacías sin error (15/12, con otra corrida en paralelo desde la misma IP).
+meta_pool = ThreadPoolExecutor(4, thread_name_prefix="meta")
+meta_local = threading.local()
+# Intentos ante un corte, un timeout o un 429, cada uno con una sesión nueva.
+TRIES = 3
+
+
+def meta() -> MetaSource:
+    if not hasattr(meta_local, "source"):
+        meta_local.source = MetaSource()
+    return meta_local.source
+
+
+def retrying(label: str, fn: Callable[[], Any], reset: Callable[[], None], on_block: bool = True) -> Any:
+    """`fn` hasta TRIES veces, con una sesión nueva entre intentos. Cada falla va al log."""
+    for attempt in range(1, TRIES + 1):
+        try:
+            return fn()
+        except BrandInputError:
+            raise
+        except Exception as exc:
+            if attempt == TRIES or (isinstance(exc, AdsTransparencyBlocked) and not on_block):
+                raise
+            log.warning("%s: intento %d falló (%s: %s); reintento con otra sesión", label, attempt, type(exc).__name__, exc)
+            reset()
+            time.sleep(attempt)
 inflight: dict[str, asyncio.Future[Any]] = {}
 
 
@@ -80,7 +107,9 @@ async def cached(
 async def _compute(key: list[str], compute: Callable[[], Awaitable[Any]], store: DiskCache) -> dict[str, Any]:
     started = time.monotonic()
     data = await compute()
-    return {"data": data, "cached_at": store.put(key, data), "from_cache": False, "seconds": round(time.monotonic() - started, 1)}
+    seconds = round(time.monotonic() - started, 1)
+    log.info("%s: %s s", "|".join(key), seconds)
+    return {"data": data, "cached_at": store.put(key, data), "from_cache": False, "seconds": seconds}
 
 
 def on_meta(fn: Callable[[], Any]) -> Awaitable[Any]:
@@ -100,9 +129,9 @@ async def meta_pages(request: Request) -> JSONResponse:
     country, refresh = args(request)
     q, by = request.query_params["q"].strip(), request.query_params.get("by", "nombre")
     if by == "dominio":
-        fn = lambda: [a.to_dict() for a in meta.search_advertiser(normalize_domain(q), country)]
+        fn = lambda: [a.to_dict() for a in meta().search_advertiser(normalize_domain(q), country)]
     else:
-        fn = lambda: [a.to_dict() for a in meta.search_pages(q, country)]
+        fn = lambda: [a.to_dict() for a in meta().search_pages(q, country)]
     return JSONResponse(await cached(["meta-pages", by, q.lower(), country], refresh, lambda: on_meta(fn)))
 
 
@@ -111,7 +140,7 @@ async def meta_ads(request: Request) -> JSONResponse:
     page_id, active = request.query_params["id"], request.query_params.get("active", "1") == "1"
     limit = int(request.query_params.get("limit", "30"))
     page = Advertiser("meta", page_id)
-    fn = lambda: [a.to_dict() for a in meta.list_ads(page, country, active_only=active, limit=limit)]
+    fn = lambda: [a.to_dict() for a in meta().list_ads(page, country, active_only=active, limit=limit)]
     return JSONResponse(await cached(["meta-ads", page_id, country, str(active), str(limit)], refresh, lambda: on_meta(fn)))
 
 
@@ -164,38 +193,72 @@ async def brand(request: Request) -> JSONResponse:
     country, refresh = args(request)
     domain, sites = await asyncio.to_thread(site_for, request.query_params["q"], country, find_sites)
     body = await cached(["marca", domain], refresh, lambda: asyncio.to_thread(read_competitors, domain), brands)
+    prefetch(body["data"]["competitors"], country)
     return JSONResponse({**body, "sites": sites})
 
 
-async def brand_meta(request: Request) -> JSONResponse:
+async def rival_meta(domain: str, name: str, country: str, refresh: bool) -> dict[str, Any]:
     """La página de Meta de un competidor, elegida sola, y sus anuncios activos."""
-    country, refresh = args(request)
-    domain, name = normalize_domain(request.query_params["domain"]), request.query_params.get("name", "")
+    key = ["competidor-meta", domain, country]
+    # Meta frenada devuelve listas vacías sin error: si este competidor tenía anuncios hace menos de una
+    # semana, una lista vacía es una falla (se reintenta y, si sigue, «Meta no respondió»), no un
+    # «no anuncia». Pasada la semana se acepta: puede haber dejado de anunciar.
+    before = cache.get(key, expired=True)
+    had_ads = bool(before and before[0]["ads"] and time.time() - before[1] < 7 * 86400)
 
     def fn() -> dict[str, Any]:
-        page = meta.page_for(domain, name, country)
-        ads = meta.list_ads(page, country, active_only=True, limit=12) if page else []
+        page = meta().page_for(domain, name, country)
+        ads = meta().list_ads(page, country, active_only=True, limit=12) if page else []
+        if had_ads and not ads:
+            raise SourceError(f"Meta devolvió 0 anuncios de {domain}, que la última vez tenía")
         return {"page": page.to_dict() if page else None, "ads": [a.to_dict() for a in ads]}
 
-    return JSONResponse(await cached(["competidor-meta", domain, country], refresh, lambda: on_meta(fn)))
+    def reset() -> None:
+        meta_local.source = MetaSource()
+
+    return await cached(key, refresh, lambda: on_meta(lambda: retrying(f"Meta {domain}", fn, reset)))
 
 
-async def brand_google(request: Request) -> JSONResponse:
+async def rival_google(domain: str, name: str, country: str, refresh: bool) -> dict[str, Any]:
     """El anunciante de Google de un competidor, por dominio, y sus anuncios activos: una llamada."""
-    country, refresh = args(request)
-    domain, name = normalize_domain(request.query_params["domain"]), request.query_params.get("name", "")
-
     if shared_domain(domain, name):
         # Google lista los anuncios por anunciante: los de AdMob son de Google LLC, no se separan.
-        return JSONResponse({"data": {"advertiser": None, "ads": [], "shared": True}, "from_cache": False, "cached_at": time.time(), "seconds": 0})
+        return {"data": {"advertiser": None, "ads": [], "shared": True}, "from_cache": False, "cached_at": time.time(), "seconds": 0}
 
     def fn() -> dict[str, Any]:
         adv, ads = google.ads_by_domain(domain, name, google_country(country), limit=8)
         return {"advertiser": adv.to_dict() if adv else None, "ads": [a.to_dict() for a in ads]}
 
-    return JSONResponse(
-        await cached(["competidor-google", domain, country], refresh, lambda: google_queue.run(f"Anuncios de {domain}", fn))
+    return await cached(
+        ["competidor-google", domain, country],
+        refresh,
+        lambda: google_queue.run(
+            f"Anuncios de {domain}",
+            lambda: retrying(f"Google {domain}", fn, lambda: google.reset(google_country(country)), on_block=google.via == "proxy"),
+        ),
     )
+
+
+RIVALS = {"meta": rival_meta, "google": rival_google}
+
+
+async def brand_rival(request: Request) -> JSONResponse:
+    country, refresh = args(request)
+    domain, name = normalize_domain(request.query_params["domain"]), request.query_params.get("name", "")
+    return JSONResponse(await RIVALS[request.path_params["src"]](domain, name, country, refresh))
+
+
+def prefetch(competitors: list[dict[str, str]], country: str) -> None:
+    """Los anuncios de todos los competidores, pedidos ya, sin esperar a que la página los pida de a
+    3 (el navegador abre 6 conexiones por servidor). Cuando la página los pide, se suma al pedido en
+    curso o los toma de la caché. Una falla acá solo va al log: la página vuelve a pedir."""
+    def logged(task: asyncio.Future[Any]) -> None:
+        if not task.cancelled() and task.exception():
+            log.warning("prefetch: %s", task.exception())
+
+    for c in competitors:
+        for fn in RIVALS.values():
+            asyncio.ensure_future(fn(normalize_domain(c["domain"]), c.get("name", ""), country, False)).add_done_callback(logged)
 
 
 async def queue_state(request: Request) -> JSONResponse:
@@ -239,7 +302,9 @@ async def failed(request: Request, exc: Exception) -> JSONResponse:
     if isinstance(exc, BrandInputError):
         return JSONResponse({"error": exc.message, "kind": "entrada", "suggestions": exc.suggestions}, status_code=422)
     log.error("%s %s falló", path, dict(request.query_params), exc_info=exc)
-    if path == "/api/marca":
+    if isinstance(exc, requests.HTTPError) and exc.response is not None and exc.response.status_code == 402:
+        msg = "Se acabaron los créditos para buscar o leer marcas nuevas. Las ya leídas siguen andando; probá con su dominio."
+    elif path == "/api/marca":
         msg = "No pudimos leer el sitio de esa marca. Puede estar caído o no dejarse leer; reintentá en un rato o probá con otro dominio."
     elif "meta" in path:
         msg = "Meta no respondió bien. Reintentá en un rato."
@@ -256,13 +321,13 @@ app = Starlette(
         Route("/api/google/advertisers", google_advertisers),
         Route("/api/google/ads", google_ads),
         Route("/api/marca", brand),
-        Route("/api/marca/meta", brand_meta),
-        Route("/api/marca/google", brand_google),
+        Route("/api/marca/{src:str}", brand_rival),
         Route("/api/queue", queue_state),
         Route("/api/google/media", google_media),
         Mount("/static", StaticFiles(directory=STATIC)),
     ],
-    exception_handlers={AdsTransparencyBlocked: blocked, RateLimitError: blocked, Exception: failed},
+    # Con su propio manejador, un error de entrada no pasa por el de 500 de Starlette, que deja una traza en el log.
+    exception_handlers={BrandInputError: failed, AdsTransparencyBlocked: blocked, RateLimitError: blocked, Exception: failed},
 )
 
 

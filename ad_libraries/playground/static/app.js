@@ -52,8 +52,18 @@ function freshSource() {
 
 /* ---------- API ---------- */
 
-async function api(path, params) {
-  const res = await fetch(`${path}?${new URLSearchParams(params)}`);
+/** Si el servidor no contesta (se está reiniciando), reintenta solo: `tries` veces, 1, 2, 3… s de espera. */
+async function api(path, params, tries = 6) {
+  let res;
+  for (let i = 1; ; i++) {
+    try {
+      res = await fetch(`${path}?${new URLSearchParams(params)}`);
+      break;
+    } catch (err) {
+      if (i >= tries) throw Object.assign(new Error("No hay conexión con el servidor del playground."), { kind: "error" });
+      await new Promise((r) => setTimeout(r, i * 1000));
+    }
+  }
   const body = await res.json().catch(() => ({ error: `El servidor respondió HTTP ${res.status}.`, kind: "error" }));
   if (!res.ok) {
     const err = new Error(body.error || `HTTP ${res.status}`);
@@ -432,7 +442,7 @@ function adCard(ad, i) {
 
 async function pollQueue() {
   try {
-    const q = await api("/api/queue", {});
+    const q = await api("/api/queue", {}, 1);
     const el = $("#queue");
     $(".queue-label").textContent = q.via === "proxy" ? "Google por proxy" : "Cola de Google";
     if (q.gap_seconds !== gap) setGap(q.gap_seconds);
@@ -512,19 +522,26 @@ async function runBrand(domain, country, refresh = "") {
   }
   $("#brand-toolbar").hidden = false;
   renderRivals();
+  // De a 3 competidores a la vez por fuente (el navegador abre 6 conexiones por servidor); cada uno
+  // se muestra apenas llega.
   const chain = async (src) => {
-    for (const rival of brandState.rivals) {
-      if (run !== brandState.run) return;
-      try {
-        rival[src] = await api(`/api/marca/${src}`, { domain: rival.domain, name: rival.name, country, refresh: refresh ? "1" : "0" });
-      } catch (err) {
-        rival[src] = { error: err };
-      }
-      if (run !== brandState.run) return;
-      renderRivals();
-    }
+    const todo = [...brandState.rivals];
+    const worker = async () => {
+      for (let rival; (rival = todo.shift()) && run === brandState.run;) await loadRival(rival, src, refresh ? "1" : "0");
+    };
+    await Promise.all([worker(), worker(), worker()]);
   };
   await Promise.all([chain("meta"), chain("google")]);
+}
+
+async function loadRival(rival, src, refresh = "0") {
+  const run = brandState.run;
+  try {
+    rival[src] = await api(`/api/marca/${src}`, { domain: rival.domain, name: rival.name, country: brandState.country, refresh });
+  } catch (err) {
+    rival[src] = { error: err };
+  }
+  if (run === brandState.run) renderRivals();
 }
 
 /** «Usamos havanna.com.ar para «Havanna» · cambiar»: los otros candidatos, a un clic; o escribir otro dominio. */
@@ -586,7 +603,7 @@ function renderRivals() {
       finished
         ? [known ? h("b", {}, `Anuncian ${yes} de ${known} con datos. `) : h("b", {}, "Sin datos todavía. "), `${sourceLine("meta")}; ${sourceLine("google")}.`]
         : h("span", { class: "loading" },
-          `Meta ${done("meta")} de ${rivals.length}, Google ${done("google")} de ${rivals.length} (una llamada cada ${gap ?? 10} s).`)),
+          `Meta ${done("meta")} de ${rivals.length}, Google ${done("google")} de ${rivals.length}.`)),
   );
 
   let metaCount = 0, googleCount = 0;
@@ -612,8 +629,11 @@ function renderRivals() {
 function matchText(rival, src) {
   const r = rival[src];
   if (!r) return h("span", { class: "waiting" }, src === "google" ? "Google: en cola." : "Meta: buscando.");
-  if (r.error && r.error.kind === "bloqueo") return h("span", { class: "warnc" }, `${SOURCE_NAME[src]}: bloqueado por ahora, sin dato.`);
-  if (r.error) return h("span", { class: "err" }, `${SOURCE_NAME[src]}: ${r.error.message}`);
+  if (r.error) {
+    const retry = h("button", { type: "button", class: "secondary small" }, icon("arrow-clockwise"), "Reintentar");
+    retry.addEventListener("click", () => { rival[src] = null; renderRivals(); loadRival(rival, src); });
+    return h("span", { class: "err" }, `${SOURCE_NAME[src]} no respondió. `, retry);
+  }
   if (r.data.shared) return h("span", {}, `${SOURCE_NAME[src]}: ${rival.domain} es de la empresa madre; Google lista sus anuncios juntos y no se pueden separar.`);
   const who = src === "meta" ? r.data.page : r.data.advertiser;
   const change = h("a", { href: "#", onclick: (e) => { e.preventDefault(); openManual(src === "meta" ? rival.name : rival.domain); } }, "cambiar");

@@ -25,13 +25,13 @@ class DiskCache:
     def _path(self, key: list[str]) -> Path:
         return self.root / (hashlib.sha1(json.dumps(key).encode()).hexdigest() + ".json")
 
-    def get(self, key: list[str]) -> tuple[Any, float] | None:
-        """(valor, guardado_en) si hay una respuesta vigente; None si no hay o venció."""
+    def get(self, key: list[str], expired: bool = False) -> tuple[Any, float] | None:
+        """(valor, guardado_en) si hay una respuesta vigente (o vencida, con `expired`); None si no hay."""
         path = self._path(key)
         if not path.exists():
             return None
         entry = json.loads(path.read_text())
-        if time.time() - entry["saved_at"] > self.ttl:
+        if not expired and time.time() - entry["saved_at"] > self.ttl:
             return None
         return entry["value"], entry["saved_at"]
 

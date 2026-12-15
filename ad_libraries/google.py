@@ -8,6 +8,7 @@ GOOGLE_ADS_TRANSPARENCY_PROXY o el archivo ~/.config/google-ads-transparency/res
 
 from __future__ import annotations
 
+import threading
 import unicodedata
 from collections import Counter
 from concurrent.futures import ThreadPoolExecutor
@@ -20,6 +21,7 @@ from google_ads_transparency_mcp.scraper import (
     GoogleAdsTransparency,
 )
 
+from .google_previews import PreviewSession
 from .models import Ad, Advertiser
 from .query import kind_of_query, normalize_domain
 
@@ -51,22 +53,28 @@ class GoogleSource:
         # `rotate_every` pedidos y ante un bloqueo. Si no conecta, se va directo.
         self._proxy = proxy
         self._rotate_every = rotate_every
-        self._clients: dict[str, GoogleAdsTransparency] = {}
+        self._clients: dict[tuple[str, int], GoogleAdsTransparency] = {}
+        # Con proxy, las vistas previas van en directo (más rápido) y el proxy queda de respaldo.
+        self._preview_session = PreviewSession(proxy) if proxy else None
 
     @property
     def via(self) -> str:
         return "proxy" if self._proxy else "directo"
 
     def _client(self, country: str) -> GoogleAdsTransparency:
-        if country not in self._clients:
+        # Un cliente por país y por hilo: la cola corre varios pedidos a la vez y cada cliente
+        # cambia su sesión (y su IP de salida) por su cuenta.
+        key = (country, threading.get_ident())
+        if key not in self._clients:
             opts = {"region": country, "min_interval": self._min_interval, "max_retries": self._max_retries}
             if not self._proxy:
-                self._clients[country] = GoogleAdsTransparency(**opts)
-                return self._clients[country]
+                self._clients[key] = GoogleAdsTransparency(**opts)
+                return self._clients[key]
             try:
-                self._clients[country] = GoogleAdsTransparency(
+                self._clients[key] = GoogleAdsTransparency(
                     **opts, proxy={"http": self._proxy, "https": self._proxy}, rotate_every=self._rotate_every
                 )
+                self._clients[key].preview_session = self._preview_session
             except AdsTransparencyError as exc:
                 # El proxy no conectó: esta vez directo, sin guardarlo, así el próximo pedido prueba el proxy.
                 # Si la IP directa está bloqueada no es un bloqueo del proxy: la cola no se frena 15 min.
@@ -74,7 +82,11 @@ class GoogleSource:
                     return GoogleAdsTransparency(**opts)
                 except AdsTransparencyBlocked:
                     raise AdsTransparencyError("El proxy no conectó y la conexión directa está bloqueada.") from exc
-        return self._clients[country]
+        return self._clients[key]
+
+    def reset(self, country: str) -> None:
+        """Descarta el cliente de este hilo: el próximo pedido abre una sesión nueva (otra salida del proxy)."""
+        self._clients.pop((country, threading.get_ident()), None)
 
     def search_advertiser(self, query: str, country: str = "AR") -> list[Advertiser]:
         """Id (AR…), dominio o nombre.
@@ -132,21 +144,25 @@ class GoogleSource:
         picked = [r for r in rows if r["advertiser_id"] == best and r["active"]][:limit]
 
         def preview(r: dict) -> tuple[str, dict[str, str]]:
-            # Video con vista previa en content.js: solo el link a la biblioteca. El texto sí se lee
-            # (título, descripción y URL visible): la vista previa es otro host, no el RPC que bloquea.
-            if r["format"] == "video" and "content.js" in r["preview"]:
-                return r["format"], {}
-            if r["format"] != "text" or "content.js" not in r["preview"] or self._previews is None:
-                return g.preview_content(r["preview"], r["format"])
+            # La vista previa content.js es otro host, no el RPC que bloquea (ver google_previews.py).
+            # Video: solo el link a la biblioteca. Imagen de catálogo (itemIds): su renderer nunca trae
+            # la imagen, no se pide. Texto e imagen: se lee y queda en caché por creativo.
+            fmt, link = r["format"], r["preview"]
+            if "content.js" not in link:
+                return g.preview_content(link, fmt)
+            if fmt == "video" or (fmt == "image" and "itemIds=" in link):
+                return fmt, {}
             key = ["google-preview", r["creative_id"]]
-            if hit := self._previews.get(key):
-                return r["format"], hit[0]
-            fmt, content = g.preview_content(r["preview"], r["format"])
-            if content.get("headline"):
+            if self._previews and (hit := self._previews.get(key)):
+                return fmt, hit[0]
+            fmt, content = g.preview_content(link, fmt)
+            if "content.js" in content.get("image_url", ""):
+                del content["image_url"]  # el renderer no trajo la imagen: no es una imagen
+            if self._previews and (content.get("headline") or content.get("image_url")):
                 self._previews.put(key, content)
             return fmt, content
 
-        with ThreadPoolExecutor(3) as pool:  # a lo sumo 3 vistas previas a la vez, por la sesión del proxy
+        with ThreadPoolExecutor(6) as pool:  # a lo sumo 6 vistas previas a la vez
             previews = list(pool.map(preview, picked))
         ads = []
         for r, (fmt, content) in zip(picked, previews):
