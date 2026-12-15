@@ -359,18 +359,32 @@ function serp(ad) {
     h("div", { class: "serp-site" },
       h("span", { class: "serp-fav" }, host ? h("img", { src: `https://www.google.com/s2/favicons?domain=${encodeURIComponent(host)}&sz=32`, alt: "" }) : null),
       h("span", {}, h("div", { class: "serp-host" }, ad.advertiser || host), h("div", { class: "serp-url" }, host ? `https://${host}` : ""))),
-    h("div", { class: "serp-title" }, ad.title || "(sin título)"),
-    h("div", { class: "serp-desc" }, ad.text || ""));
+    ad.title ? h("div", { class: "serp-title" }, ad.title) : null,
+    ad.text ? h("div", { class: "serp-desc" }, ad.text) : null);
+}
+
+/** Video o texto de Google sin vista previa: el link a la biblioteca, para abrirlo o copiarlo. */
+function external(ad) {
+  const what = formatKey(ad) === "video" ? "el video" : "el anuncio";
+  const copy = h("button", { type: "button", class: "secondary small" }, icon("copy"), "Copiar link");
+  copy.addEventListener("click", async () => {
+    await navigator.clipboard.writeText(ad.library_url);
+    copy.lastChild.textContent = "Copiado";
+  });
+  return h("div", { class: "media external" },
+    h("a", { class: "secondary small", href: ad.library_url, target: "_blank", rel: "noopener noreferrer" }, icon("arrow-square-out"), `Ver ${what} en Google`),
+    copy);
 }
 
 function adCard(ad, i) {
-  const isSearch = ad.platform === "google" && formatKey(ad) === "text";
+  const bare = ad.platform === "google" && ["video", "text"].includes(formatKey(ad)) && !ad.media_urls.length && !ad.title;
+  const isSearch = !bare && ad.platform === "google" && formatKey(ad) === "text";
   const card = h("article", { class: "ad", style: `animation-delay:${Math.min(i, 12) * 30}ms` });
   card.append(h("div", { class: "ad-head" },
     h("span", { class: "ad-src" }, SOURCE_NAME[ad.platform]),
     h("span", { class: "ad-fmt" }, formatLabel(ad)),
     ad.active === null ? null : h("span", { class: `pill ${ad.active ? "on" : "off"}` }, ad.active ? "Activo" : "Inactivo")));
-  card.append(isSearch ? serp(ad) : media(ad));
+  card.append(bare ? external(ad) : isSearch ? serp(ad) : media(ad));
 
   const body = h("div", { class: "ad-body" });
   if (!isSearch) {
@@ -450,7 +464,7 @@ function setGap(seconds) {
   for (const opt of $("#google-limit").options) {
     const n = Number(opt.value);
     const secs = (n + 1) * gap;
-    opt.textContent = `${n} (≈ ${secs >= 90 ? `${Math.round(secs / 60)} min` : `${secs} s`})`;
+    opt.textContent = secs ? `${n} (≈ ${secs >= 90 ? `${Math.round(secs / 60)} min` : `${secs} s`})` : String(n);
   }
 }
 

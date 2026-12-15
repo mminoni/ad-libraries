@@ -201,6 +201,8 @@ button:disabled { opacity: 0.55; cursor: progress; }
 .yt i { position: absolute; inset: 0; margin: auto; width: 64px; height: 64px; display: grid; place-items: center; font-size: 30px; color: #fff; background: rgb(16 19 20 / 0.6); border-radius: 50%; transition: transform 0.2s var(--ease); }
 .yt:hover i { transform: scale(1.06); }
 .yt iframe, .media iframe { display: block; width: 100%; aspect-ratio: 16 / 9; border: 0; }
+.media.external { display: flex; flex-wrap: wrap; gap: 8px; justify-content: center; padding: 28px 16px; }
+.media.external a { text-decoration: none; color: inherit; }
 .media-missing { padding: 28px 16px; text-align: center; font-size: 13px; color: var(--ink-3); }
 
 /* Anuncio de búsqueda de Google */

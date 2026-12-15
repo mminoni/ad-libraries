@@ -108,7 +108,7 @@ class GoogleSource:
         """
         domain = normalize_domain(domain)
         g = self._client(country)
-        rows = g.search_creatives(domain=domain, count=100)
+        rows = g.search_creatives(domain=domain, count=40)  # una página: un solo pedido
         if not rows:
             return None, []
         counts = Counter(r["advertiser_id"] for r in rows)
@@ -117,7 +117,10 @@ class GoogleSource:
         adv = Advertiser(self.platform, best, names[best], counts[best], note=f"sus anuncios llevan a {domain}")
         ads = []
         for r in [r for r in rows if r["advertiser_id"] == best and r["active"]][:limit]:
-            fmt, content = g.preview_content(r["preview"], r["format"])
+            # Video y texto con vista previa en content.js: solo el link a la biblioteca; leerla es un
+            # pedido más por anuncio. Si la vista previa ya es una imagen, no cuesta nada.
+            bare = r["format"] in ("video", "text") and "content.js" in r["preview"]
+            fmt, content = (r["format"], {}) if bare else g.preview_content(r["preview"], r["format"])
             ads.append(
                 Ad(
                     platform=self.platform,

@@ -41,9 +41,10 @@ log = logging.getLogger("ad_libraries.playground")
 cache = default_cache()
 # Leer los competidores cuesta créditos de Firecrawl: se guardan 30 días por dominio.
 brands = DiskCache(cache.root / "marcas", 30 * 86400)
-# Segundos entre llamadas a Google. Con 3 s la IP de la Mac quedó bloqueada el 15/12 tras ~40
-# llamadas; 10 s por defecto, y ante el primer 429 se corta (max_retries=1) en vez de insistir.
-GOOGLE_INTERVAL = float(os.environ.get("AD_LIBRARIES_GOOGLE_INTERVAL", "10"))
+# Segundos entre llamadas a Google: 0 por defecto. Por el proxy cada llamada tarda ~0,6 s y la IP de
+# salida cambia cada 10; en directo, con 3 s la IP de la Mac quedó bloqueada el 15/12 tras ~40
+# llamadas. Ante el primer 429 se corta (max_retries=1) en vez de insistir.
+GOOGLE_INTERVAL = float(os.environ.get("AD_LIBRARIES_GOOGLE_INTERVAL", "0"))
 google_queue = GoogleQueue(gap=GOOGLE_INTERVAL)
 # Con ~/.config/ad-libraries/proxy (chmod 600; hoy Netsocks con salida US) Google va por ahí,
 # con una sesión nueva cada 10 pedidos y ante cada 429; sin el archivo, o si no conecta, directo.
