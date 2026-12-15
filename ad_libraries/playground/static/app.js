@@ -478,7 +478,7 @@ async function runBrand(domain, country, refresh = "") {
 }
 
 function brandStatus(...kids) {
-  $("#brand-status").replaceChildren(...kids);
+  $("#brand-status").replaceChildren(...kids.filter(Boolean));
 }
 
 const adsOf = (r) => (r && r.data ? r.data.ads : []);
@@ -494,8 +494,19 @@ function renderRivals() {
   const { info, rivals, filter } = brandState;
   if (!info) return;
   const done = (src) => rivals.filter((r) => r[src]).length;
-  const yes = rivals.filter((r) => rivalState(r) === "yes").length;
   const finished = done("meta") === rivals.length && done("google") === rivals.length;
+  // Solo cuentan los que tienen dato: un bloqueo no es un «no anuncia».
+  const yes = rivals.filter((r) => rivalState(r) === "yes").length;
+  const known = rivals.filter((r) => ["yes", "no"].includes(rivalState(r))).length;
+  const sourceLine = (src) => {
+    const answered = rivals.filter((r) => r[src] && r[src].data).length;
+    const blockedN = rivals.filter((r) => r[src] && r[src].error && r[src].error.kind === "bloqueo").length;
+    const failedN = rivals.filter((r) => r[src] && r[src].error && r[src].error.kind !== "bloqueo").length;
+    const parts = [`${answered} con datos`];
+    if (blockedN) parts.push(`${blockedN} bloqueados`);
+    if (failedN) parts.push(`${failedN} con error`);
+    return `${SOURCE_NAME[src]}: ${answered === 0 && blockedN ? "bloqueado" : parts.join(", ")}`;
+  };
   const place = info.country ? regionLabel(info.country) : "todo el mundo";
   const blocked = rivals.map((r) => r.google && r.google.error).find((e) => e && e.kind === "bloqueo");
   brandStatus(
@@ -504,8 +515,10 @@ function renderRivals() {
       " Meta sigue completándose; Google se llena cuando se levante el bloqueo (Refrescar anuncios).") : null,
     h("p", { class: "brand-sub" },
       `${rivals.length} competidores en ${place}. `,
-      finished ? h("b", {}, `${yes} anuncian.`) : h("span", { class: "loading" },
-        `Meta ${done("meta")} de ${rivals.length}, Google ${done("google")} de ${rivals.length} (una llamada cada ${gap ?? 10} s).`)),
+      finished
+        ? [known ? h("b", {}, `Anuncian ${yes} de ${known} con datos. `) : h("b", {}, "Sin datos todavía. "), `${sourceLine("meta")}; ${sourceLine("google")}.`]
+        : h("span", { class: "loading" },
+          `Meta ${done("meta")} de ${rivals.length}, Google ${done("google")} de ${rivals.length} (una llamada cada ${gap ?? 10} s).`)),
   );
 
   let metaCount = 0, googleCount = 0;
@@ -532,7 +545,8 @@ function matchText(rival, src) {
   const r = rival[src];
   if (!r) return h("span", { class: "waiting" }, src === "google" ? "Google: en cola." : "Meta: buscando.");
   if (r.error && r.error.kind === "bloqueo") return h("span", { class: "warnc" }, `${SOURCE_NAME[src]}: bloqueado por ahora, sin dato.`);
-  if (r.error) return h("span", { class: "err" }, `${SOURCE_NAME[src]}: ${r.error.message}`);
+  if (r.error) return h("span", { class: "err", title: r.error.detail || "" }, `${SOURCE_NAME[src]}: ${r.error.message}`);
+  if (r.data.shared) return h("span", {}, `${SOURCE_NAME[src]}: ${rival.domain} es de la empresa madre; Google lista sus anuncios juntos y no se pueden separar.`);
   const who = src === "meta" ? r.data.page : r.data.advertiser;
   const change = h("a", { href: "#", onclick: (e) => { e.preventDefault(); openManual(src === "meta" ? rival.name : rival.domain); } }, "cambiar");
   if (!who) return h("span", {}, `${SOURCE_NAME[src]}: ${src === "meta" ? "ninguna página" : "ningún anunciante"} para ${rival.domain} (`, change, ").");

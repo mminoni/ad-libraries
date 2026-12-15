@@ -7,13 +7,13 @@ import unicodedata
 from collections import Counter
 from datetime import datetime
 
-from google_ads_transparency_mcp.analysis import is_parent_entity
+from google_ads_transparency_mcp.analysis import destination_host, is_parent_entity
 from meta_ads_collector import MetaAdsCollector
 from meta_ads_collector.models import Ad as MetaAd
 from meta_ads_collector.models import PageSearchResult
 
 from .models import Ad, Advertiser
-from .query import kind_of_query, normalize_domain
+from .query import kind_of_query, normalize_domain, shared_domain
 
 # Anuncios del país que se miran para elegir la página correcta de un nombre o un dominio.
 SAMPLE = 30
@@ -43,7 +43,8 @@ class MetaSource:
         )
         stem = q.split(".")[0] if kind == "domain" else q
         if kind == "domain":
-            sample = [ad for ad in sample if any(stem in (c.link_url or "") for c in ad.creatives)]
+            # El host del link es el dominio o un subdominio: «unity» no vale para unityxsphere.com.
+            sample = [ad for ad in sample if any(_on_domain(c.link_url or "", q) for c in ad.creatives)]
         counts = Counter(ad.page.id for ad in sample if ad.page)
         names = {ad.page.id: ad.page.name for ad in sample if ad.page}
         found = [
@@ -74,17 +75,19 @@ class MetaSource:
         El typeahead no trae la web de cada página, así que «su web coincide con el dominio» se lee
         en sus anuncios. Si ninguna página con ese nombre anuncia hacia el dominio, la del typeahead
         con el nombre exacto: verificada primero, después la de más seguidores.
+        Si el dominio es de la empresa madre («Google AdMob» en google.com), solo por nombre.
         `note` dice cómo se eligió.
         """
         domain = normalize_domain(domain)
-        pages = self.search_advertiser(domain, country)
+        shared = shared_domain(domain, name)
+        pages = [] if shared else self.search_advertiser(domain, country)
+        # Solo nombres exactos (sin acentos ni espacios): «Luis Pardo» no es Pardo.
+        wants = ({_squash(name)} if shared else {_squash(name), _squash(domain.split(".")[0])}) - {""}
         linked = [p for p in pages if p.ad_count and not is_parent_entity(domain, p.name, name)]
         if linked:
-            best = max(linked, key=lambda p: p.ad_count or 0)
+            best = min(linked, key=lambda p: (_squash(p.name) not in wants, -(p.ad_count or 0)))
             best.note = f"sus anuncios llevan a {domain}"
             return best
-        # Solo nombres exactos (sin acentos ni espacios): «Luis Pardo» no es Pardo.
-        wants = {_squash(name), _squash(domain.split(".")[0])} - {""}
         seen = {p.id for p in pages}
         candidates = pages + [p for p in self.search_pages(name, country) if p.id not in seen] if name else pages
         named = [p for p in candidates if _squash(p.name) in wants]
@@ -92,6 +95,8 @@ class MetaSource:
             return None
         best = min(named, key=lambda p: (not p.verified, -(p.likes or 0)))
         best.note = "página verificada con ese nombre" if best.verified else "página con ese nombre y más seguidores"
+        if shared:
+            best.note = f"{domain} es compartido; {best.note}"
         return best
 
     def search_pages(self, query: str, country: str = "AR") -> list[Advertiser]:
@@ -150,6 +155,11 @@ def _to_ad(ad: MetaAd, country: str) -> Ad:
         library_url=f"https://www.facebook.com/ads/library/?id={ad.id}",
         cta=(first.cta_text or "") if first else "",
     )
+
+
+def _on_domain(url: str, domain: str) -> bool:
+    host = destination_host(url)
+    return host == domain or host.endswith("." + domain)
 
 
 def _squash(text: str) -> str:

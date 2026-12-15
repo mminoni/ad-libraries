@@ -27,7 +27,7 @@ from ..competitors import read_competitors
 from ..google import GoogleSource
 from ..meta import MetaSource
 from ..models import Advertiser
-from ..query import normalize_domain
+from ..query import normalize_domain, shared_domain
 from .cache import DiskCache, default_cache
 from .google_queue import GoogleQueue
 
@@ -154,6 +154,10 @@ async def brand_google(request: Request) -> JSONResponse:
     country, refresh = args(request)
     domain, name = normalize_domain(request.query_params["domain"]), request.query_params.get("name", "")
 
+    if shared_domain(domain, name):
+        # Google lista los anuncios por anunciante: los de AdMob son de Google LLC, no se separan.
+        return JSONResponse({"data": {"advertiser": None, "ads": [], "shared": True}, "from_cache": False, "cached_at": time.time(), "seconds": 0})
+
     def fn() -> dict[str, Any]:
         adv, ads = google.ads_by_domain(domain, name, google_country(country), limit=8)
         return {"advertiser": adv.to_dict() if adv else None, "ads": [a.to_dict() for a in ads]}
@@ -183,7 +187,15 @@ async def blocked(request: Request, exc: Exception) -> JSONResponse:
 
 
 async def failed(request: Request, exc: Exception) -> JSONResponse:
-    return JSONResponse({"error": f"{type(exc).__name__}: {exc}"[:500], "kind": "error"}, status_code=502)
+    """Un mensaje corto en castellano; la excepción va solo en el detalle."""
+    path = request.url.path
+    if path == "/api/marca":
+        msg = "No se pudieron leer los competidores de esa marca. Revisá el dominio o reintentá."
+    elif "meta" in path:
+        msg = "Meta no respondió bien. Reintentá en un rato."
+    else:
+        msg = "Google no respondió bien. Reintentá en un rato."
+    return JSONResponse({"error": msg, "kind": "error", "detail": f"{type(exc).__name__}: {exc}"[:500]}, status_code=502)
 
 
 app = Starlette(
