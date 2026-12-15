@@ -32,6 +32,55 @@ Una página local para probar Meta y Google a mano:
 - **Buscar a mano**: nombre o dominio, elegís la página o el anunciante y ves sus anuncios.
 - Google va por una cola, sin pausa entre llamadas (`AD_LIBRARIES_GOOGLE_INTERVAL` la agrega), y corta en el primer bloqueo, que se muestra en la página. Si existe `~/.config/ad-libraries/proxy` (chmod 600, la URL completa de un proxy que cambia de IP por conexión, como Netsocks con salida US), Google va por ese proxy con una sesión nueva cada 10 pedidos y ante cada 429; si no conecta, directo. Meta va siempre directo. Todo queda en caché en `~/.cache/ad-libraries` (12 h; los competidores, 30 días) y cada vista tiene «Refrescar».
 
+### Servidor supervisado (playground-deepseek, puerto 8766)
+
+Esta rama corre su propia instancia en el puerto **8766**, con su propia caché en
+`~/.cache/ad-libraries-deepseek` (`AD_LIBRARIES_CACHE_DIR`). La supervisa launchd con la
+etiqueta `com.argysolutions.playground-deepseek`
+(`~/Library/LaunchAgents/com.argysolutions.playground-deepseek.plist`, copia en `scripts/`):
+la arranca al iniciar sesión, la reinicia si se cae (`KeepAlive`) y escribe los logs en
+`~/.orca/bots/forbes/work/ad-libraries/playground/logs/playground-deepseek.{out,err}.log`.
+
+```sh
+# instalar (una vez) y arrancar
+cp scripts/com.argysolutions.playground-deepseek.plist ~/Library/LaunchAgents/
+launchctl bootstrap gui/$(id -u) ~/Library/LaunchAgents/com.argysolutions.playground-deepseek.plist
+
+# reiniciar (por ejemplo, después de cambiar el código)
+launchctl kickstart -k gui/$(id -u)/com.argysolutions.playground-deepseek
+
+# parar
+launchctl bootout gui/$(id -u)/com.argysolutions.playground-deepseek
+
+# estado
+launchctl print gui/$(id -u)/com.argysolutions.playground-deepseek | grep -E "state|pid"
+```
+
+A mano, sin launchd:
+`AD_LIBRARIES_CACHE_DIR=~/.cache/ad-libraries-deepseek .venv/bin/ad-libraries-playground --port 8766`.
+
+Qué cambió para que sea rápido y estable:
+
+- **Mi marca en streaming** (`/api/marca/stream`, SSE): el sitio, la marca y los competidores
+  aparecen apenas GPT los empieza a escribir (`read-competitors.ts` emite cada etapa); después
+  Meta y Google de cada competidor se piden en paralelo (`/api/marca/rival`) y cada tarjeta se
+  pinta cuando llega. La sesión del navegador se guarda en el hash de la URL y sobrevive a un
+  reinicio del servidor.
+- **Caché en disco de 7 días** (`~/.cache/ad-libraries-deepseek/marca/`) para la lectura de la
+  marca (Firecrawl + GPT), por dominio y país; la resolución nombre→sitio también 7 días. La
+  lectura de AdsGPT no depende del país, así que el contenido se comparte por dominio entre
+  países (no se paga dos veces). Los anuncios por competidor siguen 12 h en `~/.cache/ad-libraries-deepseek`.
+- **Reintentos acotados**: Google reintenta hasta 3 veces con sesión nueva del proxy ante 429,
+  bloqueo o túnel caído; Meta hasta 3 veces con sesión nueva. Si una fuente falla después de los
+  reintentos, su tarjeta dice «Google no respondió» / «Meta no respondió» con botón «Reintentar»,
+  sin esconder la otra fuente y sin contarla como «no anuncia».
+- **Más rápido en frío**: Meta elige la página por typeahead cuando hay una sola página con el
+  nombre exacto (o una sola verificada) y sólo pide la muestra de anuncios si el nombre es
+  ambiguo; las vistas previas de Google se leen directo y en paralelo, fuera del proxy y de la
+  cola; al arrancar se precalientan las sesiones del proxy (cada conexión nueva tarda ~7 s).
+- **Robustez**: la caché recrea sus carpetas y escribe con archivo temporal + rename; las
+  llamadas de red sin timeout usan 20 s (`AD_LIBRARIES_HTTP_TIMEOUT`).
+
 Desde Python, cada fuente tiene la misma interfaz:
 
 ```python

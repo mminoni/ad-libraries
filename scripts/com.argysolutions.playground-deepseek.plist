@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+  <key>Label</key>
+  <string>com.argysolutions.playground-deepseek</string>
+  <key>ProgramArguments</key>
+  <array>
+    <string>/Users/matiminoni/orca/workspaces/ad-libraries/playground-velocidad-deepseek/.venv/bin/ad-libraries-playground</string>
+    <string>--port</string>
+    <string>8766</string>
+  </array>
+  <key>WorkingDirectory</key>
+  <string>/Users/matiminoni/orca/workspaces/ad-libraries/playground-velocidad-deepseek</string>
+  <key>EnvironmentVariables</key>
+  <dict>
+    <key>AD_LIBRARIES_CACHE_DIR</key>
+    <string>/Users/matiminoni/.cache/ad-libraries-deepseek</string>
+    <key>PATH</key>
+    <string>/Users/matiminoni/.bun/bin:/opt/homebrew/bin:/usr/local/bin:/usr/bin:/bin:/usr/sbin:/sbin</string>
+  </dict>
+  <key>RunAtLoad</key>
+  <true/>
+  <key>KeepAlive</key>
+  <true/>
+  <key>ThrottleInterval</key>
+  <integer>5</integer>
+  <key>StandardOutPath</key>
+  <string>/Users/matiminoni/.orca/bots/forbes/work/ad-libraries/playground/logs/playground-deepseek.out.log</string>
+  <key>StandardErrorPath</key>
+  <string>/Users/matiminoni/.orca/bots/forbes/work/ad-libraries/playground/logs/playground-deepseek.err.log</string>
+</dict>
+</plist>

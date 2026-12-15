@@ -8,11 +8,15 @@ GOOGLE_ADS_TRANSPARENCY_PROXY o el archivo ~/.config/google-ads-transparency/res
 
 from __future__ import annotations
 
+import threading
 import unicodedata
 from collections import Counter
+from concurrent.futures import ThreadPoolExecutor
 
+import requests
 from google_ads_transparency_mcp.analysis import is_parent_entity
 from google_ads_transparency_mcp.scraper import (
+    HEADERS as GOOGLE_HEADERS,
     AdsTransparencyBlocked,
     AdsTransparencyError,
     GoogleAdsTransparency,
@@ -24,6 +28,22 @@ from .query import kind_of_query, normalize_domain
 
 def _plain(text: str) -> str:
     return unicodedata.normalize("NFKD", text).encode("ascii", "ignore").decode()
+
+
+_preview_local = threading.local()
+
+
+def _previewer() -> GoogleAdsTransparency:
+    """Cliente mínimo para leer vistas previas: sesión directa (sin proxy), una por hilo."""
+    g: GoogleAdsTransparency | None = getattr(_preview_local, "g", None)
+    if g is None:
+        g = object.__new__(GoogleAdsTransparency)
+        session = requests.Session()
+        session.headers.update(GOOGLE_HEADERS)
+        session.trust_env = False
+        g.session = session
+        _preview_local.g = g
+    return g
 
 
 class GoogleSource:
@@ -42,6 +62,14 @@ class GoogleSource:
     @property
     def via(self) -> str:
         return "proxy" if self._proxy else "directo"
+
+    def warm(self, country: str) -> None:
+        """Abre la sesión (cookies) del país para que el primer pedido real no pague la conexión."""
+        self._client(country)
+
+    def reset(self) -> None:
+        """Descarta los clientes: el próximo pedido abre una sesión nueva (y otro IP del proxy)."""
+        self._clients.clear()
 
     def _client(self, country: str) -> GoogleAdsTransparency:
         if country not in self._clients:
@@ -99,12 +127,11 @@ class GoogleSource:
                 return self.search_advertiser(domains[0], country)
         return found
 
-    def ads_by_domain(self, domain: str, name: str = "", country: str = "AR", limit: int = 8) -> tuple[Advertiser | None, list[Ad]]:
-        """Anunciante de un dominio y sus anuncios activos, con una sola llamada al Transparency Center.
+    def search_by_domain(self, domain: str, name: str = "", country: str = "AR") -> tuple[Advertiser | None, list[dict]]:
+        """Anunciante de un dominio y los creativos que llevan a ese sitio, con una sola llamada.
 
-        La búsqueda por dominio trae los creativos que llevan a ese sitio, de quien sea; el
-        anunciante es el que más tiene, primero los que comparten nombre con el dominio. El texto y
-        los medios salen de la vista previa de cada creativo (otro host, sin límite por IP).
+        La búsqueda por dominio trae los creativos de quien sea; el anunciante es el que más tiene,
+        primero los que comparten nombre con el dominio.
         """
         domain = normalize_domain(domain)
         g = self._client(country)
@@ -115,17 +142,36 @@ class GoogleSource:
         names = {r["advertiser_id"]: r["advertiser_name"] for r in rows}
         best = min(counts, key=lambda a: (is_parent_entity(domain, names[a], name), -counts[a]))
         adv = Advertiser(self.platform, best, names[best], counts[best], note=f"sus anuncios llevan a {domain}")
-        ads = []
-        for r in [r for r in rows if r["advertiser_id"] == best and r["active"]][:limit]:
+        return adv, rows
+
+    def ads_from_rows(self, adv: Advertiser, rows: list[dict], country: str = "AR", limit: int = 8) -> list[Ad]:
+        """Los anuncios activos del anunciante, con su vista previa leída por fuera del proxy.
+
+        El texto y los medios salen de la vista previa de cada creativo (otro host, sin límite por
+        IP): se pide directo y en paralelo, porque por el proxy cada conexión nueva tarda ~7 s.
+        """
+        chosen = [r for r in rows if r["advertiser_id"] == adv.id and r["active"]][:limit]
+
+        def preview(r: dict) -> tuple[str, dict[str, str]]:
             # Video y texto con vista previa en content.js: solo el link a la biblioteca; leerla es un
             # pedido más por anuncio. Si la vista previa ya es una imagen, no cuesta nada.
-            bare = r["format"] in ("video", "text") and "content.js" in r["preview"]
-            fmt, content = (r["format"], {}) if bare else g.preview_content(r["preview"], r["format"])
+            if r["format"] in ("video", "text") and "content.js" in r["preview"]:
+                return r["format"], {}
+            try:
+                return _previewer().preview_content(r["preview"], r["format"])
+            except Exception:
+                # Un anuncio sin vista previa no tira abajo al resto del competidor.
+                return r["format"], {}
+
+        with ThreadPoolExecutor(max_workers=min(6, max(1, len(chosen))), thread_name_prefix="gprev") as pool:
+            previews = list(pool.map(preview, chosen))
+        ads = []
+        for r, (fmt, content) in zip(chosen, previews):
             ads.append(
                 Ad(
                     platform=self.platform,
                     advertiser=adv.name,
-                    advertiser_id=best,
+                    advertiser_id=adv.id,
                     ad_id=r["creative_id"],
                     text=content.get("description", ""),
                     title=content.get("headline", ""),
@@ -136,11 +182,18 @@ class GoogleSource:
                     country=country,
                     active=r["active"],
                     format=fmt,
-                    library_url=f"https://adstransparency.google.com/advertiser/{best}/creative/{r['creative_id']}?region={country}",
+                    library_url=f"https://adstransparency.google.com/advertiser/{adv.id}/creative/{r['creative_id']}?region={country}",
                     cta=content.get("button_label", ""),
                 )
             )
-        return adv, ads
+        return ads
+
+    def ads_by_domain(self, domain: str, name: str = "", country: str = "AR", limit: int = 8) -> tuple[Advertiser | None, list[Ad]]:
+        """Anunciante de un dominio y sus anuncios activos, con una sola llamada al Transparency Center."""
+        adv, rows = self.search_by_domain(domain, name, country)
+        if adv is None:
+            return None, []
+        return adv, self.ads_from_rows(adv, rows, country, limit)
 
     def list_ads(self, advertiser: Advertiser, country: str = "AR", active_only: bool = True, limit: int = 10) -> list[Ad]:
         g = self._client(country)

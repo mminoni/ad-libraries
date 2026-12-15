@@ -15,8 +15,9 @@ from meta_ads_collector.models import PageSearchResult
 from .models import Ad, Advertiser
 from .query import kind_of_query, normalize_domain, shared_domain
 
-# Anuncios del país que se miran para elegir la página correcta de un nombre o un dominio.
-SAMPLE = 30
+# Anuncios del país que se miran para elegir la página correcta de un nombre o un dominio. La
+# muestra es una sola página de Meta (10): pedir 30 multiplica por tres la espera.
+SAMPLE = 10
 # Solo en la UE Meta publica el alcance de anuncios comerciales (DSA): se pide con enrich_ad.
 EU = set(["AT", "BE", "BG", "HR", "CY", "CZ", "DK", "EE", "FI", "FR", "DE", "GR", "HU", "IE", "IT", "LV", "LT", "LU", "MT", "NL", "PL", "PT", "RO", "SK", "SI", "ES", "SE"])
 
@@ -27,7 +28,7 @@ class MetaSource:
     def __init__(self, proxy: str | None = None):
         self._collector = MetaAdsCollector(proxy=proxy)
 
-    def search_advertiser(self, query: str, country: str = "AR") -> list[Advertiser]:
+    def search_advertiser(self, query: str, country: str = "AR", known: list[Advertiser] | None = None) -> list[Advertiser]:
         """Id de página, dominio o nombre -> páginas, la que más anuncia en el país primero.
 
         El typeahead de Meta devuelve todas las páginas homónimas (Mercado Pago tiene
@@ -56,7 +57,7 @@ class MetaSource:
         want = _squash(stem)
         # Si la muestra no trae una página con ese nombre, el typeahead la completa; de él salen
         # también la foto, los seguidores y la verificación de las páginas de la muestra.
-        pages = {p.id: p for p in self.search_pages(stem, country)}
+        pages = {p.id: p for p in (known if known is not None else self.search_pages(stem, country))}
         for a in found:
             if a.id in pages:
                 p = pages.pop(a.id)
@@ -76,13 +77,30 @@ class MetaSource:
         en sus anuncios. Si ninguna página con ese nombre anuncia hacia el dominio, la del typeahead
         con el nombre exacto: verificada primero, después la de más seguidores.
         Si el dominio es de la empresa madre («Google AdMob» en google.com), solo por nombre.
+        Cuando el typeahead ya da una sola página con el nombre exacto (o una sola verificada), se
+        la usa sin pedir la muestra de anuncios: en Meta esa búsqueda puede tardar 10-40 s.
         `note` dice cómo se eligió.
         """
         domain = normalize_domain(domain)
         shared = shared_domain(domain, name)
-        pages = [] if shared else self.search_advertiser(domain, country)
         # Solo nombres exactos (sin acentos ni espacios): «Luis Pardo» no es Pardo.
         wants = ({_squash(name)} if shared else {_squash(name), _squash(domain.split(".")[0])}) - {""}
+        pages: list[Advertiser] = []
+        if not shared:
+            got: dict[str, Advertiser] = {}
+            for query in [name, domain.split(".")[0]]:
+                if not query:
+                    continue
+                for p in self.search_pages(query, country):
+                    got.setdefault(p.id, p)
+            pages = list(got.values())
+            named = [p for p in pages if _squash(p.name) in wants]
+            if len(named) == 1 or len([p for p in named if p.verified]) == 1:
+                best = min(named, key=lambda p: (not p.verified, -(p.likes or 0)))
+                best.note = "página verificada con ese nombre" if best.verified else "página con ese nombre y más seguidores"
+                return best
+            # Nombre ambiguo o sin página con ese nombre: muestra de anuncios, como antes.
+            pages = self.search_advertiser(domain, country, known=pages)
         linked = [p for p in pages if p.ad_count and not is_parent_entity(domain, p.name, name)]
         if linked:
             best = min(linked, key=lambda p: (_squash(p.name) not in wants, -(p.ad_count or 0)))

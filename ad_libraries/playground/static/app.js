@@ -64,6 +64,39 @@ async function api(path, params) {
   return body;
 }
 
+/** Lee la respuesta SSE del servidor: cada evento {event, data}. */
+async function* sse(path, params) {
+  const res = await fetch(`${path}?${new URLSearchParams(params)}`);
+  if (!res.ok || !res.body) {
+    let body = {};
+    try { body = await res.json(); } catch {}
+    const err = new Error(body.error || `El servidor respondió HTTP ${res.status}.`);
+    err.kind = body.kind || "error";
+    err.suggestions = body.suggestions || [];
+    throw err;
+  }
+  const reader = res.body.getReader();
+  const decoder = new TextDecoder();
+  let buf = "";
+  while (true) {
+    const { value, done } = await reader.read();
+    if (value) buf += decoder.decode(value, { stream: true });
+    let idx;
+    while ((idx = buf.indexOf("\n\n")) >= 0) {
+      const chunk = buf.slice(0, idx);
+      buf = buf.slice(idx + 2);
+      let event = "message";
+      let data = "";
+      for (const line of chunk.split("\n")) {
+        if (line.startsWith("event:")) event = line.slice(6).trim();
+        else if (line.startsWith("data:")) data += line.slice(5).trim();
+      }
+      if (data) yield { event, data: JSON.parse(data) };
+    }
+    if (done) break;
+  }
+}
+
 const isDomain = (q) => /\./.test(q) && !/\s/.test(q.trim());
 const hostOf = (url) => {
   try { return new URL(url.includes("://") ? url : `https://${url}`).hostname.replace(/^www\./, ""); } catch { return url; }
@@ -470,7 +503,7 @@ function setGap(seconds) {
 
 /* ---------- Mi marca ---------- */
 
-const brandState = { run: 0, domain: "", country: "AR", info: null, rivals: [], filter: "all", typed: "" };
+const brandState = { run: 0, domain: "", country: "AR", info: null, rivals: [], filter: "all", typed: "", sites: [], changing: false, done: false, forceAds: false };
 
 /** Dominio o nombre: sin https://, www., ruta ni espacios de más. */
 function cleanBrand(text) {
@@ -479,50 +512,125 @@ function cleanBrand(text) {
   return q.toLowerCase().replace(/^[a-z]+:\/\//, "").replace(/^www\./, "").replace(/[/?#].*$/, "");
 }
 
-/** `refresh`: "ads" vuelve a pedir los anuncios; "all", también los competidores (cuesta créditos de Firecrawl). */
+/** Suma competidores nuevos sin perder los anuncios que ya se están trayendo. */
+function mergeRivals(list, final = false) {
+  const prev = new Map(brandState.rivals.map((r) => [r.domain, r]));
+  const next = [];
+  for (const c of list) {
+    const old = prev.get(c.domain);
+    next.push(old
+      ? { ...old, name: c.name || old.name, reason: c.reason || old.reason }
+      : { ...c, meta: null, google: null, loading: false });
+    prev.delete(c.domain);
+  }
+  if (!final) for (const old of prev.values()) next.push(old);
+  brandState.rivals = next;
+}
+
+function renderBrandReading() {
+  brandStatus(
+    h("p", { class: "brand-line" }, h("b", {}, brandState.info?.name || brandState.domain), brandState.info?.category ? ` · ${brandState.info.category}` : ""),
+    resolvedLine(),
+    h("span", { class: "loading" }, brandState.rivals.length
+      ? `Lista parcial: ${brandState.rivals.length} competidores. Confirmando sitios…`
+      : "Buscando competidores en la web…"),
+  );
+}
+
+/** Trae Meta y Google de un competidor en un solo pedido; cada fuente queda o falla por separado. */
+async function loadRival(rival, refresh = false) {
+  if (rival.loading) return;
+  rival.loading = true;
+  const run = brandState.run;
+  try {
+    const body = await api("/api/marca/rival", { domain: rival.domain, name: rival.name, country: brandState.country, refresh: refresh ? "1" : "0" });
+    if (run !== brandState.run) return;
+    for (const src of ["meta", "google"]) rival[src] = body[src];
+  } catch (err) {
+    if (run !== brandState.run) return;
+    for (const src of ["meta", "google"]) if (!rival[src]) rival[src] = { error: err };
+  } finally {
+    rival.loading = false;
+  }
+  if (run !== brandState.run) return;
+  renderRivals();
+}
+
+/** Dispara Meta y Google de todos los competidores a la vez: cada uno se pinta cuando llega. */
+function kickAds() {
+  if (!brandState.info) return;
+  $("#brand-toolbar").hidden = false;
+  const refresh = brandState.forceAds;
+  for (const rival of brandState.rivals) {
+    if (!rival.meta && !rival.google && !rival.loading) loadRival(rival, refresh);
+  }
+}
+
+/** Reintenta solo la fuente que falló, sin tocar la otra. */
+async function retryRival(rival, src) {
+  rival[src] = null;
+  rival.loading = true;
+  renderRivals();
+  const run = brandState.run;
+  try {
+    rival[src] = await api(`/api/marca/${src}`, { domain: rival.domain, name: rival.name, country: brandState.country, refresh: "0" });
+  } catch (err) {
+    if (run === brandState.run) rival[src] = { error: err };
+  } finally {
+    rival.loading = false;
+  }
+  if (run !== brandState.run) return;
+  renderRivals();
+}
+
+/** `refresh`: "ads" refresca los anuncios; "all", también la lectura de la marca (cuesta créditos). */
 async function runBrand(domain, country, refresh = "") {
   const run = ++brandState.run;
   const typed = cleanBrand(domain);
-  Object.assign(brandState, { domain: typed, typed, country, info: null, rivals: [], sites: [], changing: false });
+  Object.assign(brandState, { domain: typed, typed, country, info: null, rivals: [], sites: [], changing: false, done: false, forceAds: Boolean(refresh) });
   history.replaceState(null, "", `#${new URLSearchParams({ marca: typed, c: country })}`);
   $("#rivals").replaceChildren();
   $("#no-ads").hidden = true;
   $("#brand-toolbar").hidden = true;
   const what = typed.includes(".") ? typed : `el sitio de «${typed}»`;
-  brandStatus(h("span", { class: "loading" }, `Leyendo ${what} y buscando sus competidores en la web. La primera vez tarda cerca de un minuto.`));
-  let info;
+  brandStatus(h("span", { class: "loading" }, `Leyendo ${what} y buscando sus competidores en la web. La primera vez tarda unos segundos.`));
+  let failed = null;
   try {
-    const body = await api("/api/marca", { q: typed, country, refresh: refresh === "all" ? "1" : "0" });
-    info = body.data;
-    brandState.sites = body.sites;
+    for await (const { event, data } of sse("/api/marca/stream", { q: typed, country, refresh: refresh === "all" ? "1" : "0" })) {
+      if (run !== brandState.run) return;
+      if (event === "sitio") {
+        brandState.sites = data.sites || [];
+        if (data.domain) brandState.domain = data.domain;
+        history.replaceState(null, "", `#${new URLSearchParams({ marca: brandState.domain, c: country })}`);
+        renderBrandReading();
+      } else if (event === "marca") {
+        brandState.info = { ...data.brand, competitors: brandState.info?.competitors || [] };
+        renderBrandReading();
+      } else if (event === "competidores") {
+        mergeRivals(data.competitors || [], false);
+        if (brandState.info) renderRivals();
+        kickAds();
+      } else if (event === "listo") {
+        brandState.info = data.data;
+        brandState.done = true;
+        mergeRivals(data.data.competitors || [], true);
+        if (!brandState.rivals.length) {
+          brandStatus(h("span", {}, `No se encontraron competidores de ${brandState.info.name || brandState.domain}.`));
+          return;
+        }
+        renderRivals();
+        kickAds();
+      } else if (event === "error") {
+        failed = { message: data.error, kind: data.kind || "error", suggestions: data.suggestions || [] };
+      }
+    }
   } catch (err) {
-    if (run === brandState.run) brandStatus(err.kind === "entrada" ? inputNotice(err) : notice(err, () => runBrand(domain, country, "all")));
-    return;
+    failed = err;
   }
   if (run !== brandState.run) return;
-  brandState.info = info;
-  brandState.domain = info.domain || typed;
-  history.replaceState(null, "", `#${new URLSearchParams({ marca: brandState.domain, c: country })}`);
-  brandState.rivals = info.competitors.map((c) => ({ ...c, meta: null, google: null, el: null }));
-  if (!brandState.rivals.length) {
-    brandStatus(h("span", {}, `No se encontraron competidores de ${info.name || brandState.domain}.`));
-    return;
+  if (failed) {
+    brandStatus(failed.kind === "entrada" ? inputNotice(failed) : notice(failed, () => runBrand(domain, country)));
   }
-  $("#brand-toolbar").hidden = false;
-  renderRivals();
-  const chain = async (src) => {
-    for (const rival of brandState.rivals) {
-      if (run !== brandState.run) return;
-      try {
-        rival[src] = await api(`/api/marca/${src}`, { domain: rival.domain, name: rival.name, country, refresh: refresh ? "1" : "0" });
-      } catch (err) {
-        rival[src] = { error: err };
-      }
-      if (run !== brandState.run) return;
-      renderRivals();
-    }
-  };
-  await Promise.all([chain("meta"), chain("google")]);
 }
 
 /** «Usamos havanna.com.ar para «Havanna» · cambiar»: los otros candidatos, a un clic; o escribir otro dominio. */
@@ -558,8 +666,8 @@ function renderRivals() {
   const { info, rivals, filter } = brandState;
   if (!info) return;
   const done = (src) => rivals.filter((r) => r[src]).length;
-  const finished = done("meta") === rivals.length && done("google") === rivals.length;
-  // Solo cuentan los que tienen dato: un bloqueo no es un «no anuncia».
+  const finished = brandState.done && done("meta") === rivals.length && done("google") === rivals.length;
+  // Solo cuentan los que tienen dato: un error no es un «no anuncia».
   const yes = rivals.filter((r) => rivalState(r) === "yes").length;
   const known = rivals.filter((r) => ["yes", "no"].includes(rivalState(r))).length;
   const sourceLine = (src) => {
@@ -569,7 +677,7 @@ function renderRivals() {
     const parts = [`${answered} con datos`];
     if (blockedN) parts.push(`${blockedN} bloqueados`);
     if (failedN) parts.push(`${failedN} con error`);
-    return `${SOURCE_NAME[src]}: ${answered === 0 && blockedN ? "bloqueado" : parts.join(", ")}`;
+    return `${SOURCE_NAME[src]}: ${answered === 0 && (blockedN || failedN) ? (blockedN ? "bloqueado" : "sin respuesta") : parts.join(", ")}`;
   };
   // Los anuncios son del país elegido, no del mercado que AdsGPT le asigna a la marca.
   const place = brandState.country === "ALL" ? "todo el mundo" : regionLabel(brandState.country);
@@ -577,14 +685,13 @@ function renderRivals() {
   brandStatus(
     h("p", { class: "brand-line" }, h("b", {}, info.name || brandState.domain), ` · ${info.category || ""}`),
     resolvedLine(),
-    blocked ? h("div", { class: "notice block" }, h("strong", {}, "Google no responde ahora"), blocked.message,
-      " Meta sigue completándose; Google se llena cuando se levante el bloqueo (Refrescar anuncios).") : null,
+    blocked ? h("div", { class: "notice block" }, h("strong", {}, "Google no responde ahora"), blocked.message) : null,
     h("p", { class: "brand-sub" },
-      `${rivals.length} competidores, anuncios activos en ${place}. `,
+      `${rivals.length} competidores${brandState.done ? "" : " (lista parcial)"}, anuncios activos en ${place}. `,
       finished
         ? [known ? h("b", {}, `Anuncian ${yes} de ${known} con datos. `) : h("b", {}, "Sin datos todavía. "), `${sourceLine("meta")}; ${sourceLine("google")}.`]
         : h("span", { class: "loading" },
-          `Meta ${done("meta")} de ${rivals.length}, Google ${done("google")} de ${rivals.length} (una llamada cada ${gap ?? 10} s).`)),
+          `Meta ${done("meta")} de ${rivals.length}, Google ${done("google")} de ${rivals.length}${gap ? ` (una llamada cada ${gap} s)` : ""}.`)),
   );
 
   let metaCount = 0, googleCount = 0;
@@ -611,7 +718,7 @@ function matchText(rival, src) {
   const r = rival[src];
   if (!r) return h("span", { class: "waiting" }, src === "google" ? "Google: en cola." : "Meta: buscando.");
   if (r.error && r.error.kind === "bloqueo") return h("span", { class: "warnc" }, `${SOURCE_NAME[src]}: bloqueado por ahora, sin dato.`);
-  if (r.error) return h("span", { class: "err" }, `${SOURCE_NAME[src]}: ${r.error.message}`);
+  if (r.error) return h("span", { class: "err" }, `${SOURCE_NAME[src]}: sin dato (ver la tarjeta).`);
   if (r.data.shared) return h("span", {}, `${SOURCE_NAME[src]}: ${rival.domain} es de la empresa madre; Google lista sus anuncios juntos y no se pueden separar.`);
   const who = src === "meta" ? r.data.page : r.data.advertiser;
   const change = h("a", { href: "#", onclick: (e) => { e.preventDefault(); openManual(src === "meta" ? rival.name : rival.domain); } }, "cambiar");
@@ -620,12 +727,24 @@ function matchText(rival, src) {
     `, ${who.note}. ${nf.format(r.data.ads.length)} activos${r.from_cache ? ", de la caché" : ""} (`, change, ").");
 }
 
+/** Tarjeta de error de una fuente con «Reintentar», sin esconder la otra fuente. */
+function sourceErrorCard(rival, src, error) {
+  const title = `${SOURCE_NAME[src]} no respondió`;
+  const detail = error.message && !error.message.startsWith(SOURCE_NAME[src]) ? error.message : "";
+  return h("div", { class: "ad" }, h("div", { class: "ad-body" },
+    h("div", { class: `notice ${error.kind === "bloqueo" ? "block" : "error"}`, role: "alert" },
+      h("strong", {}, title),
+      detail,
+      h("button", { type: "button", class: "secondary small", onclick: () => retryRival(rival, src) }, icon("arrow-clockwise"), "Reintentar"))));
+}
+
 function rivalSection(rival, filter) {
   const cards = [];
   for (const src of ["meta", "google"]) {
     if (filter !== "all" && filter !== src) continue;
     const r = rival[src];
     if (!r) cards.push(h("div", { class: "ad ad-skel", "aria-hidden": "true" }, h("div", { class: "skel tall" })));
+    else if (r.error) cards.push(sourceErrorCard(rival, src, r.error));
     else if (r.data) r.data.ads.forEach((ad, i) => cards.push(adCard(ad, i)));
   }
   const state = rivalState(rival);
