@@ -76,5 +76,4 @@ class GoogleQueue:
                 "done": self._done,
                 "gap_seconds": self.gap,
                 "blocked_at": self._blocked_at,
-                "blocked_detail": self._blocked_detail,
             }

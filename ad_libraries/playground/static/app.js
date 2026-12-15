@@ -58,7 +58,7 @@ async function api(path, params) {
   if (!res.ok) {
     const err = new Error(body.error || `HTTP ${res.status}`);
     err.kind = body.kind || "error";
-    err.detail = body.detail || "";
+    err.suggestions = body.suggestions || [];
     throw err;
   }
   return body;
@@ -153,10 +153,20 @@ async function select(src, adv, refresh = false) {
 function notice(err, retry) {
   const blocked = err.kind === "bloqueo";
   return h("div", { class: `notice ${blocked ? "block" : "error"}`, role: "alert" },
-    h("strong", {}, blocked ? "La fuente bloqueó los pedidos" : "La fuente falló"),
+    h("strong", {}, blocked ? "Pedidos frenados por un rato" : "No se pudo completar"),
     err.message,
-    err.detail ? h("details", {}, h("summary", {}, "Detalle"), h("pre", {}, err.detail)) : null,
     retry ? h("button", { type: "button", class: "secondary small", onclick: retry }, icon("arrow-clockwise"), "Reintentar") : null,
+  );
+}
+
+/** Lo escrito no lleva a un sitio confirmado: sin «Reintentar», con los dominios para elegir a un clic. */
+function inputNotice(err) {
+  const use = (domain) => { $("#brand").value = domain; runBrand(domain, brandState.country); };
+  return h("div", { class: "notice error", role: "alert" },
+    h("strong", {}, "Revisá la marca"),
+    err.message,
+    err.suggestions.length ? h("p", { class: "brand-alts" },
+      ...err.suggestions.map((d) => h("button", { type: "button", class: "secondary small", onclick: () => use(d) }, `Ver ${d}`))) : null,
   );
 }
 
@@ -413,7 +423,6 @@ async function pollQueue() {
     if (q.blocked_at) {
       text = `bloqueada desde las ${tf.format(new Date(q.blocked_at * 1000))}`;
       mode = "blocked";
-      el.title = q.blocked_detail;
     }
     el.dataset.state = mode;
     $("#queue-text").textContent = text;
@@ -436,26 +445,39 @@ function setGap(seconds) {
 
 /* ---------- Mi marca ---------- */
 
-const brandState = { run: 0, domain: "", country: "AR", info: null, rivals: [], filter: "all" };
+const brandState = { run: 0, domain: "", country: "AR", info: null, rivals: [], filter: "all", typed: "" };
+
+/** Dominio o nombre: sin https://, www., ruta ni espacios de más. */
+function cleanBrand(text) {
+  const q = text.trim().replace(/\s+/g, " ");
+  if (!q.includes(".") || q.includes(" ")) return q;
+  return q.toLowerCase().replace(/^[a-z]+:\/\//, "").replace(/^www\./, "").replace(/[/?#].*$/, "");
+}
 
 /** `refresh`: "ads" vuelve a pedir los anuncios; "all", también los competidores (cuesta créditos de Firecrawl). */
 async function runBrand(domain, country, refresh = "") {
   const run = ++brandState.run;
-  Object.assign(brandState, { domain: domain.trim().replace(/^https?:\/\//, "").replace(/^www\./, "").replace(/\/.*$/, ""), country, info: null, rivals: [] });
-  history.replaceState(null, "", `#${new URLSearchParams({ marca: brandState.domain, c: country })}`);
+  const typed = cleanBrand(domain);
+  Object.assign(brandState, { domain: typed, typed, country, info: null, rivals: [], sites: [], changing: false });
+  history.replaceState(null, "", `#${new URLSearchParams({ marca: typed, c: country })}`);
   $("#rivals").replaceChildren();
   $("#no-ads").hidden = true;
   $("#brand-toolbar").hidden = true;
-  brandStatus(h("span", { class: "loading" }, `Leyendo ${brandState.domain} y buscando sus competidores en la web. La primera vez tarda cerca de un minuto.`));
+  const what = typed.includes(".") ? typed : `el sitio de «${typed}»`;
+  brandStatus(h("span", { class: "loading" }, `Leyendo ${what} y buscando sus competidores en la web. La primera vez tarda cerca de un minuto.`));
   let info;
   try {
-    info = (await api("/api/marca", { domain: brandState.domain, refresh: refresh === "all" ? "1" : "0" })).data;
+    const body = await api("/api/marca", { q: typed, country, refresh: refresh === "all" ? "1" : "0" });
+    info = body.data;
+    brandState.sites = body.sites;
   } catch (err) {
-    if (run === brandState.run) brandStatus(notice(err, () => runBrand(domain, country, "all")));
+    if (run === brandState.run) brandStatus(err.kind === "entrada" ? inputNotice(err) : notice(err, () => runBrand(domain, country, "all")));
     return;
   }
   if (run !== brandState.run) return;
   brandState.info = info;
+  brandState.domain = info.domain || typed;
+  history.replaceState(null, "", `#${new URLSearchParams({ marca: brandState.domain, c: country })}`);
   brandState.rivals = info.competitors.map((c) => ({ ...c, meta: null, google: null, el: null }));
   if (!brandState.rivals.length) {
     brandStatus(h("span", {}, `No se encontraron competidores de ${info.name || brandState.domain}.`));
@@ -476,6 +498,22 @@ async function runBrand(domain, country, refresh = "") {
     }
   };
   await Promise.all([chain("meta"), chain("google")]);
+}
+
+/** «Usamos havanna.com.ar para «Havanna» · cambiar»: los otros candidatos, a un clic; o escribir otro dominio. */
+function resolvedLine() {
+  const [used, ...others] = brandState.sites || [];
+  if (!used) return null;
+  const toggle = h("a", { href: "#", onclick: (e) => { e.preventDefault(); brandState.changing = !brandState.changing; renderRivals(); } }, "cambiar");
+  const use = (domain) => { $("#brand").value = domain; runBrand(domain, brandState.country); };
+  const typeOwn = h("a", { href: "#", onclick: (e) => { e.preventDefault(); const el = $("#brand"); el.value = used; el.focus(); el.select(); } }, "escribir otro dominio");
+  return h("div", { class: "brand-resolved" },
+    h("p", {}, "Usamos ", h("b", {}, used), ` para «${brandState.typed}» · `, toggle),
+    brandState.changing ? h("p", { class: "brand-alts" },
+      others.length ? "También aparecieron: " : "No aparecieron otros sitios. ",
+      ...others.map((d) => h("button", { type: "button", class: "secondary small", onclick: () => use(d) }, d)),
+      others.length ? " o " : "", typeOwn, ".") : null,
+  );
 }
 
 function brandStatus(...kids) {
@@ -508,14 +546,16 @@ function renderRivals() {
     if (failedN) parts.push(`${failedN} con error`);
     return `${SOURCE_NAME[src]}: ${answered === 0 && blockedN ? "bloqueado" : parts.join(", ")}`;
   };
-  const place = info.country ? regionLabel(info.country) : "todo el mundo";
+  // Los anuncios son del país elegido, no del mercado que AdsGPT le asigna a la marca.
+  const place = brandState.country === "ALL" ? "todo el mundo" : regionLabel(brandState.country);
   const blocked = rivals.map((r) => r.google && r.google.error).find((e) => e && e.kind === "bloqueo");
   brandStatus(
     h("p", { class: "brand-line" }, h("b", {}, info.name || brandState.domain), ` · ${info.category || ""}`),
+    resolvedLine(),
     blocked ? h("div", { class: "notice block" }, h("strong", {}, "Google no responde ahora"), blocked.message,
       " Meta sigue completándose; Google se llena cuando se levante el bloqueo (Refrescar anuncios).") : null,
     h("p", { class: "brand-sub" },
-      `${rivals.length} competidores en ${place}. `,
+      `${rivals.length} competidores, anuncios activos en ${place}. `,
       finished
         ? [known ? h("b", {}, `Anuncian ${yes} de ${known} con datos. `) : h("b", {}, "Sin datos todavía. "), `${sourceLine("meta")}; ${sourceLine("google")}.`]
         : h("span", { class: "loading" },
@@ -546,7 +586,7 @@ function matchText(rival, src) {
   const r = rival[src];
   if (!r) return h("span", { class: "waiting" }, src === "google" ? "Google: en cola." : "Meta: buscando.");
   if (r.error && r.error.kind === "bloqueo") return h("span", { class: "warnc" }, `${SOURCE_NAME[src]}: bloqueado por ahora, sin dato.`);
-  if (r.error) return h("span", { class: "err", title: r.error.detail || "" }, `${SOURCE_NAME[src]}: ${r.error.message}`);
+  if (r.error) return h("span", { class: "err" }, `${SOURCE_NAME[src]}: ${r.error.message}`);
   if (r.data.shared) return h("span", {}, `${SOURCE_NAME[src]}: ${rival.domain} es de la empresa madre; Google lista sus anuncios juntos y no se pueden separar.`);
   const who = src === "meta" ? r.data.page : r.data.advertiser;
   const change = h("a", { href: "#", onclick: (e) => { e.preventDefault(); openManual(src === "meta" ? rival.name : rival.domain); } }, "cambiar");

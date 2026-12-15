@@ -12,7 +12,11 @@ import unicodedata
 from collections import Counter
 
 from google_ads_transparency_mcp.analysis import is_parent_entity
-from google_ads_transparency_mcp.scraper import AdsTransparencyError, GoogleAdsTransparency
+from google_ads_transparency_mcp.scraper import (
+    AdsTransparencyBlocked,
+    AdsTransparencyError,
+    GoogleAdsTransparency,
+)
 
 from .models import Ad, Advertiser
 from .query import kind_of_query, normalize_domain
@@ -49,9 +53,13 @@ class GoogleSource:
                 self._clients[country] = GoogleAdsTransparency(
                     **opts, proxy={"http": self._proxy, "https": self._proxy}, rotate_every=self._rotate_every
                 )
-            except AdsTransparencyError:
+            except AdsTransparencyError as exc:
                 # El proxy no conectó: esta vez directo, sin guardarlo, así el próximo pedido prueba el proxy.
-                return GoogleAdsTransparency(**opts)
+                # Si la IP directa está bloqueada no es un bloqueo del proxy: la cola no se frena 15 min.
+                try:
+                    return GoogleAdsTransparency(**opts)
+                except AdsTransparencyBlocked:
+                    raise AdsTransparencyError("El proxy no conectó y la conexión directa está bloqueada.") from exc
         return self._clients[country]
 
     def search_advertiser(self, query: str, country: str = "AR") -> list[Advertiser]:

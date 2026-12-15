@@ -237,6 +237,10 @@ button:disabled { opacity: 0.55; cursor: progress; }
 .brand-status .loading::before { content: ""; display: inline-block; width: 8px; height: 8px; border-radius: 50%; background: currentColor; margin-right: 8px; animation: pulse 1s ease-in-out infinite alternate; }
 .brand-line { margin: 0; font-size: 22px; letter-spacing: -0.02em; color: var(--ink-2); }
 .brand-line b { color: var(--ink); font-weight: 650; }
+.brand-resolved { margin: 4px 0 0; font-size: 14px; color: var(--ink-2); }
+.brand-resolved p { margin: 0; }
+.notice .brand-alts, .brand-resolved .brand-alts { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; margin-top: 8px; }
+.brand-resolved b { color: var(--ink); font-weight: 600; }
 .brand-sub { margin: 4px 0 0; color: var(--ink-2); }
 .brand-sub b { color: var(--ink); }
 #brand-toolbar { margin-bottom: 8px; }

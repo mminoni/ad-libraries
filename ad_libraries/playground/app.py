@@ -7,6 +7,7 @@ from __future__ import annotations
 
 import argparse
 import asyncio
+import logging
 import os
 import time
 from collections.abc import Awaitable, Callable
@@ -23,6 +24,7 @@ from starlette.responses import FileResponse, JSONResponse
 from starlette.routing import Mount, Route
 from starlette.staticfiles import StaticFiles
 
+from ..brand_site import BrandInputError, rank_sites, search_results, site_for
 from ..competitors import read_competitors
 from ..google import GoogleSource
 from ..meta import MetaSource
@@ -32,6 +34,8 @@ from .cache import DiskCache, default_cache
 from .google_queue import GoogleQueue
 
 STATIC = Path(__file__).parent / "static"
+# Las excepciones van acá (la terminal o el log de nohup), nunca a la página.
+log = logging.getLogger("ad_libraries.playground")
 
 cache = default_cache()
 # Leer los competidores cuesta créditos de Firecrawl: se guardan 30 días por dominio.
@@ -136,11 +140,27 @@ async def google_ads(request: Request) -> JSONResponse:
     )
 
 
+def find_sites(name: str, country: str, typo: bool = False) -> list[str]:
+    """Los sitios de un nombre en un país. Cada búsqueda cuesta créditos: se guardan los resultados
+    crudos, así un cambio en cómo se eligen no obliga a pagarla de nuevo."""
+    key = ["busqueda", name.lower(), country]
+    if hit := brands.get(key):
+        rows = hit[0]["rows"]
+    else:
+        rows = search_results(name, country)
+        brands.put(key, {"rows": rows})
+    return rank_sites(rows, name, country, typo)
+
+
 async def brand(request: Request) -> JSONResponse:
-    """Los competidores de la marca, leídos con el código de AdsGPT."""
-    _, refresh = args(request)
-    domain = normalize_domain(request.query_params["domain"])
-    return JSONResponse(await cached(["marca", domain], refresh, lambda: asyncio.to_thread(read_competitors, domain), brands))
+    """Los competidores de la marca, leídos con el código de AdsGPT. `q`: dominio, URL o nombre.
+
+    Un nombre se busca en el país elegido; `sites` trae el dominio usado y los otros candidatos.
+    """
+    country, refresh = args(request)
+    domain, sites = await asyncio.to_thread(site_for, request.query_params["q"], country, find_sites)
+    body = await cached(["marca", domain], refresh, lambda: asyncio.to_thread(read_competitors, domain), brands)
+    return JSONResponse({**body, "sites": sites})
 
 
 async def brand_meta(request: Request) -> JSONResponse:
@@ -185,24 +205,28 @@ async def index(request: Request) -> FileResponse:
 async def blocked(request: Request, exc: Exception) -> JSONResponse:
     if isinstance(exc, AdsTransparencyBlocked):
         msg = (
-            "Google bloqueó esta IP por exceso de pedidos (429 o /sorry). Suele durar horas; "
-            "la cola no vuelve a llamar por 15 min para no alargarlo."
+            "Google frenó los pedidos de esta conexión por exceso. Suele durar horas; "
+            "la cola espera 15 min antes de volver a probar."
         )
     else:
         msg = "Meta limitó los pedidos (rate limit). Esperá unos minutos y reintentá."
-    return JSONResponse({"error": msg, "kind": "bloqueo", "detail": str(exc)[:500]}, status_code=503)
+    log.warning("%s bloqueado: %s", request.url.path, exc)
+    return JSONResponse({"error": msg, "kind": "bloqueo"}, status_code=503)
 
 
 async def failed(request: Request, exc: Exception) -> JSONResponse:
-    """Un mensaje corto en castellano; la excepción va solo en el detalle."""
+    """Un mensaje corto en castellano; la excepción va solo al log del servidor."""
     path = request.url.path
+    if isinstance(exc, BrandInputError):
+        return JSONResponse({"error": exc.message, "kind": "entrada", "suggestions": exc.suggestions}, status_code=422)
+    log.error("%s %s falló", path, dict(request.query_params), exc_info=exc)
     if path == "/api/marca":
-        msg = "No se pudieron leer los competidores de esa marca. Revisá el dominio o reintentá."
+        msg = "No pudimos leer el sitio de esa marca. Puede estar caído o no dejarse leer; reintentá en un rato o probá con otro dominio."
     elif "meta" in path:
         msg = "Meta no respondió bien. Reintentá en un rato."
     else:
         msg = "Google no respondió bien. Reintentá en un rato."
-    return JSONResponse({"error": msg, "kind": "error", "detail": f"{type(exc).__name__}: {exc}"[:500]}, status_code=502)
+    return JSONResponse({"error": msg, "kind": "error"}, status_code=502)
 
 
 app = Starlette(
@@ -227,6 +251,7 @@ def main() -> None:
     parser.add_argument("--port", type=int, default=8765)
     parser.add_argument("--host", default="127.0.0.1")
     opts = parser.parse_args()
+    logging.basicConfig(level=logging.INFO, format="%(asctime)s %(levelname)s %(name)s %(message)s")
     uvicorn.run(app, host=opts.host, port=opts.port, log_level="warning")
 
 
