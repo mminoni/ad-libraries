@@ -143,8 +143,18 @@ def check_site(domain: str, name: str, country: str) -> str | None:
     dominio, y en los genéricos el hreflang o el idioma con región que declare la página.
     """
     try:
-        resp = requests.get(f"https://{domain}/", headers=_UA, timeout=12)
-        final, html = _site(normalize_domain(resp.url)), resp.text[:400_000] if resp.ok else ""
+        # Sólo hacen falta el título y los meta del <head>: se corta a los 160 KB en vez de
+        # bajarse una portada entera (el nombre se resuelve en la mitad de tiempo).
+        with requests.get(f"https://{domain}/", headers=_UA, timeout=8, stream=True) as resp:
+            final, ok, enc = _site(normalize_domain(resp.url)), resp.ok, resp.encoding or "utf-8"
+            chunks: list[bytes] = []
+            size = 0
+            for chunk in resp.iter_content(65536):
+                chunks.append(chunk)
+                size += len(chunk)
+                if size >= 160_000:
+                    break
+            html = b"".join(chunks).decode(enc, errors="ignore") if ok else ""
     except requests.RequestException:
         final, html = domain, ""  # no se deja leer: solo cuenta el dominio
     stem, *rest = final.split(".")
