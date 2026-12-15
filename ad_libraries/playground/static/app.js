@@ -54,7 +54,7 @@ function freshSource() {
 
 async function api(path, params) {
   const res = await fetch(`${path}?${new URLSearchParams(params)}`);
-  const body = await res.json().catch(() => ({ error: `El servidor respondió HTTP ${res.status}.`, kind: "error" }));
+  const body = await res.json().catch(() => ({ error: "El servidor no respondió bien.", kind: "error" }));
   if (!res.ok) {
     const err = new Error(body.error || "El servidor no respondió bien.");
     err.kind = body.kind || "error";
@@ -70,7 +70,7 @@ async function* sse(path, params) {
   if (!res.ok || !res.body) {
     let body = {};
     try { body = await res.json(); } catch {}
-    const err = new Error(body.error || `El servidor respondió HTTP ${res.status}.`);
+    const err = new Error(body.error || "El servidor no respondió bien.");
     err.kind = body.kind || "error";
     err.suggestions = body.suggestions || [];
     throw err;
