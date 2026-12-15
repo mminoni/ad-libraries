@@ -84,8 +84,8 @@ Qué cambió para que sea rápido y estable:
   latido cada 6 s mantiene el túnel abierto sin frenar pedidos reales.
 - **Menos créditos de Firecrawl**: la lectura de la marca no pide el HTML crudo, el mapa del
   sitio, la captura ni la lectura de identidad visual (sólo el markdown y la ficha que hace falta
-  para buscar competidores); la búsqueda de competidores mantiene los mismos 20 resultados y
-  textos de AdsGPT.
+  para buscar competidores); la búsqueda de competidores mantiene los mismos 20 resultados y el
+  mismo prompt y esquema que AdsGPT (las descripciones de los resultados se recortan a 90 letras).
 - **Robustez**: la caché recrea sus carpetas y escribe con archivo temporal + rename; las
   llamadas de red sin timeout usan 4 s de conexión y 10 s de lectura
   (`AD_LIBRARIES_CONNECT_TIMEOUT`, `AD_LIBRARIES_HTTP_TIMEOUT`); la confirmación de sitio por
