@@ -15,11 +15,13 @@ const emit = (event: Record<string, unknown>) => {
   process.stdout.write(`@@${JSON.stringify(event)}\n`)
 }
 
-const { generateText, streamObject, Output } = await import(Bun.resolveSync('ai', `${repo}/apps/server`))
+const { generateText, streamObject, Output, gateway } = await import(Bun.resolveSync('ai', `${repo}/apps/server`))
 const { z } = await import(Bun.resolveSync('zod', `${repo}/apps/server`))
 const { settlePlace } = await import(`${repo}/packages/ai/src/services/brands/settle-place`)
 const { brandKeysOf } = await import(`${repo}/packages/domain/src/modules/brands/utils/brand-keys-of`)
 const { model } = await import(`${repo}/packages/ai/src/agents/assistant/models`)
+// Para leer la ficha de la marca alcanza un modelo chico y rápido; los competidores los elige el de AdsGPT.
+const fastModel = gateway('openai/gpt-4.1-mini')
 const { firecrawl } = await import(`${repo}/packages/libs/src/firecrawl/firecrawl`)
 
 const { domain, page } = brandKeysOf(url)
@@ -37,12 +39,12 @@ const placeSchema = z.union([
 
 /** Lo que el playground necesita para buscar los competidores de la marca. */
 const contentSchema = z.object({
-  name: nullable(z.string()),
   category: z.string(),
   offer: z.enum(['app', 'brand', 'content', 'product', 'service', 'store']),
   ownBrandOnly: z.boolean(),
-  summary: z.string(),
-  place: placeSchema
+  place: placeSchema,
+  name: nullable(z.string()),
+  summary: z.string()
 })
 
 const CONTENT_PROMPT = [
@@ -65,7 +67,7 @@ const COMPETITORS_LIMIT = 8
 const urlSchema = z.string().nullable()
 
 const competitorsSchema = z.object({
-  competitors: z.array(z.object({ name: z.string(), reason: z.string(), url: urlSchema }))
+  competitors: z.array(z.object({ url: urlSchema, name: z.string(), reason: z.string() }))
 })
 
 const sitesSchema = z.object({
@@ -95,7 +97,7 @@ interface Result {
 
 const resultsText = (results: Result[]) =>
   results
-    .map(({ description, title, url }) => `- ${url}\n  ${title ?? ''}\n  ${description ?? ''}`)
+    .map(({ description, title, url }) => `- ${url}\n  ${title ?? ''}\n  ${(description ?? '').slice(0, 90)}`)
     .join('\n')
 
 const OWN_PRODUCTS = new Set(['brand', 'product'])
@@ -154,13 +156,47 @@ async function main() {
   const description = metaText(metadata.ogDescription) || metaText(metadata.description)
   emit({ stage: 'sitio', seconds: elapsed(), chars: markdown.length })
 
+  const validPlace = (p: unknown): boolean => {
+    if (!p || typeof p !== 'object') return false
+    const place = p as { market?: string; country?: unknown; area?: unknown }
+    if (place.market === 'global') return true
+    if (typeof place.country !== 'string' || !/^[A-Z]{2}$/.test(place.country)) return false
+    if (place.market === 'national') return true
+    return place.market === 'local' && typeof place.area === 'string' && place.area.trim().length > 0
+  }
+  const queryOf = (category: string, offer: string, ownBrandOnly: boolean, place: any) => {
+    const country = 'country' in place ? (place.country as string | undefined) : undefined
+    const area = 'area' in place ? (place.area as string | undefined) : undefined
+    const placeName =
+      place.market === 'local'
+        ? area
+        : country
+          ? (new Intl.DisplayNames(['en'], { type: 'region' }).of(country) ?? undefined)
+          : undefined
+    const ownProducts = OWN_PRODUCTS.has(offer) || (offer === 'store' && ownBrandOnly)
+    return { line: ownProducts ? `${category} brands` : category, placeName, country }
+  }
+
+  let credits = 0
+  const search = async (query: string, limit: number, country?: string): Promise<Result[]> => {
+    const response = await firecrawl().search(query, {
+      ...(country ? { country } : {}),
+      limit
+    })
+    const web = ((response as { web?: unknown[] }).web ?? []).filter(
+      (result): result is Result => typeof result === 'object' && result !== null && 'url' in result
+    )
+    credits += Math.ceil(web.length / 10) * 2
+    return web
+  }
+
   const { output: content } = await generateText({
-    model,
+    model: fastModel,
     output: Output.object({ schema: contentSchema }),
     prompt: [
       CONTENT_PROMPT,
       `## Page\n${url}\nTitle: ${title}\nDescription: ${description}`,
-      `## Content\n${markdown.slice(0, 6000)}`
+      `## Content\n${markdown.slice(0, 5000)}`
     ].join('\n\n')
   })
 
@@ -183,30 +219,17 @@ async function main() {
   }
   emit({ stage: 'marca', brand, seconds: elapsed() })
 
-  // Búsqueda de la línea de la marca y GPT: los competidores, en streaming desde que aparece el primero.
-  let credits = 0
-  const search = async (query: string, limit: number): Promise<Result[]> => {
-    const response = await firecrawl().search(query, {
-      ...(country ? { country } : {}),
-      limit
-    })
-    const web = ((response as { web?: unknown[] }).web ?? []).filter(
-      (result): result is Result => typeof result === 'object' && result !== null && 'url' in result
-    )
-    credits += Math.ceil(web.length / 10) * 2
-    return web
-  }
+  const searchQuery = queryOf(content.category, content.offer, content.ownBrandOnly, content.place)
+  const results = await search([searchQuery.line, searchQuery.placeName].filter(Boolean).join(' '), RESULTS_LIMIT, searchQuery.country)
+  emit({ stage: 'busqueda', seconds: elapsed(), results: results.length })
 
+  const ownProducts = OWN_PRODUCTS.has(content.offer) || (content.offer === 'store' && content.ownBrandOnly)
   const placeName =
     market === 'local'
       ? area
       : country
         ? (new Intl.DisplayNames(['en'], { type: 'region' }).of(country) ?? undefined)
         : undefined
-  const ownProducts = OWN_PRODUCTS.has(content.offer) || (content.offer === 'store' && content.ownBrandOnly)
-  const line = ownProducts ? `${content.category} brands` : content.category
-  const results = await search([line, placeName].filter(Boolean).join(' '), RESULTS_LIMIT)
-  emit({ stage: 'busqueda', seconds: elapsed(), results: results.length })
 
   const prompt = [
     COMPETITORS_PROMPT,
@@ -224,9 +247,10 @@ async function main() {
           typeof c?.name === 'string' &&
           c.name.trim() &&
           typeof c?.url === 'string' &&
-          results.some((r) => r.url === c.url)
+          results.some((r) => r.url === c.url) &&
+          typeof c?.reason === 'string'
       )
-      .map((c) => ({ name: c.name as string, reason: c.reason ?? '', url: c.url as string }))
+      .map((c) => ({ name: c.name as string, reason: '', url: c.url as string }))
     const signature = ready.map((c) => `${c.name}|${c.url}`).join('\n')
     if (ready.length && signature !== shown) {
       shown = signature

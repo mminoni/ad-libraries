@@ -469,7 +469,8 @@ async function pollQueue() {
     if (q.gap_seconds !== gap) setGap(q.gap_seconds);
     let text = `libre, ${nf.format(q.done)} pedidos hechos`;
     let mode = "idle";
-    if (q.running) {
+    const visible = q.running && !/^(Latido|Precalentar)/.test(q.running.label);
+    if (visible) {
       const secs = Math.round(Date.now() / 1000 - q.running.started_at);
       text = `${q.running.label} (${secs} s)`;
       if (q.waiting.length) text += `, ${q.waiting.length} en espera`;
@@ -517,10 +518,15 @@ function mergeRivals(list, final = false) {
   const prev = new Map(brandState.rivals.map((r) => [r.domain, r]));
   const next = [];
   for (const c of list) {
+    // Se reutiliza el mismo objeto: los pedidos en curso de Meta y Google escriben en él.
     const old = prev.get(c.domain);
-    next.push(old
-      ? { ...old, name: c.name || old.name, reason: c.reason || old.reason }
-      : { ...c, meta: null, google: null, loading: false });
+    if (old) {
+      old.name = c.name || old.name;
+      old.reason = c.reason || old.reason;
+      next.push(old);
+    } else {
+      next.push({ ...c, meta: null, google: null, loading: false });
+    }
     prev.delete(c.domain);
   }
   if (!final) for (const old of prev.values()) next.push(old);

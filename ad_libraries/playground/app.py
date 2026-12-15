@@ -72,6 +72,8 @@ GOOGLE_INTERVAL = float(os.environ.get("AD_LIBRARIES_GOOGLE_INTERVAL", "0"))
 GOOGLE_WORKERS = int(os.environ.get("AD_LIBRARIES_GOOGLE_WORKERS", "1"))
 GOOGLE_ATTEMPTS = int(os.environ.get("AD_LIBRARIES_GOOGLE_ATTEMPTS", "3"))
 GOOGLE_MAX_RETRIES = int(os.environ.get("AD_LIBRARIES_GOOGLE_MAX_RETRIES", "2"))
+# Cada cuántos segundos se late la conexión del proxy (si el túnel queda ocioso, se cae).
+GOOGLE_KEEPALIVE = float(os.environ.get("AD_LIBRARIES_GOOGLE_KEEPALIVE", "8"))
 google_queue = GoogleQueue(
     gap=0.0 if PROXY else GOOGLE_INTERVAL,
     workers=GOOGLE_WORKERS,
@@ -346,6 +348,8 @@ async def run_brand(domain: str, country: str, key: str) -> None:
                 continue
             ev = value
             stage = ev.get("stage")
+            if stage in ("sitio", "marca", "busqueda", "parcial", "elegidos", "final"):
+                log.info("Marca %s: %s en %.2f s", domain, stage, time.monotonic() - started)
             if stage == "marca":
                 brand_ev = ev.get("brand") or {}
                 publish(job, {
@@ -574,9 +578,24 @@ async def precalentar() -> None:
             log.warning("No se pudo precalentar Google (%s): %s", country, exc)
 
 
+async def mantener_google() -> None:
+    """Late la conexión del proxy cada pocos segundos para que no se caiga por ociosa."""
+    if not PROXY or GOOGLE_KEEPALIVE <= 0:
+        return
+    while True:
+        await asyncio.sleep(GOOGLE_KEEPALIVE)
+        if google_queue.state()["done"] < 1:
+            continue  # todavía no hay sesión que mantener
+        try:
+            await google_queue.run("Latido Google", lambda: google_source().keep_alive())
+        except Exception as exc:
+            log.debug("Latido Google falló: %s", exc)
+
+
 @asynccontextmanager
 async def vida(app: Starlette):
     asyncio.create_task(precalentar())
+    asyncio.create_task(mantener_google())
     yield
 
 
