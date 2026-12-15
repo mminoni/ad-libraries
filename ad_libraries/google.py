@@ -25,7 +25,7 @@ def _plain(text: str) -> str:
 class GoogleSource:
     platform = "google"
 
-    def __init__(self, min_interval: float = 3.0, max_retries: int = 5, proxy: str = "", rotate_every: int = 5):
+    def __init__(self, min_interval: float = 3.0, max_retries: int = 5, proxy: str = "", rotate_every: int = 10):
         self._min_interval = min_interval
         # 1 = cortar en el primer bloqueo en vez de reintentar contra él (insistir alarga el castigo).
         self._max_retries = max_retries

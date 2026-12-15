@@ -41,7 +41,7 @@ brands = DiskCache(cache.root / "marcas", 30 * 86400)
 GOOGLE_INTERVAL = float(os.environ.get("AD_LIBRARIES_GOOGLE_INTERVAL", "10"))
 google_queue = GoogleQueue(gap=GOOGLE_INTERVAL)
 # Con ~/.config/ad-libraries/proxy (chmod 600; hoy Netsocks con salida US) Google va por ahí,
-# con una sesión nueva cada 5 pedidos y ante cada 429; sin el archivo, o si no conecta, directo.
+# con una sesión nueva cada 10 pedidos y ante cada 429; sin el archivo, o si no conecta, directo.
 PROXY_FILE = Path("~/.config/ad-libraries/proxy").expanduser()
 google = GoogleSource(
     min_interval=GOOGLE_INTERVAL,
