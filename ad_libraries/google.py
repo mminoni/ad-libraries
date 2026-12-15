@@ -9,7 +9,9 @@ GOOGLE_ADS_TRANSPARENCY_PROXY o el archivo ~/.config/google-ads-transparency/res
 from __future__ import annotations
 
 import unicodedata
+from collections import Counter
 
+from google_ads_transparency_mcp.analysis import is_parent_entity
 from google_ads_transparency_mcp.scraper import GoogleAdsTransparency
 
 from .models import Ad, Advertiser
@@ -23,13 +25,17 @@ def _plain(text: str) -> str:
 class GoogleSource:
     platform = "google"
 
-    def __init__(self, min_interval: float = 3.0):
+    def __init__(self, min_interval: float = 3.0, max_retries: int = 5):
         self._min_interval = min_interval
+        # 1 = cortar en el primer bloqueo en vez de reintentar contra él (insistir alarga el castigo).
+        self._max_retries = max_retries
         self._clients: dict[str, GoogleAdsTransparency] = {}
 
     def _client(self, country: str) -> GoogleAdsTransparency:
         if country not in self._clients:
-            self._clients[country] = GoogleAdsTransparency(region=country, min_interval=self._min_interval)
+            self._clients[country] = GoogleAdsTransparency(
+                region=country, min_interval=self._min_interval, max_retries=self._max_retries
+            )
         return self._clients[country]
 
     def search_advertiser(self, query: str, country: str = "AR") -> list[Advertiser]:
@@ -69,6 +75,46 @@ class GoogleSource:
                 return self.search_advertiser(domains[0], country)
         return found
 
+    def ads_by_domain(self, domain: str, name: str = "", country: str = "AR", limit: int = 8) -> tuple[Advertiser | None, list[Ad]]:
+        """Anunciante de un dominio y sus anuncios activos, con una sola llamada al Transparency Center.
+
+        La búsqueda por dominio trae los creativos que llevan a ese sitio, de quien sea; el
+        anunciante es el que más tiene, primero los que comparten nombre con el dominio. El texto y
+        los medios salen de la vista previa de cada creativo (otro host, sin límite por IP).
+        """
+        domain = normalize_domain(domain)
+        g = self._client(country)
+        rows = g.search_creatives(domain=domain, count=100)
+        if not rows:
+            return None, []
+        counts = Counter(r["advertiser_id"] for r in rows)
+        names = {r["advertiser_id"]: r["advertiser_name"] for r in rows}
+        best = min(counts, key=lambda a: (is_parent_entity(domain, names[a], name), -counts[a]))
+        adv = Advertiser(self.platform, best, names[best], counts[best], note=f"sus anuncios llevan a {domain}")
+        ads = []
+        for r in [r for r in rows if r["advertiser_id"] == best and r["active"]][:limit]:
+            fmt, content = g.preview_content(r["preview"], r["format"])
+            ads.append(
+                Ad(
+                    platform=self.platform,
+                    advertiser=adv.name,
+                    advertiser_id=best,
+                    ad_id=r["creative_id"],
+                    text=content.get("description", ""),
+                    title=content.get("headline", ""),
+                    link=content.get("destination_url", ""),
+                    media_urls=[content[k] for k in ("image_url", "video_url") if content.get(k)],
+                    first_shown=r["first_shown"],
+                    last_shown=r["last_shown"],
+                    country=country,
+                    active=r["active"],
+                    format=fmt,
+                    library_url=f"https://adstransparency.google.com/advertiser/{best}/creative/{r['creative_id']}?region={country}",
+                    cta=content.get("button_label", ""),
+                )
+            )
+        return adv, ads
+
     def list_ads(self, advertiser: Advertiser, country: str = "AR", active_only: bool = True, limit: int = 10) -> list[Ad]:
         g = self._client(country)
         ads = []
@@ -92,6 +138,8 @@ class GoogleSource:
                     active=creative["active"],
                     format=detail["format"],
                     library_url=f"https://adstransparency.google.com/advertiser/{advertiser.id}/creative/{creative['creative_id']}?region={country}",
+                    cta=content.get("button_label", ""),
+                    regions=detail["regions"],
                 )
             )
         return ads

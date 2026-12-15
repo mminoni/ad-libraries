@@ -20,6 +20,18 @@ uv venv -p 3.12 .venv && uv pip install -p .venv -e .
 .venv/bin/ad-libraries ads apple Spotify --country FR
 ```
 
+## Playground
+
+Una página local para probar Meta y Google a mano:
+
+```sh
+.venv/bin/ad-libraries-playground   # http://127.0.0.1:8765 (otro puerto: --port)
+```
+
+- **Mi marca**: ponés el dominio de tu marca y el país. Se leen tus competidores con el código de AdsGPT (`readPage` del PR wortise/adsgpt#1470, corrido con Bun desde un checkout de AdsGPT: ver `ad_libraries/competitors.py`), y de cada uno se eligen solos la página de Meta (la que publica anuncios que llevan a su dominio; si no hay, la verificada o la de más seguidores con el nombre exacto) y el anunciante de Google (por dominio, una sola llamada). Se ven sus anuncios activos como tarjetas; los que no anuncian quedan plegados al final.
+- **Buscar a mano**: nombre o dominio, elegís la página o el anunciante y ves sus anuncios.
+- Google va por una cola: una llamada cada 10 s (`AD_LIBRARIES_GOOGLE_INTERVAL`) y corta en el primer bloqueo, que se muestra en la página. Todo queda en caché en `~/.cache/ad-libraries` (12 h; los competidores, 30 días) y cada vista tiene «Refrescar».
+
 Desde Python, cada fuente tiene la misma interfaz:
 
 ```python

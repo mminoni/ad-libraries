@@ -7,8 +7,10 @@ import unicodedata
 from collections import Counter
 from datetime import datetime
 
+from google_ads_transparency_mcp.analysis import is_parent_entity
 from meta_ads_collector import MetaAdsCollector
 from meta_ads_collector.models import Ad as MetaAd
+from meta_ads_collector.models import PageSearchResult
 
 from .models import Ad, Advertiser
 from .query import kind_of_query, normalize_domain
@@ -16,7 +18,7 @@ from .query import kind_of_query, normalize_domain
 # Anuncios del país que se miran para elegir la página correcta de un nombre o un dominio.
 SAMPLE = 30
 # Solo en la UE Meta publica el alcance de anuncios comerciales (DSA): se pide con enrich_ad.
-EU = set("AT BE BG HR CY CZ DK EE FI FR DE GR HU IE IT LV LT LU MT NL PL PT RO SK SI ES SE".split())
+EU = set(["AT", "BE", "BG", "HR", "CY", "CZ", "DK", "EE", "FI", "FR", "DE", "GR", "HU", "IE", "IT", "LV", "LT", "LU", "MT", "NL", "PL", "PT", "RO", "SK", "SI", "ES", "SE"])
 
 
 class MetaSource:
@@ -51,15 +53,50 @@ class MetaSource:
         # Páginas cuyo nombre coincide primero: la búsqueda también trae a quien menciona la marca o
         # enlaza a su sitio (un restaurante que linkea a su local en Rappi).
         want = _squash(stem)
-        # Si la muestra no trae una página con ese nombre, el typeahead la completa.
-        seen = set(counts)
-        found += [
-            Advertiser(self.platform, p.page_id, p.page_name, 0, note="typeahead; sin anuncios en la muestra")
-            for p in self._collector.search_pages(query=stem, country=country)
-            if p.page_id not in seen
-        ]
+        # Si la muestra no trae una página con ese nombre, el typeahead la completa; de él salen
+        # también la foto, los seguidores y la verificación de las páginas de la muestra.
+        pages = {p.id: p for p in self.search_pages(stem, country)}
+        for a in found:
+            if a.id in pages:
+                p = pages.pop(a.id)
+                a.picture, a.likes, a.verified, a.url = p.picture, p.likes, p.verified, p.url
+            else:
+                a.url = f"https://www.facebook.com/{a.id}"
+        for p in pages.values():
+            p.ad_count, p.note = 0, "typeahead; sin anuncios en la muestra"
+        found += pages.values()
         found.sort(key=lambda a: want not in _squash(a.name))
         return found
+
+    def page_for(self, domain: str, name: str = "", country: str = "AR") -> Advertiser | None:
+        """La página de un competidor, sin preguntar: la que publica anuncios que llevan a su dominio.
+
+        El typeahead no trae la web de cada página, así que «su web coincide con el dominio» se lee
+        en sus anuncios. Si ninguna página con ese nombre anuncia hacia el dominio, la del typeahead
+        con el nombre exacto: verificada primero, después la de más seguidores.
+        `note` dice cómo se eligió.
+        """
+        domain = normalize_domain(domain)
+        pages = self.search_advertiser(domain, country)
+        linked = [p for p in pages if p.ad_count and not is_parent_entity(domain, p.name, name)]
+        if linked:
+            best = max(linked, key=lambda p: p.ad_count or 0)
+            best.note = f"sus anuncios llevan a {domain}"
+            return best
+        # Solo nombres exactos (sin acentos ni espacios): «Luis Pardo» no es Pardo.
+        wants = {_squash(name), _squash(domain.split(".")[0])} - {""}
+        seen = {p.id for p in pages}
+        candidates = pages + [p for p in self.search_pages(name, country) if p.id not in seen] if name else pages
+        named = [p for p in candidates if _squash(p.name) in wants]
+        if not named:
+            return None
+        best = min(named, key=lambda p: (not p.verified, -(p.likes or 0)))
+        best.note = "página verificada con ese nombre" if best.verified else "página con ese nombre y más seguidores"
+        return best
+
+    def search_pages(self, query: str, country: str = "AR") -> list[Advertiser]:
+        """Páginas del typeahead de la Ad Library (`--search-pages`), en su orden, sin muestra de anuncios."""
+        return [_page(p) for p in self._collector.search_pages(query=query.strip(), country=country)]
 
     def list_ads(self, advertiser: Advertiser, country: str = "AR", active_only: bool = True, limit: int = 20) -> list[Ad]:
         ads = self._collector.collect_by_page_id(
@@ -68,6 +105,20 @@ class MetaSource:
         if country.upper() in EU:
             ads = (self._collector.enrich_ad(ad) for ad in ads)
         return [_to_ad(ad, country) for ad in ads]
+
+
+def _page(p: PageSearchResult) -> Advertiser:
+    return Advertiser(
+        "meta",
+        p.page_id,
+        p.page_name,
+        note=p.category or "",
+        picture=p.page_logo_url or "",
+        likes=p.page_like_count,
+        # El typeahead manda BLUE_VERIFIED / NOT_VERIFIED aunque el modelo diga bool.
+        verified=p.page_verified == "BLUE_VERIFIED",
+        url=f"https://www.facebook.com/{p.page_alias or p.page_id}",
+    )
 
 
 def _to_ad(ad: MetaAd, country: str) -> Ad:
@@ -97,6 +148,7 @@ def _to_ad(ad: MetaAd, country: str) -> Ad:
         active=ad.is_active,
         format=ad.display_format or "",
         library_url=f"https://www.facebook.com/ads/library/?id={ad.id}",
+        cta=(first.cta_text or "") if first else "",
     )
 
 

@@ -1,0 +1,215 @@
+"""Playground local para probar a mano las bibliotecas de Meta y Google.
+
+Arranque: `.venv/bin/ad-libraries-playground` (http://127.0.0.1:8765; otro puerto con --port).
+"""
+
+from __future__ import annotations
+
+import argparse
+import asyncio
+import os
+import time
+from collections.abc import Awaitable, Callable
+from concurrent.futures import ThreadPoolExecutor
+from pathlib import Path
+from typing import Any
+
+import uvicorn
+from google_ads_transparency_mcp.scraper import AdsTransparencyBlocked
+from meta_ads_collector.exceptions import RateLimitError
+from starlette.applications import Starlette
+from starlette.requests import Request
+from starlette.responses import FileResponse, JSONResponse
+from starlette.routing import Mount, Route
+from starlette.staticfiles import StaticFiles
+
+from ..competitors import read_competitors
+from ..google import GoogleSource
+from ..meta import MetaSource
+from ..models import Advertiser
+from ..query import normalize_domain
+from .cache import DiskCache, default_cache
+from .google_queue import GoogleQueue
+
+STATIC = Path(__file__).parent / "static"
+
+cache = default_cache()
+# Leer los competidores cuesta créditos de Firecrawl: se guardan 30 días por dominio.
+brands = DiskCache(cache.root / "marcas", 30 * 86400)
+# Segundos entre llamadas a Google. Con 3 s la IP de la Mac quedó bloqueada el 15/12 tras ~40
+# llamadas; 10 s por defecto, y ante el primer 429 se corta (max_retries=1) en vez de insistir.
+GOOGLE_INTERVAL = float(os.environ.get("AD_LIBRARIES_GOOGLE_INTERVAL", "10"))
+google_queue = GoogleQueue(gap=GOOGLE_INTERVAL)
+google = GoogleSource(min_interval=GOOGLE_INTERVAL, max_retries=1)
+meta = MetaSource()
+# La sesión de Meta no es segura entre hilos: un pedido a la vez.
+meta_pool = ThreadPoolExecutor(1, thread_name_prefix="meta")
+inflight: dict[str, asyncio.Future[Any]] = {}
+
+
+async def cached(
+    key: list[str], refresh: bool, compute: Callable[[], Awaitable[Any]], store: DiskCache = cache
+) -> dict[str, Any]:
+    """Respuesta guardada si está vigente; si no, la calcula una sola vez aunque la pidan varios a la vez."""
+    if not refresh and (hit := store.get(key)):
+        return {"data": hit[0], "cached_at": hit[1], "from_cache": True, "seconds": 0}
+    name = "|".join(key)
+    task = inflight.get(name)
+    if task is None:
+        task = inflight[name] = asyncio.ensure_future(_compute(key, compute, store))
+        task.add_done_callback(lambda _: inflight.pop(name, None))
+    # shield: si el navegador corta, el pedido compartido sigue y queda en caché.
+    return await asyncio.shield(task)
+
+
+async def _compute(key: list[str], compute: Callable[[], Awaitable[Any]], store: DiskCache) -> dict[str, Any]:
+    started = time.monotonic()
+    data = await compute()
+    return {"data": data, "cached_at": store.put(key, data), "from_cache": False, "seconds": round(time.monotonic() - started, 1)}
+
+
+def on_meta(fn: Callable[[], Any]) -> Awaitable[Any]:
+    return asyncio.wrap_future(meta_pool.submit(fn))
+
+
+def google_country(country: str) -> str:
+    return "anywhere" if country == "ALL" else country
+
+
+def args(request: Request) -> tuple[str, bool]:
+    q = request.query_params
+    return q.get("country", "AR").upper(), q.get("refresh") == "1"
+
+
+async def meta_pages(request: Request) -> JSONResponse:
+    country, refresh = args(request)
+    q, by = request.query_params["q"].strip(), request.query_params.get("by", "nombre")
+    if by == "dominio":
+        fn = lambda: [a.to_dict() for a in meta.search_advertiser(normalize_domain(q), country)]
+    else:
+        fn = lambda: [a.to_dict() for a in meta.search_pages(q, country)]
+    return JSONResponse(await cached(["meta-pages", by, q.lower(), country], refresh, lambda: on_meta(fn)))
+
+
+async def meta_ads(request: Request) -> JSONResponse:
+    country, refresh = args(request)
+    page_id, active = request.query_params["id"], request.query_params.get("active", "1") == "1"
+    limit = int(request.query_params.get("limit", "30"))
+    page = Advertiser("meta", page_id)
+    fn = lambda: [a.to_dict() for a in meta.list_ads(page, country, active_only=active, limit=limit)]
+    return JSONResponse(await cached(["meta-ads", page_id, country, str(active), str(limit)], refresh, lambda: on_meta(fn)))
+
+
+async def google_advertisers(request: Request) -> JSONResponse:
+    country, refresh = args(request)
+    q = request.query_params["q"].strip()
+    fn = lambda: [a.to_dict() for a in google.search_advertiser(q, google_country(country))]
+    return JSONResponse(
+        await cached(
+            ["google-advertisers", q.lower(), country],
+            refresh,
+            lambda: google_queue.run(f"Buscar «{q}»", fn),
+        )
+    )
+
+
+async def google_ads(request: Request) -> JSONResponse:
+    country, refresh = args(request)
+    adv_id, active = request.query_params["id"], request.query_params.get("active", "1") == "1"
+    limit = int(request.query_params.get("limit", "8"))
+    name = request.query_params.get("name", adv_id)
+    adv = Advertiser("google", adv_id, name)
+    fn = lambda: [a.to_dict() for a in google.list_ads(adv, google_country(country), active_only=active, limit=limit)]
+    return JSONResponse(
+        await cached(
+            ["google-ads", adv_id, country, str(active), str(limit)],
+            refresh,
+            lambda: google_queue.run(f"{limit} anuncios de {name}", fn),
+        )
+    )
+
+
+async def brand(request: Request) -> JSONResponse:
+    """Los competidores de la marca, leídos con el código de AdsGPT."""
+    _, refresh = args(request)
+    domain = normalize_domain(request.query_params["domain"])
+    return JSONResponse(await cached(["marca", domain], refresh, lambda: asyncio.to_thread(read_competitors, domain), brands))
+
+
+async def brand_meta(request: Request) -> JSONResponse:
+    """La página de Meta de un competidor, elegida sola, y sus anuncios activos."""
+    country, refresh = args(request)
+    domain, name = normalize_domain(request.query_params["domain"]), request.query_params.get("name", "")
+
+    def fn() -> dict[str, Any]:
+        page = meta.page_for(domain, name, country)
+        ads = meta.list_ads(page, country, active_only=True, limit=12) if page else []
+        return {"page": page.to_dict() if page else None, "ads": [a.to_dict() for a in ads]}
+
+    return JSONResponse(await cached(["competidor-meta", domain, country], refresh, lambda: on_meta(fn)))
+
+
+async def brand_google(request: Request) -> JSONResponse:
+    """El anunciante de Google de un competidor, por dominio, y sus anuncios activos: una llamada."""
+    country, refresh = args(request)
+    domain, name = normalize_domain(request.query_params["domain"]), request.query_params.get("name", "")
+
+    def fn() -> dict[str, Any]:
+        adv, ads = google.ads_by_domain(domain, name, google_country(country), limit=8)
+        return {"advertiser": adv.to_dict() if adv else None, "ads": [a.to_dict() for a in ads]}
+
+    return JSONResponse(
+        await cached(["competidor-google", domain, country], refresh, lambda: google_queue.run(f"Anuncios de {domain}", fn))
+    )
+
+
+async def queue_state(request: Request) -> JSONResponse:
+    return JSONResponse(google_queue.state())
+
+
+async def index(request: Request) -> FileResponse:
+    return FileResponse(STATIC / "index.html")
+
+
+async def blocked(request: Request, exc: Exception) -> JSONResponse:
+    if isinstance(exc, AdsTransparencyBlocked):
+        msg = (
+            "Google bloqueó esta IP por exceso de pedidos (429 o /sorry). Suele durar horas; "
+            "la cola no vuelve a llamar por 15 min para no alargarlo."
+        )
+    else:
+        msg = "Meta limitó los pedidos (rate limit). Esperá unos minutos y reintentá."
+    return JSONResponse({"error": msg, "kind": "bloqueo", "detail": str(exc)[:500]}, status_code=503)
+
+
+async def failed(request: Request, exc: Exception) -> JSONResponse:
+    return JSONResponse({"error": f"{type(exc).__name__}: {exc}"[:500], "kind": "error"}, status_code=502)
+
+
+app = Starlette(
+    routes=[
+        Route("/", index),
+        Route("/api/meta/pages", meta_pages),
+        Route("/api/meta/ads", meta_ads),
+        Route("/api/google/advertisers", google_advertisers),
+        Route("/api/google/ads", google_ads),
+        Route("/api/marca", brand),
+        Route("/api/marca/meta", brand_meta),
+        Route("/api/marca/google", brand_google),
+        Route("/api/queue", queue_state),
+        Mount("/static", StaticFiles(directory=STATIC)),
+    ],
+    exception_handlers={AdsTransparencyBlocked: blocked, RateLimitError: blocked, Exception: failed},
+)
+
+
+def main() -> None:
+    parser = argparse.ArgumentParser(prog="ad-libraries-playground")
+    parser.add_argument("--port", type=int, default=8765)
+    parser.add_argument("--host", default="127.0.0.1")
+    opts = parser.parse_args()
+    uvicorn.run(app, host=opts.host, port=opts.port, log_level="warning")
+
+
+if __name__ == "__main__":
+    main()
