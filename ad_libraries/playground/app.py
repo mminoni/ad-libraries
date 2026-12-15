@@ -40,7 +40,14 @@ brands = DiskCache(cache.root / "marcas", 30 * 86400)
 # llamadas; 10 s por defecto, y ante el primer 429 se corta (max_retries=1) en vez de insistir.
 GOOGLE_INTERVAL = float(os.environ.get("AD_LIBRARIES_GOOGLE_INTERVAL", "10"))
 google_queue = GoogleQueue(gap=GOOGLE_INTERVAL)
-google = GoogleSource(min_interval=GOOGLE_INTERVAL, max_retries=1)
+# Con ~/.config/ad-libraries/proxy (chmod 600; hoy Netsocks con salida US) Google va por ahí,
+# con una sesión nueva cada 5 pedidos y ante cada 429; sin el archivo, o si no conecta, directo.
+PROXY_FILE = Path("~/.config/ad-libraries/proxy").expanduser()
+google = GoogleSource(
+    min_interval=GOOGLE_INTERVAL,
+    max_retries=1,
+    proxy=PROXY_FILE.read_text().strip() if PROXY_FILE.exists() else "",
+)
 meta = MetaSource()
 # La sesión de Meta no es segura entre hilos: un pedido a la vez.
 meta_pool = ThreadPoolExecutor(1, thread_name_prefix="meta")
@@ -168,7 +175,7 @@ async def brand_google(request: Request) -> JSONResponse:
 
 
 async def queue_state(request: Request) -> JSONResponse:
-    return JSONResponse(google_queue.state())
+    return JSONResponse({**google_queue.state(), "via": google.via})
 
 
 async def index(request: Request) -> FileResponse:

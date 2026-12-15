@@ -12,7 +12,7 @@ import unicodedata
 from collections import Counter
 
 from google_ads_transparency_mcp.analysis import is_parent_entity
-from google_ads_transparency_mcp.scraper import GoogleAdsTransparency
+from google_ads_transparency_mcp.scraper import AdsTransparencyError, GoogleAdsTransparency
 
 from .models import Ad, Advertiser
 from .query import kind_of_query, normalize_domain
@@ -25,17 +25,32 @@ def _plain(text: str) -> str:
 class GoogleSource:
     platform = "google"
 
-    def __init__(self, min_interval: float = 3.0, max_retries: int = 5):
+    def __init__(self, min_interval: float = 3.0, max_retries: int = 5, proxy: str = "", rotate_every: int = 5):
         self._min_interval = min_interval
         # 1 = cortar en el primer bloqueo en vez de reintentar contra él (insistir alarga el castigo).
         self._max_retries = max_retries
+        # Un proxy que cambia la IP de salida por conexión (Netsocks): sesión nueva cada
+        # `rotate_every` pedidos y ante un bloqueo. Si no conecta, se va directo.
+        self._proxy = proxy
+        self._rotate_every = rotate_every
         self._clients: dict[str, GoogleAdsTransparency] = {}
+
+    @property
+    def via(self) -> str:
+        return "proxy" if self._proxy else "directo"
 
     def _client(self, country: str) -> GoogleAdsTransparency:
         if country not in self._clients:
-            self._clients[country] = GoogleAdsTransparency(
-                region=country, min_interval=self._min_interval, max_retries=self._max_retries
-            )
+            opts = {"region": country, "min_interval": self._min_interval, "max_retries": self._max_retries}
+            client = None
+            if self._proxy:
+                try:
+                    client = GoogleAdsTransparency(
+                        **opts, proxy={"http": self._proxy, "https": self._proxy}, rotate_every=self._rotate_every
+                    )
+                except AdsTransparencyError:
+                    client = None
+            self._clients[country] = client or GoogleAdsTransparency(**opts)
         return self._clients[country]
 
     def search_advertiser(self, query: str, country: str = "AR") -> list[Advertiser]:

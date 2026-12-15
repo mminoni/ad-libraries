@@ -397,6 +397,7 @@ async function pollQueue() {
   try {
     const q = await api("/api/queue", {});
     const el = $("#queue");
+    $(".queue-label").textContent = q.via === "proxy" ? "Google por proxy" : "Cola de Google";
     if (q.gap_seconds !== gap) setGap(q.gap_seconds);
     let text = `libre, ${nf.format(q.done)} pedidos hechos`;
     let mode = "idle";
