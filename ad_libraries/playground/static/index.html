@@ -1,0 +1,172 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Bibliotecas de anuncios · playground</title>
+  <link rel="icon" href="data:,">
+  <link rel="preload" href="/static/fonts/Geist-Variable.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="https://unpkg.com/@phosphor-icons/web@2.1.1/src/regular/style.css">
+  <link rel="stylesheet" href="https://unpkg.com/@phosphor-icons/web@2.1.1/src/fill/style.css">
+  <link rel="stylesheet" href="/static/styles.css">
+  <script type="module" src="/static/app.js"></script>
+</head>
+<body>
+  <header class="bar">
+    <div class="bar-inner">
+      <a class="brand" href="#" data-view="marca"><i class="ph ph-books" aria-hidden="true"></i>Bibliotecas de anuncios</a>
+      <nav class="views" aria-label="Modo">
+        <button type="button" class="view-tab" data-view="marca" aria-pressed="true">Mi marca</button>
+        <button type="button" class="view-tab" data-view="buscar" aria-pressed="false">Buscar a mano</button>
+      </nav>
+      <div class="queue" id="queue" role="status" aria-live="polite">
+        <span class="queue-label">Cola de Google</span>
+        <span class="queue-text" id="queue-text">libre</span>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <section class="view" id="view-marca">
+      <form class="search" id="brand-form" autocomplete="off">
+        <div class="field grow">
+          <label for="brand">Tu marca</label>
+          <input id="brand" name="brand" type="search" placeholder="fravega.com o Frávega" required>
+        </div>
+        <div class="field">
+          <label for="brand-country">País</label>
+          <select id="brand-country" name="country"></select>
+        </div>
+        <button class="primary" type="submit"><i class="ph ph-binoculars" aria-hidden="true"></i>Ver competidores</button>
+        <p class="hint">Escribí el dominio o el nombre de tu marca. Se lee tu sitio y se buscan hasta 8 competidores, como en AdsGPT; después se traen sus anuncios activos de Meta y Google, sin que elijas nada.</p>
+      </form>
+
+      <div class="brand-status" id="brand-status" role="status" aria-live="polite"></div>
+      <div class="toolbar" id="brand-toolbar" hidden>
+        <div class="sources" role="group" aria-label="Fuente">
+          <button type="button" class="seg" data-brand-filter="all" aria-pressed="true">Todas <span class="count" data-brand-count="all">0</span></button>
+          <button type="button" class="seg" data-brand-filter="meta" aria-pressed="false">Meta <span class="count" data-brand-count="meta">0</span></button>
+          <button type="button" class="seg" data-brand-filter="google" aria-pressed="false">Google <span class="count" data-brand-count="google">0</span></button>
+        </div>
+        <button type="button" class="ghost small" id="brand-refresh" title="Volver a pedir los anuncios, sin caché"><i class="ph ph-arrow-clockwise" aria-hidden="true"></i>Refrescar anuncios</button>
+      </div>
+      <div class="rivals" id="rivals"></div>
+      <details class="no-ads" id="no-ads" hidden>
+        <summary></summary>
+        <ul id="no-ads-list"></ul>
+      </details>
+      <aside class="limits wide" aria-label="Límites de las fuentes">
+        <h2>Lo que no muestran</h2>
+        <ul>
+          <li>Meta fuera de la UE solo publica anuncios activos, sin gasto ni alcance.</li>
+          <li>La página de Meta es la que publica anuncios que llevan al dominio del competidor; si ninguna lo hace, la verificada o la de nombre exacto.</li>
+          <li>De Google, los anuncios de texto muestran título, descripción y URL; los de video se reproducen acá desde YouTube (si la fuente no da el video, queda el link a su biblioteca); todo queda en caché.</li>
+          <li>TikTok y Apple solo cubren Europa: no están en este playground.</li>
+        </ul>
+      </aside>
+    </section>
+
+    <section class="view" id="view-buscar" hidden>
+      <form class="search" id="search-form" autocomplete="off">
+        <div class="field grow">
+          <label for="q">Marca o dominio</label>
+          <input id="q" name="q" type="search" placeholder="Frávega, havanna.com.ar…" required>
+        </div>
+        <div class="field">
+          <label for="country">País</label>
+          <select id="country" name="country"></select>
+        </div>
+        <button class="primary" type="submit"><i class="ph ph-magnifying-glass" aria-hidden="true"></i>Buscar</button>
+        <p class="hint" id="search-hint">Un nombre busca páginas y anunciantes por nombre. Un dominio busca a quien anuncia con links a ese sitio.</p>
+      </form>
+
+      <div class="workspace" id="workspace" hidden>
+        <aside class="rail" aria-label="Anunciantes encontrados">
+          <section class="pick" id="pick-meta" data-source="meta">
+            <header class="pick-head">
+              <h2>Meta <span class="pick-sub">página</span></h2>
+              <button type="button" class="ghost small" data-refresh="meta" title="Volver a pedir, sin caché"><i class="ph ph-arrow-clockwise" aria-hidden="true"></i>Refrescar</button>
+            </header>
+            <p class="stamp" data-stamp="meta-pages"></p>
+            <div class="pick-body" data-body="meta"></div>
+            <form class="by-domain" id="meta-domain-form" hidden>
+              <label for="meta-domain">¿Nombre ambiguo? Buscá la página por dominio</label>
+              <div class="inline">
+                <input id="meta-domain" type="text" placeholder="vergahnos.com.ar" required>
+                <button class="secondary small" type="submit">Buscar</button>
+              </div>
+            </form>
+          </section>
+
+          <section class="pick" id="pick-google" data-source="google">
+            <header class="pick-head">
+              <h2>Google <span class="pick-sub">anunciante</span></h2>
+              <button type="button" class="ghost small" data-refresh="google" title="Volver a pedir, sin caché"><i class="ph ph-arrow-clockwise" aria-hidden="true"></i>Refrescar</button>
+            </header>
+            <p class="stamp" data-stamp="google-advertisers"></p>
+            <div class="pick-body" data-body="google"></div>
+            <div class="inline google-limit">
+              <label for="google-limit">Anuncios a traer</label>
+              <select id="google-limit">
+                <option value="4">4 (≈ 15 s)</option>
+                <option value="8" selected>8 (≈ 27 s)</option>
+                <option value="16">16 (≈ 51 s)</option>
+              </select>
+            </div>
+          </section>
+
+          <aside class="limits" aria-label="Límites de las fuentes">
+            <h2>Lo que no muestran</h2>
+            <ul>
+              <li>Meta fuera de la UE solo publica anuncios activos, sin gasto ni alcance.</li>
+              <li>Google registra razones sociales, no marcas: por dominio suele acertar más.</li>
+              <li>Google bloquea la IP si recibe muchos pedidos: van de a uno, espaciados, y todo queda en caché.</li>
+              <li>TikTok y Apple solo cubren Europa: no están en este playground.</li>
+            </ul>
+          </aside>
+        </aside>
+
+        <section class="results" aria-label="Anuncios">
+          <div class="toolbar">
+            <div class="sources" role="group" aria-label="Fuente">
+              <button type="button" class="seg" data-source-filter="all" aria-pressed="true">Todas <span class="count" data-count="all">0</span></button>
+              <button type="button" class="seg" data-source-filter="meta" aria-pressed="false">Meta <span class="count" data-count="meta">0</span></button>
+              <button type="button" class="seg" data-source-filter="google" aria-pressed="false">Google <span class="count" data-count="google">0</span></button>
+            </div>
+            <div class="filters">
+              <label class="check"><input type="checkbox" id="active-only" checked>Solo activos</label>
+              <label class="sr-only" for="format-filter">Formato</label>
+              <select id="format-filter"><option value="">Todos los formatos</option></select>
+              <label class="sr-only" for="date-filter">Fecha de inicio</label>
+              <select id="date-filter">
+                <option value="">Cualquier inicio</option>
+                <option value="7">Empezó hace 7 días o menos</option>
+                <option value="30">Empezó hace 30 días o menos</option>
+                <option value="90">Empezó hace 90 días o menos</option>
+              </select>
+            </div>
+          </div>
+          <div class="source-status" id="source-status"></div>
+          <div class="grid" id="grid"></div>
+          <div class="empty" id="empty">
+            <i class="ph ph-hand-pointing" aria-hidden="true"></i>
+            <p>Elegí una página de Meta o un anunciante de Google para ver sus anuncios.</p>
+          </div>
+        </section>
+      </div>
+
+      <div class="intro" id="intro">
+        <p>Probá una marca por nombre o por dominio. Meta y Google se buscan a la vez; elegís el anunciante correcto y ves sus anuncios.</p>
+        <div class="examples">
+          <span>Ejemplos</span>
+          <button type="button" class="chip" data-example="Fravega">Fravega</button>
+          <button type="button" class="chip" data-example="Havanna">Havanna</button>
+          <button type="button" class="chip" data-example="vergahnos.com.ar">vergahnos.com.ar</button>
+          <button type="button" class="chip" data-example="mercadolibre.com.ar">mercadolibre.com.ar</button>
+        </div>
+      </div>
+    </section>
+
+  </main>
+</body>
+</html>

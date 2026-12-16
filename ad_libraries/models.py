@@ -16,6 +16,11 @@ class Advertiser:
     # Lo que la fuente necesita para listar anuncios además del id (p. ej. Apple: APP o DEVELOPER).
     kind: str = ""
     note: str = ""
+    # Para elegir la página correcta (Meta): foto, seguidores, verificación y su URL.
+    picture: str = ""
+    likes: int | None = None
+    verified: bool | None = None
+    url: str = ""
 
     def to_dict(self) -> dict[str, Any]:
         return asdict(self)
@@ -39,6 +44,9 @@ class Ad:
     active: bool | None = None
     format: str = ""
     library_url: str = ""
+    cta: str = ""
+    # Google: países donde se mostró (ISO).
+    regions: list[str] = field(default_factory=list)
 
     def to_dict(self) -> dict[str, Any]:
         return asdict(self)

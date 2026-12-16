@@ -7,10 +7,13 @@ dependencies = [
     "requests>=2.31",
     "meta-ads-collector @ git+https://github.com/mminoni/MetaAdsCollector@main",
     "google-ads-transparency-mcp @ git+https://github.com/mminoni/google-ads-transparency-mcp@main",
+    "starlette>=0.40",
+    "uvicorn>=0.30",
 ]
 
 [project.scripts]
 ad-libraries = "ad_libraries.cli:main"
+ad-libraries-playground = "ad_libraries.playground.app:main"
 
 [build-system]
 requires = ["hatchling"]
