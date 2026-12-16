@@ -8,6 +8,7 @@ import threading
 import time
 import unicodedata
 from collections import Counter
+from concurrent.futures import Future, ThreadPoolExecutor
 from dataclasses import dataclass
 from datetime import datetime
 from typing import Any
@@ -37,8 +38,13 @@ SAMPLE = 30
 APP_STORES = {"play.google.com", "apps.apple.com", "itunes.apple.com", "store.steampowered.com", "store.epicgames.com"}
 # Anuncios hacia el dominio que necesita una página sin el nombre de la marca para ser la suya.
 MIN_OWN = 5
-# Una búsqueda que siempre trae anuncios activos: si viene vacía, Meta está frenando la IP.
+# Una búsqueda que siempre trae anuncios activos: si viene vacía, Meta está frenando la IP. Una sola
+# respuesta vale para todos los competidores durante CANARY_TTL.
 CANARY = ("nike", "US")
+CANARY_TTL = 60
+_canary_pool = ThreadPoolExecutor(1)
+_canary_lock = threading.Lock()
+_canary: tuple[float, Future[bool]] | None = None
 # Solo en la UE Meta publica el alcance de anuncios comerciales (DSA): se pide con enrich_ad.
 EU = set(["AT", "BE", "BG", "HR", "CY", "CZ", "DK", "EE", "FI", "FR", "DE", "GR", "HU", "IE", "IT", "LV", "LT", "LU", "MT", "NL", "PL", "PT", "RO", "SK", "SI", "ES", "SE"])
 
@@ -63,24 +69,29 @@ const one = async (p) => {
   } catch (e) { return {status: 0, body: String(e)}; }
 };
 // De a 3 a la vez, y el que Meta limita va de nuevo en la misma página después de 2 s (hasta 2 veces):
-// cada lectura de Firecrawl cuenta, y todos los a la vez hacían que Meta limitara la página.
+// cada lectura de Firecrawl cuenta, y todos los a la vez hacían que Meta limitara la página. Uno limitado
+// todavía después de eso es que Meta limita la página: los que faltan no se hacen y responden lo mismo,
+// para ir en la lectura siguiente (como el port a TypeScript, meta-graphql.ts).
 const calls = %s, out = new Array(calls.length);
-let next = 0;
+let next = 0, limited;
 await Promise.all([0, 1, 2].map(async () => {
-  while (next < calls.length) {
+  while (next < calls.length && !limited) {
     const i = next++;
-    for (let tries = 0; ; tries++) {
+    for (let tries = 0; !limited; tries++) {
       out[i] = await one(calls[i]);
-      if (tries === 2 || !out[i].body.includes('Rate limit exceeded')) break;
-      await new Promise((r) => setTimeout(r, 2000));
+      if (!out[i].body.includes('Rate limit exceeded')) break;
+      if (tries === 2) limited = out[i];
+      else await new Promise((r) => setTimeout(r, 2000));
     }
   }
 }));
-return JSON.stringify(out);
+return JSON.stringify(Array.from(out, (reply) => reply || limited));
 })()"""
-# Los pedidos de los competidores llegan desparejos (cada uno termina su ronda a su tiempo): 1 s de espera
-# junta más en cada lectura: los de una ronda de todos los competidores van en una sola página (plan
-# gratis de Firecrawl: 10 lecturas por minuto), de a 3 a la vez dentro de ella.
+# Los de una ronda de todos los competidores van en una sola página (plan gratis de Firecrawl: 10
+# lecturas por minuto), de a 3 a la vez dentro de ella. Se esperan 1 s: acá cada competidor arma su
+# cliente de meta_ads_collector (un pedido a facebook.com por los tokens) y sus pedidos llegan hasta ~1 s
+# separados. Con 200 ms, como el port a TypeScript, la primera ronda de Despegar AR fue en 5 lecturas
+# (1, 1, 1, 4 y 2 pedidos) y el límite de 8 por minuto la frenó: 87 s y 11 créditos (16/12).
 _BATCH = PageBatch(
     "https://www.facebook.com/ads/library/?active_status=active&ad_type=all&country=US&media_type=all", _RUN, "meta", 1500,
     window=1.0, max_calls=16,
@@ -261,7 +272,9 @@ class MetaSource:
             return out
         # El dominio solo si el nombre no es ya la marca del dominio («Naldo» y naldo.com.ar traen lo mismo).
         queries = [name] if stem in name_keys(name) else [name, stem]
-        typeahead = {p.id: p for q in dict.fromkeys(filter(None, queries)) for p in self.search_pages(q, country)}
+        with ThreadPoolExecutor(2) as pool:  # a la vez: por Firecrawl, en la misma lectura
+            found = list(pool.map(lambda q: self.search_pages(q, country), dict.fromkeys(filter(None, queries))))
+        typeahead = {p.id: p for pages in found for p in pages}
         # Sin el país, «Argentina Virtual» queda en «virtual», un pedazo de la marca: no la nombra.
         full = {k for k in name_keys(name) if k == stem or k not in stem}
         exact = [p for p in typeahead.values() if name_keys(p.name) & (full | {stem})]
@@ -309,15 +322,18 @@ class MetaSource:
 
     def product_pages(self, products: list[str], country: str = "AR") -> list[Advertiser]:
         """Páginas verificadas con el nombre exacto de un producto del competidor («Fortnite» de Epic Games)."""
-        out = []
-        for product in products:
+        def page_of(product: str) -> Advertiser | None:
             for p in self.search_pages(product, country):
                 # «Candy Crush Saga» es Candy Crush: el nombre del producto, quizás con algo más.
                 if p.verified and any(k.startswith(product_key) for k in name_keys(p.name) for product_key in name_keys(product)):
                     p.note = f"página verificada de su producto {product}"
-                    out.append(p)
-                    break
-        return out
+                    return p
+            return None
+
+        if not products:
+            return []
+        with ThreadPoolExecutor(len(products)) as pool:  # a la vez: por Firecrawl, en la misma lectura
+            return [p for p in pool.map(page_of, products) if p]
 
     @staticmethod
     def third_party(page: Advertiser, ads: list[Ad], domain: str, name: str) -> bool:
@@ -343,11 +359,22 @@ class MetaSource:
             raise RateLimitError(f"Meta por Firecrawl: {response.get('error')}")
         return [MetaAd.from_graphql_response(ad) for ad in response.get("ads", [])]
 
+    def _answers(self) -> Future[bool]:
+        """¿Meta responde la búsqueda de control? Empieza con el primer listado que pide una página, así va
+        en la misma lectura (una ronda menos que pedirla al final); una respuesta sirve CANARY_TTL."""
+        global _canary
+        query, where = CANARY
+        with _canary_lock:
+            last = _canary[1] if _canary else None
+            # Una respuesta vacía o fallida no se reusa: el reintento pregunta de nuevo.
+            if not last or time.monotonic() - _canary[0] > CANARY_TTL or (last.done() and (last.exception() or not last.result())):
+                _canary = (time.monotonic(), _canary_pool.submit(lambda: bool(self._search(query=query, country=where, limit=1))))
+            return _canary[1]
+
     def check_alive(self) -> None:
         """Meta frenada devuelve listas vacías sin error: una búsqueda que siempre trae anuncios lo confirma."""
-        query, where = CANARY
-        if not self._search(query=query, country=where, limit=1):
-            raise SourceError(f"Meta devolvió vacía también la búsqueda de control «{query}» en {where}")
+        if not self._answers().result(timeout=300):
+            raise SourceError(f"Meta devolvió vacía también la búsqueda de control «{CANARY[0]}» en {CANARY[1]}")
 
     def search_pages(self, query: str, country: str = "AR") -> list[Advertiser]:
         """Páginas del typeahead de la Ad Library (`--search-pages`), en su orden, sin muestra de anuncios."""
@@ -360,6 +387,7 @@ class MetaSource:
         if len(sampled) * 2 >= limit:
             ads = sampled
         elif self._sample != SAMPLE and active_only:  # por Firecrawl, una sola página de resultados
+            self._answers()  # el control, en la misma lectura que este listado, que puede venir vacío
             ads = self._search(country=country, search_type=SEARCH_PAGE, page_ids=[advertiser.id])
         else:
             ads = self._collector.collect_by_page_id(
