@@ -14,6 +14,8 @@ from typing import Any
 
 from google_ads_transparency_mcp.analysis import destination_host
 from meta_ads_collector import MetaAdsCollector
+from meta_ads_collector.constants import SEARCH_KEYWORD, SEARCH_PAGE
+from meta_ads_collector.exceptions import RateLimitError
 from meta_ads_collector.models import Ad as MetaAd
 from meta_ads_collector.models import PageSearchResult
 
@@ -62,7 +64,11 @@ const out = await Promise.all(%s.map(async (p) => {
 }));
 return JSON.stringify(out);
 })()"""
-_BATCH = PageBatch("https://www.facebook.com/ads/library/?active_status=active&ad_type=all&country=US&media_type=all", _RUN, 1500)
+# Los pedidos de los competidores llegan desparejos (cada uno termina su ronda a su tiempo): 1 s de espera
+# junta más en cada lectura.
+_BATCH = PageBatch("https://www.facebook.com/ads/library/?active_status=active&ad_type=all&country=US&media_type=all", _RUN, 1500, window=1.0)
+# Lecturas por pedido limitado antes de dejar que la librería lo trate como límite.
+FIRECRAWL_TRIES = 4
 
 
 @dataclass
@@ -97,7 +103,8 @@ class MetaSource:
     def __init__(self, proxy: str | None = None, firecrawl: bool = False):
         """Con `firecrawl`, cada pedido al GraphQL sale de la página que abre Firecrawl, junto con los
         de los otros competidores; sin pausas entre páginas (no es nuestra IP)."""
-        # Por Firecrawl, la muestra es una sola página de resultados (10): cada página más es otra lectura.
+        # Meta da 10 anuncios por pedido; el siguiente lleva un cursor de la misma sesión, y por Firecrawl
+        # cada lectura es otra sesión (Meta lo rechaza como «Rate limit exceeded»): por Firecrawl, 10.
         self._sample = 10 if firecrawl else SAMPLE
         self._sample_ads: dict[tuple[str, str], list[MetaAd]] = {}
         if not firecrawl:
@@ -120,10 +127,16 @@ class MetaSource:
 
         def request(payload: dict[str, str], headers: dict[str, str]) -> Any:
             try:
-                res = _BATCH.call(payload)
+                # Meta limita a veces una página de Firecrawl («Rate limit exceeded»): el pedido va de
+                # nuevo, ya, en la lectura siguiente (otra página, otra IP), sin la espera de la librería.
+                for _ in range(FIRECRAWL_TRIES):
+                    res = _BATCH.call(payload)
+                    if "Rate limit exceeded" not in res["body"]:
+                        break
                 return _Reply(res["status"], res["body"])
             except SourceError:
-                # Firecrawl no está (sin créditos, caído): directo desde acá, con un token propio.
+                # Firecrawl no está (sin créditos, caído): directo desde acá, con pausa y un token propio.
+                _pace_direct()
                 client.initialize()
                 payload |= {"lsd": client._tokens.get("lsd", ""), "jazoest": client._calculate_jazoest(client._tokens.get("lsd", ""))}
                 headers["x-fb-lsd"] = payload["lsd"]
@@ -195,8 +208,7 @@ class MetaSource:
         """
         domain = normalize_domain(domain)
         stem = stem_of(domain)
-        sample = list(self._collector.search(
-            query=domain, country=country, status="ACTIVE", max_results=self._sample, page_size=self._sample))
+        sample = self._search(query=domain, country=country)
         self._sample_ads = {}
         linked, store, names, info = Counter(), Counter(), {}, {}
         for ad in sample:
@@ -300,10 +312,23 @@ class MetaSource:
             and sum(_on_domain(u, normalize_domain(domain)) for u in links) * 2 < len(links)
         )
 
+    def _search(self, country: str, query: str = "", limit: int = SAMPLE, search_type: str = SEARCH_KEYWORD, **kwargs: Any) -> list[MetaAd]:
+        """Anuncios activos de una búsqueda. Directo, la muestra entera (las páginas que hagan falta); por
+        Firecrawl, solo la primera página de resultados, en un pedido: la siguiente llevaría un cursor de
+        otra sesión. Meta frenada por Firecrawl responde «Rate limit exceeded»: RateLimitError, y quien
+        llama reintenta en otra lectura."""
+        if self._sample == SAMPLE:
+            return list(self._collector.search(query=query, country=country, status="ACTIVE", max_results=limit, search_type=search_type, **kwargs))
+        response, _ = self._collector.client.search_ads(
+            query=query, country=country, active_status="ACTIVE", first=min(limit, self._sample), search_type=search_type, **kwargs)
+        if response.get("rate_limited") or response.get("error"):
+            raise RateLimitError(f"Meta por Firecrawl: {response.get('error')}")
+        return [MetaAd.from_graphql_response(ad) for ad in response.get("ads", [])]
+
     def check_alive(self) -> None:
         """Meta frenada devuelve listas vacías sin error: una búsqueda que siempre trae anuncios lo confirma."""
         query, where = CANARY
-        if not any(True for _ in self._collector.search(query=query, country=where, status="ACTIVE", max_results=1)):
+        if not self._search(query=query, country=where, limit=1):
             raise SourceError(f"Meta devolvió vacía también la búsqueda de control «{query}» en {where}")
 
     def search_pages(self, query: str, country: str = "AR") -> list[Advertiser]:
@@ -314,9 +339,14 @@ class MetaSource:
         # Los activos de la página que trajo la muestra de pages_for, si son por lo menos la mitad de los
         # pedidos: sin otro pedido. Si son menos, puede tener más: se listan.
         sampled = self._sample_ads.pop((advertiser.id, country), []) if active_only else []
-        ads = sampled if len(sampled) * 2 >= limit else self._collector.collect_by_page_id(
-            advertiser.id, country=country, status="ACTIVE" if active_only else "ALL", max_results=limit
-        )
+        if len(sampled) * 2 >= limit:
+            ads = sampled
+        elif self._sample != SAMPLE and active_only:  # por Firecrawl, una sola página de resultados
+            ads = self._search(country=country, search_type=SEARCH_PAGE, page_ids=[advertiser.id])
+        else:
+            ads = self._collector.collect_by_page_id(
+                advertiser.id, country=country, status="ACTIVE" if active_only else "ALL", max_results=limit
+            )
         ads = list(ads)[:limit]
         if country.upper() in EU:
             ads = (self._collector.enrich_ad(ad) for ad in ads)

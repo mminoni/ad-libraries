@@ -11,11 +11,17 @@
 // exporta al cargar read-page.ts, sin tocar el checkout.
 //
 // FIRECRAWL_GUARDADO=<carpeta>: guarda cada respuesta de Firecrawl y, si ya está, la usa sin pedirla
-// (para comparar modelos sobre la misma página y la misma búsqueda, sin créditos).
-// ADSGPT_MODELO=<id>: otro modelo en lugar del de AdsGPT, solo para medir.
+// (para comparar modelos sobre la misma página y la misma búsqueda, sin créditos). Con FIRECRAWL_SIN_RED=1,
+// lo que no está guardado falla en vez de pedirse (una búsqueda por nombre que falla deja a ese
+// competidor sin sitio, como en readCompetitors).
+// Solo para medir: ADSGPT_MODELO=<id>, otro modelo en lugar del de AdsGPT; ADSGPT_TAXONOMIA=corta, la
+// taxonomía IAB del prompt de readContent solo con sus dos primeros niveles (el 90 % del prompt es la
+// taxonomía; el rubro, el resumen y el lugar, que eligen los competidores, no dependen de ella).
 //
-// El país del playground (si no es ALL) va a Firecrawl como ubicación de la lectura: despegar.com leído
-// desde EE. UU. es el sitio global y sus competidores, Booking y Expedia; desde AR, el argentino.
+// El país del playground (si no es ALL) va a Firecrawl como ubicación de la lectura, y es el mercado de
+// la búsqueda de competidores: quien busca en AR quiere los de AR. AdsGPT lee despegar.com y naranjax.com
+// como globales y les daba Expedia, Booking y PayPal; en AR, nacional en AR (salvo un negocio local de
+// ese país, que sigue local).
 //
 // Uso: bun run --preload <preload> read-competitors.ts <url> <salida.json> [país]
 import { createHash } from 'node:crypto'
@@ -28,10 +34,17 @@ if (!repo) throw new Error('Falta ADSGPT_REPO')
 Bun.plugin({
   name: 'read-page-para-competidores',
   setup(build) {
-    build.onLoad({ filter: /services\/brands\/read-page\.ts$/ }, async ({ path }) => ({
-      contents: `${await Bun.file(path).text()}\nexport { readContent, REAL_IMAGES_SCRIPT, pageMetadataSchema }\n`,
-      loader: 'ts'
-    }))
+    build.onLoad({ filter: /services\/brands\/read-page\.ts$/ }, async ({ path }) => {
+      let contents = await Bun.file(path).text()
+      if (process.env.ADSGPT_TAXONOMIA === 'corta') {
+        contents = contents.replace(
+          'TAXONOMY = `## IAB Content Taxonomy\\n${Object.entries(IabContentCategory)',
+          "TAXONOMY = `## IAB Content Taxonomy\\n${Object.entries(IabContentCategory).filter(([tiers]) => tiers.split(' > ').length <= 2)"
+        )
+        if (!contents.includes("split(' > ')")) throw new Error('read-page.ts cambió: no se pudo acortar la taxonomía')
+      }
+      return { contents: `${contents}\nexport { readContent, REAL_IMAGES_SCRIPT, pageMetadataSchema }\n`, loader: 'ts' }
+    })
     const model = process.env.ADSGPT_MODELO
     if (model) {
       build.onLoad({ filter: /agents\/assistant\/models\.ts$/ }, async ({ path }) => ({
@@ -60,6 +73,7 @@ if (saved) {
     client[method] = (async (...args: unknown[]) => {
       const file = join(saved, `${method}-${createHash('sha1').update(JSON.stringify(args)).digest('hex')}.json`)
       if (existsSync(file)) return JSON.parse(readFileSync(file, 'utf8'))
+      if (process.env.FIRECRAWL_SIN_RED) throw new Error(`Firecrawl ${method} no está guardado (FIRECRAWL_SIN_RED)`)
       const answer = await (real as (...a: unknown[]) => Promise<unknown>)(...args)
       writeFileSync(file, JSON.stringify(answer))
       return answer
@@ -166,12 +180,15 @@ const lang = meta.language && canonicalLanguageTag(meta.language)
 const written = canonicalLanguageTag(content.language)
 const sameLanguage = lang && written && new Intl.Locale(lang).language === new Intl.Locale(written).language
 const place = settlePlace(content.place, { domain, html: scraped.rawHtml ?? '', lang: sameLanguage ? lang : undefined })
-const country = 'country' in place ? place.country : undefined
-const area = 'area' in place ? place.area : undefined
+const chosen = where && where !== 'ALL' ? where : undefined
+const local = place.market === 'local' && 'country' in place && place.country === chosen
+const market = chosen && !local ? 'national' : place.market
+const country = chosen ?? ('country' in place ? place.country : undefined)
+const area = local || !chosen ? ('area' in place ? place.area : undefined) : undefined
 const { category, name, offer, ownBrandOnly, site, summary } = content
 // Como readPage: los títulos pueden nombrar un producto y `site` puede ser el dominio.
 brandName = meta.ogSiteName || name || site || meta.ogTitle || meta.title || ''
-const found = await readCompetitors({ area, category, country, domain, market: place.market, name, offer, ownBrandOnly, summary })
+const found = await readCompetitors({ area, category, country, domain, market, name, offer, ownBrandOnly, summary })
   .catch((error: unknown) => {
     // Como readPage: una búsqueda fallida deja la marca sin competidores.
     console.error(`competidores no leídos: ${error}`)
@@ -185,7 +202,7 @@ await Bun.write(
     competitors: found?.competitors ?? [],
     country,
     domain,
-    market: place.market,
+    market,
     name: brandName,
     summary
   })

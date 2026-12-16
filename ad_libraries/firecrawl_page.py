@@ -46,8 +46,8 @@ class PageBatch:
     """Junta los pedidos y los hace con `script` desde `url`. El script recibe la lista de pedidos (en
     lugar de su %s) y devuelve, como JSON, [{status, body}] en el mismo orden."""
 
-    def __init__(self, url: str, script: str, wait_ms: int = 500):
-        self._url, self._script, self._wait_ms = url, script, wait_ms
+    def __init__(self, url: str, script: str, wait_ms: int = 500, window: float = WINDOW_S):
+        self._url, self._script, self._wait_ms, self._window = url, script, wait_ms, window
         self._lock = threading.Lock()
         self._pending: list[tuple[Any, Future[dict[str, Any]]]] = []
 
@@ -57,7 +57,7 @@ class PageBatch:
         with self._lock:
             self._pending.append((item, fut))
             if len(self._pending) == 1:
-                threading.Timer(WINDOW_S, self._flush).start()
+                threading.Timer(self._window, self._flush).start()
         return fut.result(timeout=300)
 
     def _flush(self) -> None:

@@ -71,13 +71,14 @@ google = GoogleSource(
     # La copia de un anuncio de texto no cambia: 30 días por creativo.
     previews=DiskCache(cache.root / "google-previews", 30 * 86400),
 )
-# Por dónde sale Meta (~/.config/ad-libraries/meta-via): "directo" (por defecto), "proxy" o "firecrawl".
-# Directo, los pedidos al GraphQL van de a uno con una pausa (meta.py, DIRECT_GAP_S) y, si Meta limita
-# igual, el intento siguiente sale por el proxy, por otra IP. Por el proxy primero, Meta limitó las
-# salidas de Netsocks con 8 a la vez (16/12, 03:45), y una de cada 3 conexiones falló (504, timeout).
-# Por Firecrawl, una búsqueda nueva costó 12 a 22 créditos y 42 a 104 s (16/12).
+# Por dónde sale Meta (~/.config/ad-libraries/meta-via): "firecrawl" (por defecto, decisión de Matías
+# por estabilidad), "directo" o "proxy". Por Firecrawl, el GraphQL sale de la página que abre Firecrawl,
+# con su IP: un pedido por competidor y los de todos los competidores en la misma lectura; si Firecrawl
+# falla, directo con pausa (DIRECT_GAP_S). Directo, de a un pedido por segundo y, si Meta limita, el
+# intento siguiente por el proxy. Desde nuestra IP y desde Netsocks Meta limitó con 8 competidores a la
+# vez (16/12, 03:45-03:52).
 META_VIA_FILE = Path("~/.config/ad-libraries/meta-via").expanduser()
-META_VIA = META_VIA_FILE.read_text().strip() if META_VIA_FILE.exists() else "directo"
+META_VIA = META_VIA_FILE.read_text().strip() if META_VIA_FILE.exists() else "firecrawl"
 META_FIRECRAWL = META_VIA == "firecrawl"
 PROXY = PROXY_FILE.read_text().strip() if PROXY_FILE.exists() else None
 META_PROXY = PROXY if META_VIA == "proxy" else None
@@ -302,7 +303,7 @@ async def rival_meta(domain: str, name: str, country: str, refresh: bool, produc
         else:
             meta_local.source = MetaSource(proxy=META_PROXY, firecrawl=META_FIRECRAWL)
 
-    return await cached(key, refresh, lambda: on_meta(lambda: retrying(f"Meta {domain}", fn, reset, on_block=bool(PROXY))))
+    return await cached(key, refresh, lambda: on_meta(lambda: retrying(f"Meta {domain}", fn, reset, on_block=META_FIRECRAWL or bool(PROXY))))
 
 
 async def rival_google(domain: str, name: str, country: str, refresh: bool, products: list[str]) -> dict[str, Any]:
