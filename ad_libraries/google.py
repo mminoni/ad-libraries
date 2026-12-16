@@ -30,6 +30,7 @@ from .query import (
     _COMPANY,
     _words,
     kind_of_query,
+    name_first,
     name_keys,
     named_like,
     normalize_domain,
@@ -276,9 +277,11 @@ class GoogleSource:
 
         Entre las sugerencias, las que tienen todas las palabras de `label` (sin la razón social):
         primero las del país pedido, después las que más anuncian; se prueban las 3 primeras. El nombre
-        solo no alcanza («Notion Limited» es una editorial): vale una del país pedido o una cuyas vistas
-        previas llevan al dominio. `exclude`: una forma de nombre que no vale (el dueño de un dominio
-        compartido)."""
+        solo no alcanza («Notion Limited» es una editorial): vale una cuyas vistas previas llevan al
+        dominio, o una del país pedido que empieza con el nombre de la marca (name_first: «Agustina Elena
+        Balcarce» y «Deposito Guaymallen SRL», de AR, no son Balcarce ni Guaymallén). Si ninguna vale, el
+        competidor queda sin anunciante, no con otro. `exclude`: una forma de nombre que no vale (el dueño
+        de un dominio compartido)."""
         want = {w for w in _words(label) if w not in _COMPANY}
         found = [s["1"] for s in g.search_suggestions(_plain(label)) if "1" in s]
         found = [s for s in found if want <= set(_words(s.get("1", ""))) and exclude not in name_keys(s.get("1", ""))]
@@ -287,7 +290,7 @@ class GoogleSource:
         with ThreadPoolExecutor(3) as pool:  # por Firecrawl, los 3 van en la misma lectura
             listed = list(pool.map(lambda s: g.search_creatives(s.get("2", ""), limit, active_only=True), found))
         for s, rows in zip(found, listed):
-            if rows and (s.get("3") == country or self._links_to(g, rows, domain)):
+            if rows and ((s.get("3") == country and name_first(s.get("1", ""), label)) or self._links_to(g, rows, domain)):
                 return Advertiser(self.platform, s.get("2", ""), s.get("1", ""), g._suggestion_to_advertiser(s)["ad_count"]), rows
         return None, []
 

@@ -55,6 +55,21 @@ def named_like(advertiser: str, domain: str, name: str, exact: bool = False) -> 
     return bool(name_keys(advertiser) & ({stem} | name_keys(name))) or (not exact and stem in _words(advertiser))
 
 
+# Palabras de enlace que no cuentan al comparar nombres: «Banco de Galicia» es «Banco Galicia».
+_LINKING = set("de del la las los el y e of the and".split())
+
+
+def name_first(advertiser: str, label: str) -> bool:
+    """¿El anunciante empieza con el nombre de la marca? «UALA BANK S. A. U.» y «Banco de Galicia y
+    Buenos Aires SAU» son Ualá y Banco Galicia; «Agustina Elena Balcarce» (una persona) y «Deposito
+    Guaymallen SRL» (otro negocio con el nombre adentro) no son Balcarce ni Guaymallén."""
+    def words(text: str) -> list[str]:
+        return [w for w in _words(text) if w not in _LINKING]
+
+    want = [w for w in words(label) if w not in _COMPANY]
+    return bool(want) and words(advertiser)[: len(want)] == want
+
+
 def part_of_name(advertiser: str, domain: str, name: str) -> bool:
     """¿El anunciante es la marca del dominio con parte del nombre del producto? «Amazon Music» para
     «Amazon Music Unlimited» en amazon.com; «Amazon» solo, no."""
