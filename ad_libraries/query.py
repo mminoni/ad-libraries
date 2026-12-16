@@ -55,6 +55,13 @@ def named_like(advertiser: str, domain: str, name: str, exact: bool = False) -> 
     return bool(name_keys(advertiser) & ({stem} | name_keys(name))) or (not exact and stem in _words(advertiser))
 
 
+def part_of_name(advertiser: str, domain: str, name: str) -> bool:
+    """¿El anunciante es la marca del dominio con parte del nombre del producto? «Amazon Music» para
+    «Amazon Music Unlimited» en amazon.com; «Amazon» solo, no."""
+    words = set(_words(advertiser))
+    return normalize_domain(domain).split(".")[0] in words and len(words) > 1 and words <= set(_words(name))
+
+
 def shared_domain(domain: str, name: str) -> bool:
     """¿El nombre es la marca del dominio más otra palabra propia? «Google AdMob» en google.com,
     «Apple Music» en apple.com. Es solo la condición previa: el dominio es compartido si además su

@@ -23,6 +23,7 @@ from .query import (
     name_keys,
     named_like,
     normalize_domain,
+    part_of_name,
     shared_domain,
     stem_of,
 )
@@ -164,8 +165,9 @@ class MetaSource:
         """
         domain = normalize_domain(domain)
         stem = stem_of(domain)
-        # La muestra del dominio y el typeahead del nombre a la vez: por Firecrawl van en la misma lectura.
-        with ThreadPoolExecutor(3) as pool:
+        # Por Firecrawl, la muestra del dominio y el typeahead del nombre a la vez (van en la misma lectura).
+        # Directo, de a uno: la sesión de Meta no es segura entre hilos (a la vez trajo muestras cruzadas).
+        with ThreadPoolExecutor(3 if self._sample != SAMPLE else 1) as pool:
             sampled = pool.submit(lambda: list(self._collector.search(query=domain, country=country, status="ACTIVE", max_results=self._sample)))
             pages = list(pool.map(lambda q: self.search_pages(q, country), dict.fromkeys(filter(None, [name, stem]))))
         sample = sampled.result()
@@ -183,16 +185,26 @@ class MetaSource:
                 store[ad.page.id] += 1
         total = sum(linked.values())
         # Sin el nombre de la marca, solo una página que domina la muestra: «Aibotagency» con 2 de 3
-        # anuncios hacia epicgames.com es un tercero.
-        own = [pid for pid in linked if named_like(names[pid], domain, name) or (linked[pid] * 2 > total and linked[pid] >= MIN_OWN)]
+        # anuncios hacia epicgames.com es un tercero. Si el dominio es una tienda (steampowered.com), los
+        # que llevan a él son sus juegos: solo cuenta el nombre.
+        store_domain = any(_on_domain(f"https://{s}/", domain) for s in APP_STORES)
+        own = [pid for pid in linked if named_like(names[pid], domain, name)
+               or (not store_domain and linked[pid] * 2 > total and linked[pid] >= MIN_OWN)]
         own.sort(key=lambda pid: (not named_like(names[pid], domain, name), -linked[pid]))
         typeahead = {p.id: p for found in pages for p in found}
-        full = name_keys(name)
+        # Sin el país, «Argentina Virtual» queda en «virtual», un pedazo de la marca: no la nombra.
+        full = {k for k in name_keys(name) if k == stem or k not in stem}
         exact = [p for p in typeahead.values() if name_keys(p.name) & (full | {stem})]
         exact.sort(key=lambda p: (not p.verified, -(p.likes or 0)))
         product_pages = [p for p in exact if name_keys(p.name) & full and stem not in name_keys(p.name)]
         owners = [names[pid] for pid in own if stem in name_keys(names[pid])] + [p.name for p in exact if stem in name_keys(p.name)]
-        if shared_domain(domain, name) and owners:
+        # Páginas con la marca y parte del nombre del producto («Amazon Music») que anuncian hacia el dominio.
+        product_pages = [
+            typeahead.get(pid) or Advertiser(self.platform, pid, names[pid], url=f"https://www.facebook.com/{pid}")
+            for pid, _ in linked.most_common() if part_of_name(names[pid], domain, name)
+        ] + product_pages
+        # Compartido solo si el producto tiene página propia: «HubSpot Campaign Assistant» no la tiene.
+        if shared_domain(domain, name) and owners and product_pages:
             # La página del dueño del dominio («Google») anuncia de todo: no es la del producto.
             for p in product_pages:
                 p.note = f"página de {name}; {domain} es de {owners[0]}"
@@ -207,21 +219,46 @@ class MetaSource:
                 page = typeahead.get(pid) or Advertiser(self.platform, pid, names[pid], url=f"https://www.facebook.com/{pid}")
                 page.ad_count, page.note = n, "sus anuncios llevan a su app en la tienda"
                 out.append(page)
+        # Con el nombre de la marca y la mayoría de la muestra, aunque sus anuncios lleven a WhatsApp o a
+        # un socio («Buepp.ok» lleva a bancociudad.com.ar).
+        for pid, n in Counter(ad.page.id for ad in sample if ad.page).most_common():
+            if pid not in linked and n * 2 > len(sample) and named_like(names[pid], domain, name):
+                page = typeahead.get(pid) or Advertiser(self.platform, pid, names[pid], url=f"https://www.facebook.com/{pid}")
+                page.ad_count, page.note = n, f"{n} de {len(sample)} anuncios de la muestra, con su nombre"
+                out.append(page)
         for p in exact:
-            p.note = "página verificada con ese nombre" if p.verified else "página con ese nombre"
-            out.append(p)
-        return list({p.id: p for p in reversed(out)}.values())[::-1]
+            if all(q.id != p.id for q in out):  # ya está antes, con su motivo
+                p.note = "página verificada con ese nombre" if p.verified else "página con ese nombre"
+                out.append(p)
+        # Cada página una vez, donde aparece primero (antes quedaba donde aparecía última: «Santander
+        # Argentina», que lleva a santander.com.ar, pasaba detrás de Santander Brasil y México).
+        first: dict[str, Advertiser] = {}
+        for p in out:
+            first.setdefault(p.id, p)
+        return list(first.values())
 
     def product_pages(self, products: list[str], country: str = "AR") -> list[Advertiser]:
         """Páginas verificadas con el nombre exacto de un producto del competidor («Fortnite» de Epic Games)."""
         out = []
         for product in products:
             for p in self.search_pages(product, country):
-                if p.verified and name_keys(p.name) & name_keys(product):
+                # «Candy Crush Saga» es Candy Crush: el nombre del producto, quizás con algo más.
+                if p.verified and any(k.startswith(product_key) for k in name_keys(p.name) for product_key in name_keys(product)):
                     p.note = f"página verificada de su producto {product}"
                     out.append(p)
                     break
         return out
+
+    @staticmethod
+    def third_party(page: Advertiser, ads: list[Ad], domain: str, name: str) -> bool:
+        """¿Una página sin el nombre de la marca, elegida por llevar al dominio, lleva sobre todo a otros?
+        «Genesis Ayden» anuncia cursos de inglés hacia busuu.com, duolingo.com y englishclub.com."""
+        links = [ad.link for ad in ads if ad.link]
+        return (
+            not named_like(page.name, domain, name)
+            and page.note.startswith("sus anuncios llevan a")
+            and sum(_on_domain(u, normalize_domain(domain)) for u in links) * 2 < len(links)
+        )
 
     def check_alive(self) -> None:
         """Meta frenada devuelve listas vacías sin error: una búsqueda que siempre trae anuncios lo confirma."""

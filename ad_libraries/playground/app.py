@@ -242,6 +242,8 @@ async def rival_meta(domain: str, name: str, country: str, refresh: bool, produc
                     break
             tried.add(page.id)
             ads = m.list_ads(page, country, active_only=True, limit=10)  # una página de resultados
+            if m.third_party(page, ads, domain, name):
+                continue
             if ads:
                 return {"page": page.to_dict(), "ads": [a.to_dict() for a in ads], "tried": len(tried)}
             if page.ad_count:

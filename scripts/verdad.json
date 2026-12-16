@@ -1430,13 +1430,15 @@
    "meta": {
     "anuncia": true,
     "ids": [
-     "209696469107685"
+     "209696469107685",
+     "1280363591824075"
     ],
     "activos": 13,
     "nombres": [
-     "Fortnite"
+     "Fortnite",
+     "Epic Games"
     ],
-    "nota": "Epic anuncia por la página de Fortnite"
+    "nota": "Epic anuncia por la página de Fortnite y por la suya"
    },
    "motivo": "Epic Games competes through Fortnite’s multiplayer, creative, and user-generated gaming experiences aimed at a similar broad audience.",
    "marca_nombre": "Minecraft.net"
@@ -2993,15 +2995,11 @@
     "nota": ""
    },
    "meta": {
-    "anuncia": true,
-    "ids": [
-     "107455738926074"
-    ],
-    "activos": 1,
-    "nombres": [
-     "Supercell"
-    ],
-    "nota": ""
+    "anuncia": false,
+    "ids": [],
+    "activos": 0,
+    "nombres": [],
+    "nota": "la verificada no anuncia; la «Supercell» sin verificar anuncia arreglos de iPhone por WhatsApp, no es la marca"
    },
    "motivo": "Develops globally popular, easy-to-play mobile games for broad audiences.",
    "marca_nombre": "King"
@@ -3350,11 +3348,15 @@
    "pais": "ALL",
    "alias": [],
    "google": {
-    "anuncia": false,
-    "ids": [],
-    "activos": 0,
-    "nombres": [],
-    "nota": ""
+    "anuncia": true,
+    "ids": [
+     "AR13309761427309854721"
+    ],
+    "activos": 4,
+    "nombres": [
+     "Notion Labs, Inc"
+    ],
+    "nota": "Notion Labs, Inc no salía en las sugerencias del RPC; Notion Limited es una editorial"
    },
    "meta": {
     "anuncia": true,
@@ -4586,13 +4588,15 @@
    "meta": {
     "anuncia": true,
     "ids": [
-     "755112987695666"
+     "755112987695666",
+     "107688399087805"
     ],
     "activos": 6,
     "nombres": [
-     "Familia Cabrales Locales"
+     "Familia Cabrales Locales",
+     "Familia Cabrales"
     ],
-    "nota": ""
+    "nota": "Familia Cabrales vende el café de Cabrales"
    },
    "motivo": "Vende online café en distintas presentaciones para consumo en el hogar y compite como marca argentina de café.",
    "marca_nombre": "Café Martínez"
@@ -5143,25 +5147,11 @@
     "nota": ""
    },
    "meta": {
-    "anuncia": true,
-    "ids": [
-     "284002627318",
-     "6147239684",
-     "127640497282659",
-     "339019825618",
-     "286471728036410",
-     "305115773870"
-    ],
-    "activos": 13,
-    "nombres": [
-     "Adobe Acrobat",
-     "Adobe Photoshop",
-     "Adobe Latinoamerica",
-     "Adobe Video",
-     "Adobe Creative Cloud",
-     "Adobe"
-    ],
-    "nota": ""
+    "anuncia": false,
+    "ids": [],
+    "activos": 0,
+    "nombres": [],
+    "nota": "dominio compartido: ninguna página de Adobe Express con anuncios (como Apple Music en apple.com)"
    },
    "motivo": "Online design app for creating social graphics, videos, web pages and other visual content.",
    "marca_nombre": "Canva"
@@ -5184,19 +5174,11 @@
     "nota": ""
    },
    "meta": {
-    "anuncia": true,
-    "ids": [
-     "95314278455",
-     "95347013605",
-     "101225191532"
-    ],
-    "activos": 13,
-    "nombres": [
-     "VistaPrint",
-     "VistaPrint",
-     "VistaPrint"
-    ],
-    "nota": ""
+    "anuncia": false,
+    "ids": [],
+    "activos": 0,
+    "nombres": [],
+    "nota": "el competidor es VistaCreate; VistaPrint lleva a vistaprint.com y es otro producto"
    },
    "motivo": "AI-powered online graphic design platform for creating marketing and social media content.",
    "marca_nombre": "Canva"
@@ -5717,11 +5699,15 @@
     "nota": ""
    },
    "meta": {
-    "anuncia": false,
-    "ids": [],
-    "activos": 0,
-    "nombres": [],
-    "nota": ""
+    "anuncia": true,
+    "ids": [
+     "14104316802"
+    ],
+    "activos": 4,
+    "nombres": [
+     "PlayStation"
+    ],
+    "nota": "Sony Interactive anuncia por la página de PlayStation, su producto (como Fortnite de Epic)"
    },
    "motivo": "Competes globally with Xbox through PlayStation consoles, video games, accessories, digital stores, and subscription services.",
    "marca_nombre": "xbox.com"
