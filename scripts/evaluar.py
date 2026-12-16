@@ -85,6 +85,9 @@ def main() -> None:
     ap.add_argument("--report", default="", help="solo el informe de un --out anterior, sin pedir nada")
     ap.add_argument("--fuentes", nargs="*", default=list(SOURCES), choices=SOURCES)
     ap.add_argument("--pausa", type=float, default=0)
+    ap.add_argument("--espera-limite", type=float, default=0,
+                    help="si una fuente no responde (límite o bloqueo), esperar esto una sola vez y repetir el caso; la segunda vez, cortar")
+
     a = ap.parse_args()
     all_cases = json.loads(Path(a.verdad).read_text())["casos"]
     cases = {(c["dominio"], c["pais"]): c for c in all_cases if not a.only or c["dominio"] in a.only or c["marca"] in a.only}
@@ -97,11 +100,23 @@ def main() -> None:
         return
     rows = [json.loads(line) for line in Path(a.out).read_text().splitlines()] if a.out and Path(a.out).exists() else []
     done = {(r["dominio"], r["pais"]) for r in rows}
+    waited = False
     with ThreadPoolExecutor(2) as pool:  # Meta y Google del mismo caso a la vez; los casos, de a uno
         for key, case in cases.items():
             if key in done:
                 continue
             got = dict(zip(a.fuentes, pool.map(lambda s, c=case: ask(a.port, s, c), a.fuentes)))
+            if a.espera_limite and any("error" in g for g in got.values()):
+                if waited:
+                    print(f"{key}: otra vez sin respuesta después de esperar; corto acá", flush=True)
+                    break
+                print(f"{key}: sin respuesta ({got}); espero {a.espera_limite:.0f} s una sola vez", flush=True)
+                waited = True
+                time.sleep(a.espera_limite)
+                got = dict(zip(a.fuentes, pool.map(lambda s, c=case: ask(a.port, s, c), a.fuentes)))
+                if any("error" in g for g in got.values()):
+                    print(f"{key}: sigue sin respuesta después de esperar; corto acá", flush=True)
+                    break
             row = {"marca": case["marca"], "dominio": case["dominio"], "pais": case["pais"],
                    **{s: {**got[s], "grado": grade(case[s], got[s], s)} for s in a.fuentes}}
             rows.append(row)

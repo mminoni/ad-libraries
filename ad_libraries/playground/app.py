@@ -98,7 +98,8 @@ def retrying(label: str, fn: Callable[[], Any], reset: Callable[[], None], on_bl
     for attempt in range(1, TRIES + 1):
         try:
             return fn()
-        except BrandInputError:
+        except (BrandInputError, RateLimitError):
+            # Reintentar con Meta limitando alarga el bloqueo de la IP: se corta y se avisa.
             raise
         except Exception as exc:
             if attempt == TRIES or (isinstance(exc, AdsTransparencyBlocked) and not on_block):
