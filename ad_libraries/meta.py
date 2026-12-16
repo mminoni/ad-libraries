@@ -151,7 +151,12 @@ class MetaSource:
             return
         self._collector = MetaAdsCollector(rate_limit_delay=0, jitter=0)
         client = self._collector.client
-        client._initialized = True  # no abre facebook.com desde acá: el token es el de la página
+        # No abre facebook.com desde acá: el token y la versión son los de la página de Firecrawl. Sin
+        # _init_time la sesión contaba como vieja y cada hilo la renovaba con un pedido a facebook.com
+        # (~0,6-1 s, desparejo): los pedidos de los competidores llegaban separados, en varias lecturas.
+        client._initialized = True
+        client._init_time = time.time()
+        client._max_session_age = float("inf")
         direct = client._make_graphql_request
 
         def request(payload: dict[str, str], headers: dict[str, str]) -> Any:
