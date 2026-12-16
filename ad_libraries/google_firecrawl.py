@@ -29,6 +29,7 @@ from google_ads_transparency_mcp.scraper import (
 )
 
 from .firecrawl_page import PageBatch, scrape
+from .playground.cache import save_raw
 
 BASE = "https://adstransparency.google.com"
 # Firecrawl guarda la página de un anunciante: una lectura de hace menos de 1 h vuelve en 2-3 s.
@@ -48,7 +49,7 @@ const out = await Promise.all(calls.map(async ([path, body, authuser]) => {
 return JSON.stringify(out);
 })()"""
 # 1 s de espera junta en una lectura los pedidos de todos los competidores (plan gratis: 10 por minuto).
-_BATCH = PageBatch(f"{BASE}/?region=anywhere", _RUN, window=1.0)
+_BATCH = PageBatch(f"{BASE}/?region=anywhere", _RUN, "google", window=1.0)
 
 
 def rpc(path: str, req_body: dict[str, Any], authuser: str = "") -> dict[str, Any]:
@@ -71,6 +72,26 @@ class FirecrawlClient(GoogleAdsTransparency):
 
     def _rpc(self, path: str, req_body: dict[str, Any], authuser: str = "") -> dict[str, Any]:
         return rpc(path, req_body, authuser)
+
+    @property
+    def _previews(self) -> _SavedPreviews:
+        return _SavedPreviews(self.preview_session)
+
+
+class _SavedPreviews:
+    """La sesión de las vistas previas, que guarda cada content.js que lee (save_raw)."""
+
+    def __init__(self, session: requests.Session):
+        self._session = session
+
+    def get(self, url: str, **kwargs: Any) -> requests.Response:
+        resp = self._session.get(url, **kwargs)
+        if "content.js" in url:
+            save_raw("google-preview", url, {"status": resp.status_code, "body": resp.text})
+        return resp
+
+    def __getattr__(self, name: str) -> Any:
+        return getattr(self._session, name)
 
 
 _IDS = re.compile(r"/advertiser/(AR\d+)/creative/(CR\d+)")
@@ -124,4 +145,6 @@ def advertiser_page(advertiser_id: str, region: str, active_only: bool = True) -
     if active_only:
         today = dt.date.today()
         url += f"&start-date={today - dt.timedelta(days=1)}&end-date={today}"
-    return _rows(scrape({"url": url, "formats": ["rawHtml"], "maxAge": MAX_AGE_MS})["rawHtml"])
+    page = scrape({"url": url, "formats": ["rawHtml"], "maxAge": MAX_AGE_MS})["rawHtml"]
+    save_raw("google-pagina", url, page)
+    return _rows(page)

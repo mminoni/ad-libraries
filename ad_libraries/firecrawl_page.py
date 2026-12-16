@@ -24,6 +24,7 @@ import requests
 
 from .competitors import UNAVAILABLE, ReaderUnavailable, firecrawl_key
 from .models import SourceError
+from .playground.cache import save_raw
 
 log = logging.getLogger(__name__)
 SCRAPE = "https://api.firecrawl.dev/v2/scrape"
@@ -69,8 +70,9 @@ class PageBatch:
     """Junta los pedidos y los hace con `script` desde `url`. El script recibe la lista de pedidos (en
     lugar de su %s) y devuelve, como JSON, [{status, body}] en el mismo orden."""
 
-    def __init__(self, url: str, script: str, wait_ms: int = 500, window: float = WINDOW_S, max_calls: int = MAX_CALLS):
-        self._url, self._script, self._wait_ms, self._window, self._max = url, script, wait_ms, window, max_calls
+    def __init__(self, url: str, script: str, raw: str, wait_ms: int = 500, window: float = WINDOW_S, max_calls: int = MAX_CALLS):
+        """`raw`: la fuente con que se guarda cada respuesta (save_raw)."""
+        self._url, self._script, self._raw, self._wait_ms, self._window, self._max = url, script, raw, wait_ms, window, max_calls
         self._lock = threading.Lock()
         self._pending: list[tuple[Any, Future[dict[str, Any]]]] = []
 
@@ -110,5 +112,6 @@ class PageBatch:
             for _, fut in batch:
                 fut.set_exception(exc)
             return
-        for (_, fut), res in zip(batch, results):
+        for (item, fut), res in zip(batch, results):
+            save_raw(self._raw, item, res)
             fut.set_result(res)

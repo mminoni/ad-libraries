@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import gzip
 import hashlib
 import json
 import os
@@ -9,11 +10,21 @@ import time
 from pathlib import Path
 from typing import Any
 
+ROOT = Path(os.environ.get("AD_LIBRARIES_CACHE_DIR", Path.home() / ".cache" / "ad-libraries"))
+
 
 def default_cache() -> DiskCache:
     """~/.cache/ad-libraries, con vencimiento de AD_LIBRARIES_CACHE_HOURS (12 h por defecto)."""
-    root = Path(os.environ.get("AD_LIBRARIES_CACHE_DIR", Path.home() / ".cache" / "ad-libraries"))
-    return DiskCache(root, float(os.environ.get("AD_LIBRARIES_CACHE_HOURS", "12")) * 3600)
+    return DiskCache(ROOT, float(os.environ.get("AD_LIBRARIES_CACHE_HOURS", "12")) * 3600)
+
+
+def save_raw(source: str, request: Any, reply: Any) -> None:
+    """Una respuesta tal como llegó por Firecrawl, para las pruebas de paridad del port a TypeScript:
+    raw/<fuente>/<sha1 del pedido>.json.gz con el pedido y la respuesta."""
+    text = json.dumps(request, sort_keys=True, ensure_ascii=False)
+    path = ROOT / "raw" / source / (hashlib.sha1(text.encode()).hexdigest() + ".json.gz")
+    path.parent.mkdir(parents=True, exist_ok=True)
+    path.write_bytes(gzip.compress(json.dumps({"request": request, "reply": reply}, ensure_ascii=False).encode()))
 
 
 class DiskCache:

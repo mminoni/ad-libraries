@@ -82,7 +82,7 @@ return JSON.stringify(out);
 # junta más en cada lectura: los de una ronda de todos los competidores van en una sola página (plan
 # gratis de Firecrawl: 10 lecturas por minuto), de a 3 a la vez dentro de ella.
 _BATCH = PageBatch(
-    "https://www.facebook.com/ads/library/?active_status=active&ad_type=all&country=US&media_type=all", _RUN, 1500,
+    "https://www.facebook.com/ads/library/?active_status=active&ad_type=all&country=US&media_type=all", _RUN, "meta", 1500,
     window=1.0, max_calls=16,
 )
 # Lecturas por pedido limitado antes de dejar que la librería lo trate como límite.
