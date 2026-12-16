@@ -19,9 +19,6 @@ import datetime as dt
 import html
 import json
 import re
-import threading
-import time
-from concurrent.futures import Future
 from typing import Any
 
 import requests
@@ -31,30 +28,11 @@ from google_ads_transparency_mcp.scraper import (
     GoogleAdsTransparency,
 )
 
-from .competitors import UNAVAILABLE, ReaderUnavailable, firecrawl_key
-from .models import SourceError
+from .firecrawl_page import PageBatch, scrape
 
-SCRAPE = "https://api.firecrawl.dev/v2/scrape"
 BASE = "https://adstransparency.google.com"
-# Firecrawl guarda la página: una lectura de hace menos de 1 h vuelve en 2-3 s en vez de 5-8. Con
-# acciones (un script) no se usa: lo que vuelve es lo que el script trae ahora.
+# Firecrawl guarda la página de un anunciante: una lectura de hace menos de 1 h vuelve en 2-3 s.
 MAX_AGE_MS = 3600 * 1000
-# Cuánto se espera a que lleguen más pedidos antes de hacer la lectura.
-WINDOW_S = 0.4
-
-
-def _scrape(body: dict[str, Any]) -> dict[str, Any]:
-    for wait in (5, 10, 0):
-        resp = requests.post(SCRAPE, json=body, headers={"Authorization": f"Bearer {firecrawl_key()}"}, timeout=150)
-        if resp.status_code != 429 or not wait:
-            break
-        # Límite de pedidos por minuto del plan: se espera lo que pide y se vuelve a probar.
-        time.sleep(float(resp.headers.get("Retry-After") or wait))
-    if resp.status_code in UNAVAILABLE:
-        raise ReaderUnavailable(f"Firecrawl respondió {resp.status_code} al leer Google Transparency")
-    if not resp.ok:
-        raise SourceError(f"Firecrawl no pudo leer {body['url']}: {resp.status_code} {resp.text[:200]}")
-    return resp.json()["data"]
 
 
 # Corre los pedidos en paralelo desde la página y devuelve [{status, body}] en el mismo orden.
@@ -69,47 +47,15 @@ const out = await Promise.all(calls.map(async ([path, body, authuser]) => {
 }));
 return JSON.stringify(out);
 })()"""
-
-
-def _run(calls: list[tuple[str, dict[str, Any], str]]) -> list[dict[str, Any]]:
-    data = _scrape({
-        "url": f"{BASE}/?region=anywhere",
-        "formats": ["rawHtml"],
-        "actions": [{"type": "wait", "milliseconds": 500}, {"type": "executeJavascript", "script": _RUN % json.dumps(calls)}],
-    })
-    return json.loads(data["actions"]["javascriptReturns"][0]["value"])
-
-
-_lock = threading.Lock()
-_pending: list[tuple[tuple[str, dict[str, Any], str], Future[dict[str, Any]]]] = []
-
-
-def _flush() -> None:
-    with _lock:
-        batch = _pending[:]
-        _pending.clear()
-    try:
-        results = _run([call for call, _ in batch])
-    except (requests.RequestException, SourceError, KeyError, IndexError, ValueError) as exc:
-        # La lectura falló: falla cada pedido, con su causa (si no, quedan esperando).
-        for _, fut in batch:
-            fut.set_exception(exc)
-        return
-    for (call, fut), res in zip(batch, results):
-        if res["status"] == 200:
-            fut.set_result(json.loads(res["body"]))
-        else:
-            fut.set_exception(AdsTransparencyError(f"{call[0]} por Firecrawl respondió {res['status']}: {res['body'][:200]}"))
+_BATCH = PageBatch(f"{BASE}/?region=anywhere", _RUN)
 
 
 def rpc(path: str, req_body: dict[str, Any], authuser: str = "") -> dict[str, Any]:
-    """Un pedido al RPC, hecho junto con los que lleguen en los próximos WINDOW_S segundos."""
-    fut: Future[dict[str, Any]] = Future()
-    with _lock:
-        _pending.append(((path, req_body, authuser), fut))
-        if len(_pending) == 1:
-            threading.Timer(WINDOW_S, _flush).start()
-    return fut.result(timeout=300)
+    """Un pedido al RPC, en la misma lectura que los que lleguen junto con él."""
+    res = _BATCH.call((path, req_body, authuser))
+    if res["status"] != 200:
+        raise AdsTransparencyError(f"{path} por Firecrawl respondió {res['status']}: {res['body'][:200]}")
+    return json.loads(res["body"])
 
 
 class FirecrawlClient(GoogleAdsTransparency):
@@ -177,4 +123,4 @@ def advertiser_page(advertiser_id: str, region: str, active_only: bool = True) -
     if active_only:
         today = dt.date.today()
         url += f"&start-date={today - dt.timedelta(days=1)}&end-date={today}"
-    return _rows(_scrape({"url": url, "formats": ["rawHtml"], "maxAge": MAX_AGE_MS})["rawHtml"])
+    return _rows(scrape({"url": url, "formats": ["rawHtml"], "maxAge": MAX_AGE_MS})["rawHtml"])

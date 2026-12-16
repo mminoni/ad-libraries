@@ -69,7 +69,11 @@ def shared_domain(domain: str, name: str) -> bool:
 _NOT_PRODUCT = set(
     "the a an it its their this these both global provides offers offering develops competes compete compite compiten "
     "ofrece ofrecen vende venden una un el la los las su sus en con para de del y and or with through via online us usa "
-    "uk eu pc ai argentina argentinos argentinas mexico chile brasil brazil espana spain europe america latam".split()
+    "uk eu pc ai argentina argentinos argentinas mexico chile brasil brazil espana spain europe america latam "
+    # Plataformas donde se vende o se anuncia («crecer en Google»): no son productos del competidor.
+    "google facebook instagram whatsapp youtube tiktok meta amazon apple android ios windows "
+    # Palabras comunes que van con mayúscula: un idioma, una tecnología, un tipo de sitio.
+    "english spanish wifi marketplace".split()
 )
 
 
@@ -81,14 +85,21 @@ def products_of(reason: str, name: str, brand: str = "") -> list[str]:
     for sentence in re.split(r"(?<=[.!?])\s+", reason):
         words = sentence.split()
         phrase: list[str] = []
+        names: list[str] = []
         for i, raw in enumerate([*words, ""]):
             word = re.sub(r"(['’]s)?[^\w&+-]*$", "", raw).strip("“”\"'(")
-            if i and word[:1].isupper() and word.lower() not in _NOT_PRODUCT:
+            # «AI-powered», «DRM-free»: adjetivos con guion, no nombres.
+            if i and word[:1].isupper() and word.lower() not in _NOT_PRODUCT and not re.search(r"-[a-z]", word):
                 phrase.append(word)
-                continue
+                if not raw.endswith(","):  # «Coto, Carrefour»: dos nombres, no uno
+                    continue
             if phrase:
-                found.append(" ".join(phrase))
+                names.append(" ".join(phrase))
             phrase = []
+        # Tres o más nombres en una oración son una lista de terceros («compara precios en Coto,
+        # Carrefour, Día y Jumbo»), no productos del competidor.
+        if len(names) < 3:
+            found += names
     bare = re.sub(r"\(.*?\)", " ", name)
     own = name_keys(name) | name_keys(brand) | set(_words(bare)) | set(_words(brand))
     out: list[str] = []

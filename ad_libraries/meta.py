@@ -2,16 +2,21 @@
 
 from __future__ import annotations
 
+import json
 import re
 import unicodedata
 from collections import Counter
+from concurrent.futures import ThreadPoolExecutor
+from dataclasses import dataclass
 from datetime import datetime
+from typing import Any
 
 from google_ads_transparency_mcp.analysis import destination_host
 from meta_ads_collector import MetaAdsCollector
 from meta_ads_collector.models import Ad as MetaAd
 from meta_ads_collector.models import PageSearchResult
 
+from .firecrawl_page import PageBatch
 from .models import Ad, Advertiser, SourceError
 from .query import (
     kind_of_query,
@@ -34,11 +39,69 @@ CANARY = ("nike", "US")
 EU = set(["AT", "BE", "BG", "HR", "CY", "CZ", "DK", "EE", "FI", "FR", "DE", "GR", "HU", "IE", "IT", "LV", "LT", "LU", "MT", "NL", "PL", "PT", "RO", "SK", "SI", "ES", "SE"])
 
 
+# El GraphQL de la Biblioteca, desde la página que abre Firecrawl (firecrawl_page.py): el payload que
+# arma meta_ads_collector, con el token lsd y la versión de esa página.
+_RUN = r"""(async () => {
+const html = document.documentElement.innerHTML;
+const lsd = (html.match(/"LSD",\[\],\{"token":"([^"]+)"/) || [])[1] || '';
+const page = {lsd, jazoest: String(2 + [...lsd].reduce((a, ch) => a + ch.charCodeAt(0), 0))};
+for (const [k, re] of [['__rev', /"server_revision":(\d+)/], ['__hs', /"haste_session":"([^"]+)"/],
+    ['__spin_r', /"__spin_r":(\d+)/], ['__spin_t', /"__spin_t":(\d+)/], ['__hsi', /"hsi":"(\d+)"/]]) {
+  const m = html.match(re); if (m) page[k] = m[1];
+}
+const out = await Promise.all(%s.map(async (p) => {
+  const body = {...p, ...page};
+  for (const k of ['__dyn', '__csr', 'fb_dtsg', '__hsdp', '__hblp']) delete body[k];
+  try {
+    const r = await fetch('/api/graphql/', {method: 'POST', body: new URLSearchParams(body).toString(), headers: {
+      'content-type': 'application/x-www-form-urlencoded', 'x-fb-lsd': lsd, 'x-fb-friendly-name': p.fb_api_req_friendly_name}});
+    return {status: r.status, body: await r.text()};
+  } catch (e) { return {status: 0, body: String(e)}; }
+}));
+return JSON.stringify(out);
+})()"""
+_BATCH = PageBatch("https://www.facebook.com/ads/library/?active_status=active&ad_type=all&country=US&media_type=all", _RUN, 1500)
+
+
+@dataclass
+class _Reply:
+    """Lo que meta_ads_collector lee de una respuesta: el estado y el texto."""
+
+    status_code: int
+    text: str
+
+    def json(self) -> Any:
+        return json.loads(self.text.removeprefix("for (;;);"))
+
+
 class MetaSource:
     platform = "meta"
 
-    def __init__(self, proxy: str | None = None):
-        self._collector = MetaAdsCollector(proxy=proxy)
+    def __init__(self, proxy: str | None = None, firecrawl: bool = False):
+        """Con `firecrawl`, cada pedido al GraphQL sale de la página que abre Firecrawl, junto con los
+        de los otros competidores; sin pausas entre páginas (no es nuestra IP)."""
+        # Por Firecrawl, la muestra es una sola página de resultados (10): cada página más es otra lectura.
+        self._sample = 10 if firecrawl else SAMPLE
+        if not firecrawl:
+            self._collector = MetaAdsCollector(proxy=proxy)
+            return
+        self._collector = MetaAdsCollector(rate_limit_delay=0, jitter=0)
+        client = self._collector.client
+        client._initialized = True  # no abre facebook.com desde acá: el token es el de la página
+        direct = client._make_graphql_request
+
+        def request(payload: dict[str, str], headers: dict[str, str]) -> Any:
+            try:
+                res = _BATCH.call(payload)
+                return _Reply(res["status"], res["body"])
+            except SourceError:
+                # Firecrawl no está (sin créditos, caído): directo desde acá, con un token propio.
+                client.initialize()
+                payload |= {"lsd": client._tokens.get("lsd", ""), "jazoest": client._calculate_jazoest(client._tokens.get("lsd", ""))}
+                headers["x-fb-lsd"] = payload["lsd"]
+                return direct(payload, headers)
+
+        client._make_graphql_request = request
 
     def search_advertiser(self, query: str, country: str = "AR", active_only: bool = False) -> list[Advertiser]:
         """Id de página, dominio o nombre -> páginas, la que más anuncia en el país primero.
@@ -53,7 +116,7 @@ class MetaSource:
             return [Advertiser(self.platform, query.strip())]
         q = normalize_domain(query) if kind == "domain" else query.strip()
         sample = list(
-            self._collector.search(query=q, country=country, status="ALL", max_results=SAMPLE)
+            self._collector.search(query=q, country=country, status="ALL", max_results=self._sample)
         )
         if active_only:
             sample = [ad for ad in sample if ad.is_active is not False]
@@ -101,7 +164,11 @@ class MetaSource:
         """
         domain = normalize_domain(domain)
         stem = stem_of(domain)
-        sample = list(self._collector.search(query=domain, country=country, status="ACTIVE", max_results=SAMPLE))
+        # La muestra del dominio y el typeahead del nombre a la vez: por Firecrawl van en la misma lectura.
+        with ThreadPoolExecutor(3) as pool:
+            sampled = pool.submit(lambda: list(self._collector.search(query=domain, country=country, status="ACTIVE", max_results=self._sample)))
+            pages = list(pool.map(lambda q: self.search_pages(q, country), dict.fromkeys(filter(None, [name, stem]))))
+        sample = sampled.result()
         if not sample:
             self.check_alive()
         linked, store, names = Counter(), Counter(), {}
@@ -119,7 +186,7 @@ class MetaSource:
         # anuncios hacia epicgames.com es un tercero.
         own = [pid for pid in linked if named_like(names[pid], domain, name) or (linked[pid] * 2 > total and linked[pid] >= MIN_OWN)]
         own.sort(key=lambda pid: (not named_like(names[pid], domain, name), -linked[pid]))
-        typeahead = {p.id: p for q in dict.fromkeys(filter(None, [name, stem])) for p in self.search_pages(q, country)}
+        typeahead = {p.id: p for found in pages for p in found}
         full = name_keys(name)
         exact = [p for p in typeahead.values() if name_keys(p.name) & (full | {stem})]
         exact.sort(key=lambda p: (not p.verified, -(p.likes or 0)))

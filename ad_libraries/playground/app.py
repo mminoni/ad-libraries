@@ -73,7 +73,13 @@ google = GoogleSource(
 )
 # La sesión de Meta no es segura entre hilos: 4 hilos, cada uno con la suya. Con 8 a la vez Meta
 # llegó a devolver listas vacías sin error (15/12, con otra corrida en paralelo desde la misma IP).
-meta_pool = ThreadPoolExecutor(4, thread_name_prefix="meta")
+# ~/.config/ad-libraries/meta-via con "firecrawl" pide Meta desde la página que abre Firecrawl, como
+# Google (directo si Firecrawl falla). Por defecto, directo: por Firecrawl, una búsqueda nueva costó 12 a
+# 22 créditos y 42 a 104 s (16/12), porque Meta limita la página que hace muchos pedidos.
+META_VIA_FILE = Path("~/.config/ad-libraries/meta-via").expanduser()
+META_FIRECRAWL = META_VIA_FILE.exists() and META_VIA_FILE.read_text().strip() == "firecrawl"
+# Por Firecrawl, los 8 competidores a la vez: sus pedidos van en la misma lectura.
+meta_pool = ThreadPoolExecutor(8 if META_FIRECRAWL else 4, thread_name_prefix="meta")
 meta_local = threading.local()
 # Intentos ante un corte, un timeout o un 429, cada uno con una sesión nueva.
 TRIES = 3
@@ -83,7 +89,7 @@ MAX_PAGES = 3
 
 def meta() -> MetaSource:
     if not hasattr(meta_local, "source"):
-        meta_local.source = MetaSource()
+        meta_local.source = MetaSource(firecrawl=META_FIRECRAWL)
     return meta_local.source
 
 
@@ -235,7 +241,7 @@ async def rival_meta(domain: str, name: str, country: str, refresh: bool, produc
                 if page is None:
                     break
             tried.add(page.id)
-            ads = m.list_ads(page, country, active_only=True, limit=12)
+            ads = m.list_ads(page, country, active_only=True, limit=10)  # una página de resultados
             if ads:
                 return {"page": page.to_dict(), "ads": [a.to_dict() for a in ads], "tried": len(tried)}
             if page.ad_count:
@@ -247,7 +253,7 @@ async def rival_meta(domain: str, name: str, country: str, refresh: bool, produc
         return {"page": candidates[0].to_dict() if candidates else None, "ads": [], "tried": len(tried)}
 
     def reset() -> None:
-        meta_local.source = MetaSource()
+        meta_local.source = MetaSource(firecrawl=META_FIRECRAWL)
 
     return await cached(key, refresh, lambda: on_meta(lambda: retrying(f"Meta {domain}", fn, reset)))
 
