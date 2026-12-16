@@ -8,6 +8,7 @@ GOOGLE_ADS_TRANSPARENCY_PROXY o el archivo ~/.config/google-ads-transparency/res
 
 from __future__ import annotations
 
+import re
 import threading
 import unicodedata
 from collections import Counter
@@ -25,6 +26,8 @@ from . import google_firecrawl
 from .google_previews import PreviewSession
 from .models import Ad, Advertiser
 from .query import (
+    _COMPANY,
+    _words,
     kind_of_query,
     name_keys,
     named_like,
@@ -75,8 +78,8 @@ class GoogleSource:
         self._clients: dict[tuple[str, int], GoogleAdsTransparency] = {}
         # Con proxy, las vistas previas van en directo (más rápido) y el proxy queda de respaldo.
         self._preview_session = PreviewSession(proxy) if proxy else None
-        # Cómo se lista: "rpc" (proxy o directo), "firecrawl" (la página pública leída por Firecrawl,
-        # sin tocar Google desde acá) o "fallback" (el RPC y, si falla, Firecrawl).
+        # Cómo se llega al RPC: "rpc" (proxy o directo), "firecrawl" (desde la página que abre
+        # Firecrawl, sin tocar Google desde acá) o "fallback" (el RPC y, si falla, Firecrawl).
         self._via = via
 
     @property
@@ -85,11 +88,13 @@ class GoogleSource:
             return "firecrawl"
         return ("proxy" if self._proxy else "directo") + (" + firecrawl" if self._via == "fallback" else "")
 
-    def _previewer(self) -> GoogleAdsTransparency:
-        """Un cliente que solo lee vistas previas: con Firecrawl no se abre el Transparency Center."""
-        return GoogleAdsTransparency.for_previews(self._preview_session or requests.Session())
+    def _firecrawl(self, country: str) -> GoogleAdsTransparency:
+        """El cliente del RPC por Firecrawl (google_firecrawl.py): no abre nada desde acá."""
+        return google_firecrawl.FirecrawlClient(country, self._preview_session or requests.Session())
 
     def _client(self, country: str) -> GoogleAdsTransparency:
+        if self._via == "firecrawl":
+            return self._firecrawl(country)
         # Un cliente por país y por hilo: la cola corre varios pedidos a la vez y cada cliente
         # cambia su sesión (y su IP de salida) por su cuenta.
         key = (country, threading.get_ident())
@@ -128,13 +133,6 @@ class GoogleSource:
         kind = kind_of_query(query)
         if kind == "id":
             return [Advertiser(self.platform, query.strip())]
-        if self._via == "firecrawl":
-            rows = (
-                google_firecrawl.by_domain(normalize_domain(query), country) if kind == "domain"
-                else google_firecrawl.by_name(_plain(query.strip()), country)
-            )
-            counts = Counter((r["advertiser_id"], r["advertiser_name"]) for r in rows)
-            return [Advertiser(self.platform, a, n, c) for (a, n), c in counts.most_common()]
         g = self._client(country)
         if kind == "domain":
             adv = g.search_advertiser_by_domain(normalize_domain(query))
@@ -163,71 +161,48 @@ class GoogleSource:
     def ads_by_domain(
         self, domain: str, name: str = "", country: str = "AR", limit: int = 8, products: list[str] | None = None
     ) -> tuple[Advertiser | None, list[Ad], bool]:
-        if self._via == "firecrawl":
-            return self._ads_by_domain(domain, name, country, limit, products, firecrawl=True)
-        try:
-            return self._ads_by_domain(domain, name, country, limit, products)
-        except AdsTransparencyError:
-            if self._via != "fallback":
-                raise
-            return self._ads_by_domain(domain, name, country, limit, products, firecrawl=True)
-
-    def _ads_by_domain(
-        self, domain: str, name: str, country: str, limit: int, products: list[str] | None, firecrawl: bool = False
-    ) -> tuple[Advertiser | None, list[Ad], bool]:
         """(anunciante, anuncios activos, dominio compartido) de un competidor.
 
         La búsqueda por dominio trae los creativos que llevan a ese sitio, de quien sea: también
         terceros (los juegos de la tienda de epicgames.com, un revendedor). Vale el anunciante con
         anuncios activos que se llama como la marca o que tiene la mayoría. Si no hay, el anunciante
-        con el nombre exacto de la marca y, después, el de cada producto (`products`), el primero con
-        anuncios activos. Si el nombre es la marca del dominio más otra palabra («Google AdMob») y el
-        dueño del dominio se llama como él (Google LLC), el dominio es compartido: solo vale un
-        anunciante con el nombre completo. El texto y los medios salen de la vista previa de cada
+        con el nombre de la marca y, después, el de cada producto (`products`), el primero con
+        anuncios activos (ver _named). Si el nombre es la marca del dominio más otra palabra («Google
+        AdMob») y el dueño del dominio se llama como él (Google LLC), el dominio es compartido: solo vale
+        un anunciante con el nombre completo. El texto y los medios salen de la vista previa de cada
         creativo (otro host, sin límite por IP).
-
-        Con `firecrawl`, el dominio y el nombre se leen de la página pública (google_firecrawl.py):
-        1 crédito por lectura, sin pedir nada a Google desde acá.
         """
+        try:
+            g = self._client(country)
+            return self._ads_by_domain(g, domain, name, country, limit, products)
+        except AdsTransparencyError:
+            if self._via != "fallback":
+                raise
+            return self._ads_by_domain(self._firecrawl(country), domain, name, country, limit, products)
+
+    def _ads_by_domain(
+        self, g: GoogleAdsTransparency, domain: str, name: str, country: str, limit: int, products: list[str] | None
+    ) -> tuple[Advertiser | None, list[Ad], bool]:
         domain = normalize_domain(domain)
         stem = stem_of(domain)
-        g = self._previewer() if firecrawl else self._client(country)
-        # Una página: un solo pedido.
-        rows = google_firecrawl.by_domain(domain, country) if firecrawl else g.search_creatives(domain=domain, count=40)
+        rows = g.search_creatives(domain=domain, count=40)  # una página: un solo pedido
         counts = Counter(r["advertiser_id"] for r in rows)
         active = Counter(r["advertiser_id"] for r in rows if r["active"])
         names = {r["advertiser_id"]: r["advertiser_name"] for r in rows}
         named = {a for a in counts if named_like(names[a], domain, name)}
-        if firecrawl:
-            # La página lista solo activos, de muchos revendedores: vale el que más tiene si llega a un
-            # tercio (Stanley: PMI 16 de 40, Pacific Market 10, el resto menos).
-            top = counts.most_common(1)[0][0] if counts else ""
-            mine = [a for a in counts if a in named or (a == top and counts[a] * 3 >= len(rows))]
-        else:
-            mine = [a for a in counts if a in named or counts[a] * 2 > len(rows)]
+        # El que más creativos tiene vale si llega a un tercio: un dominio con revendedores reparte el
+        # resto (Stanley: PMI 16 de 40, Pacific Market 10, cada revendedor menos).
+        top = counts.most_common(1)[0][0] if counts else ""
+        mine = [a for a in counts if a in named or (a == top and counts[a] * 3 >= len(rows))]
         shared = shared_domain(domain, name) and any(stem in name_keys(names[a]) for a in mine)
         own = [] if shared else [a for a in mine if active[a]]
         best, note = None, f"sus anuncios llevan a {domain}"
         if own:
             best = min(own, key=lambda a: (a not in named, -active[a]))
-        if firecrawl and best and best not in named and name:
-            # La página solo lista activos: en un dominio que es también una tienda (epicgames.com) la
-            # mayoría activa puede ser un tercero. Si hay un anunciante con el nombre de la marca, es él.
-            found, found_rows = self._named_firecrawl(name, "", country)
-            if found:
-                best, rows, note = found.id, found_rows, "anunciante con ese nombre"
-                names[best], counts[best] = found.name, found.ad_count
         else:
             for label in [name, *([] if shared else products or [])]:
-                if not label:
-                    continue
-                exclude = stem if shared else ""
-                if firecrawl:
-                    found, found_rows = self._named_firecrawl(label, exclude, country)
-                else:
-                    found = self._named(g, label, exclude)
-                    found_rows = g.search_creatives(found.id, limit, active_only=True) if found else []
-                if found and found_rows:
+                found, found_rows = self._named(g, label, domain, country, limit, exclude=stem if shared else "") if label else (None, [])
+                if found:
                     best, rows = found.id, found_rows
                     names[best], counts[best] = found.name, found.ad_count or len(found_rows)
                     note = "anunciante con ese nombre" if label == name else f"anunciante de su producto {label}"
@@ -288,34 +263,48 @@ class GoogleSource:
             for r, (fmt, content) in zip(rows, previews)
         ]
 
-    def _named(self, g: GoogleAdsTransparency, label: str, exclude: str = "") -> Advertiser | None:
-        """El anunciante cuyo nombre es exactamente `label`, sin la razón social; el que más anuncia.
-        `exclude`: una forma de nombre que no vale (el dueño de un dominio compartido)."""
-        want = name_keys(label)
-        found = [s["1"] for s in g.search_suggestions(_plain(label)) if "1" in s]
-        found = [s for s in found if name_keys(s.get("1", "")) & want and exclude not in name_keys(s.get("1", ""))]
-        if not found:
-            return None
-        best = max(found, key=lambda s: g._suggestion_to_advertiser(s)["ad_count"] or 0)
-        return Advertiser(self.platform, best.get("2", ""), best.get("1", ""), g._suggestion_to_advertiser(best)["ad_count"])
+    def _named(
+        self, g: GoogleAdsTransparency, label: str, domain: str, country: str, limit: int, exclude: str = ""
+    ) -> tuple[Advertiser | None, list[dict]]:
+        """El anunciante de la marca `label` y sus anuncios activos.
 
-    def _named_firecrawl(self, label: str, exclude: str, country: str) -> tuple[Advertiser | None, list[dict]]:
-        """Como _named, por el buscador de la página pública: la primera sugerencia para `label`, si
-        se llama así; con sus anuncios activos (la página ya los lista)."""
-        want = name_keys(label)
-        rows = [
-            r for r in google_firecrawl.by_name(_plain(label), country)
-            if name_keys(r["advertiser_name"]) & want and exclude not in name_keys(r["advertiser_name"])
-        ]
-        if not rows:
-            return None, []
-        best, n = Counter(r["advertiser_id"] for r in rows).most_common(1)[0]
-        return Advertiser(self.platform, best, next(r["advertiser_name"] for r in rows if r["advertiser_id"] == best), n), rows
+        Entre las sugerencias, las que tienen todas las palabras de `label` (sin la razón social):
+        primero las del país pedido, después las que más anuncian; se prueban las 3 primeras. El nombre
+        solo no alcanza («Notion Limited» es una editorial): vale una del país pedido o una cuyas vistas
+        previas llevan al dominio. `exclude`: una forma de nombre que no vale (el dueño de un dominio
+        compartido)."""
+        want = {w for w in _words(label) if w not in _COMPANY}
+        found = [s["1"] for s in g.search_suggestions(_plain(label)) if "1" in s]
+        found = [s for s in found if want <= set(_words(s.get("1", ""))) and exclude not in name_keys(s.get("1", ""))]
+        found.sort(key=lambda s: (s.get("3") != country, -(g._suggestion_to_advertiser(s)["ad_count"] or 0)))
+        found = found[:3]
+        with ThreadPoolExecutor(3) as pool:  # por Firecrawl, los 3 van en la misma lectura
+            listed = list(pool.map(lambda s: g.search_creatives(s.get("2", ""), limit, active_only=True), found))
+        for s, rows in zip(found, listed):
+            if rows and (s.get("3") == country or self._links_to(g, rows, domain)):
+                return Advertiser(self.platform, s.get("2", ""), s.get("1", ""), g._suggestion_to_advertiser(s)["ad_count"]), rows
+        return None, []
+
+    def _links_to(self, g: GoogleAdsTransparency, rows: list[dict], domain: str) -> bool:
+        """¿Alguna de las vistas previas (hasta 8) nombra el dominio? Llevan el link de destino. Vale el
+        nombre del dominio seguido de un punto y no pegado a otra palabra: notion.so o www.notion.com,
+        no skinnotion.com.au."""
+        site = re.compile(rf"(?<![a-z0-9-]){re.escape(stem_of(domain))}\.")
+
+        def mentions(link: str) -> bool:
+            try:
+                return bool(site.search(g._previews.get(link, timeout=20).text.lower()))
+            except requests.RequestException:
+                return False
+
+        links = [r["preview"] for r in rows if "content.js" in r["preview"]][:8]
+        with ThreadPoolExecutor(8) as pool:
+            return any(pool.map(mentions, links))
 
     def list_ads(self, advertiser: Advertiser, country: str = "AR", active_only: bool = True, limit: int = 10) -> list[Ad]:
         if self._via == "firecrawl":
-            rows = google_firecrawl.by_advertiser(advertiser.id, country, active_only)[:limit]
-            return self._ads(self._previewer(), rows, advertiser, country)
+            rows = google_firecrawl.advertiser_page(advertiser.id, country, active_only)[:limit]
+            return self._ads(self._firecrawl(country), rows, advertiser, country)
         g = self._client(country)
         ads = []
         for creative in g.search_creatives(advertiser.id, limit, active_only=active_only):

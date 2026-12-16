@@ -1,17 +1,16 @@
-"""El listado de Google Transparency leído por Firecrawl, en vez del RPC.
+"""Google Transparency por Firecrawl: el mismo RPC, llamado desde la página que abre Firecrawl.
 
-Firecrawl abre la página pública con su navegador y su IP y devuelve el HTML ya armado (rawHtml):
-no pasa por nuestro proxy ni por nuestra IP, así que no lo frena un bloqueo de Google. Cada página
-cuesta 1 crédito (también si Firecrawl la tiene en su caché).
+Firecrawl abre adstransparency.google.com con su navegador y su IP, y un script en esa página llama
+al RPC interno (SearchCreatives, SearchSuggestions…) como lo hace la propia página. No pasa por nuestro
+proxy ni por nuestra IP, así que no lo frena un bloqueo, y trae lo mismo que el RPC directo: estado
+activo, fechas y el link de la vista previa de cada creativo.
 
-- Dominio: la página muestra 4 creativos y el botón «See all ads», que se aprieta para ver 40, cada
-  uno con su anunciante.
-- Nombre: se escribe en el buscador y se elige la primera sugerencia, como haría una persona; la
-  página pasa a listar los anuncios de ese anunciante (y de sus cuentas con el mismo nombre).
-- Anunciante: 40 creativos.
-Cada creativo trae su imagen (simgad), la miniatura de YouTube, la copia de un aviso de hotel o el
-script de su vista previa content.js, que se lee como siempre (otro host, sin bloqueo). Con fechas de
-ayer a hoy, la página solo lista lo que estuvo en circulación: los activos. No trae fechas por creativo.
+Cada lectura de Firecrawl cuesta 1 crédito y tarda unos 5 s, haga uno o treinta pedidos: los pedidos
+que llegan juntos (los competidores de una marca se piden todos a la vez) se juntan en una sola
+lectura y corren en paralelo dentro de la página. El plan de Firecrawl permite 2 lecturas a la vez.
+
+`advertiser_page` lee la página pública de un anunciante (los creativos activos con su imagen o su
+vista previa) para «Buscar a mano», que pide de a un anunciante.
 """
 
 from __future__ import annotations
@@ -20,10 +19,17 @@ import datetime as dt
 import html
 import json
 import re
+import threading
 import time
+from concurrent.futures import Future
 from typing import Any
 
 import requests
+from google_ads_transparency_mcp.scraper import (
+    REGIONS,
+    AdsTransparencyError,
+    GoogleAdsTransparency,
+)
 
 from .competitors import UNAVAILABLE, ReaderUnavailable, firecrawl_key
 from .models import SourceError
@@ -31,8 +37,94 @@ from .models import SourceError
 SCRAPE = "https://api.firecrawl.dev/v2/scrape"
 BASE = "https://adstransparency.google.com"
 # Firecrawl guarda la página: una lectura de hace menos de 1 h vuelve en 2-3 s en vez de 5-8. Con
-# acciones (apretar o escribir) no se usa: la página depende de ellas.
+# acciones (un script) no se usa: lo que vuelve es lo que el script trae ahora.
 MAX_AGE_MS = 3600 * 1000
+# Cuánto se espera a que lleguen más pedidos antes de hacer la lectura.
+WINDOW_S = 0.4
+
+
+def _scrape(body: dict[str, Any]) -> dict[str, Any]:
+    for wait in (5, 10, 0):
+        resp = requests.post(SCRAPE, json=body, headers={"Authorization": f"Bearer {firecrawl_key()}"}, timeout=150)
+        if resp.status_code != 429 or not wait:
+            break
+        # Límite de pedidos por minuto del plan: se espera lo que pide y se vuelve a probar.
+        time.sleep(float(resp.headers.get("Retry-After") or wait))
+    if resp.status_code in UNAVAILABLE:
+        raise ReaderUnavailable(f"Firecrawl respondió {resp.status_code} al leer Google Transparency")
+    if not resp.ok:
+        raise SourceError(f"Firecrawl no pudo leer {body['url']}: {resp.status_code} {resp.text[:200]}")
+    return resp.json()["data"]
+
+
+# Corre los pedidos en paralelo desde la página y devuelve [{status, body}] en el mismo orden.
+_RUN = """(async () => {
+const calls = %s;
+const out = await Promise.all(calls.map(async ([path, body, authuser]) => {
+  try {
+    const r = await fetch(path + '?authuser=' + authuser, {method: 'POST',
+      headers: {'content-type': 'application/x-www-form-urlencoded'}, body: 'f.req=' + encodeURIComponent(JSON.stringify(body))});
+    return {status: r.status, body: await r.text()};
+  } catch (e) { return {status: 0, body: String(e)}; }
+}));
+return JSON.stringify(out);
+})()"""
+
+
+def _run(calls: list[tuple[str, dict[str, Any], str]]) -> list[dict[str, Any]]:
+    data = _scrape({
+        "url": f"{BASE}/?region=anywhere",
+        "formats": ["rawHtml"],
+        "actions": [{"type": "wait", "milliseconds": 500}, {"type": "executeJavascript", "script": _RUN % json.dumps(calls)}],
+    })
+    return json.loads(data["actions"]["javascriptReturns"][0]["value"])
+
+
+_lock = threading.Lock()
+_pending: list[tuple[tuple[str, dict[str, Any], str], Future[dict[str, Any]]]] = []
+
+
+def _flush() -> None:
+    with _lock:
+        batch = _pending[:]
+        _pending.clear()
+    try:
+        results = _run([call for call, _ in batch])
+    except (requests.RequestException, SourceError, KeyError, IndexError, ValueError) as exc:
+        # La lectura falló: falla cada pedido, con su causa (si no, quedan esperando).
+        for _, fut in batch:
+            fut.set_exception(exc)
+        return
+    for (call, fut), res in zip(batch, results):
+        if res["status"] == 200:
+            fut.set_result(json.loads(res["body"]))
+        else:
+            fut.set_exception(AdsTransparencyError(f"{call[0]} por Firecrawl respondió {res['status']}: {res['body'][:200]}"))
+
+
+def rpc(path: str, req_body: dict[str, Any], authuser: str = "") -> dict[str, Any]:
+    """Un pedido al RPC, hecho junto con los que lleguen en los próximos WINDOW_S segundos."""
+    fut: Future[dict[str, Any]] = Future()
+    with _lock:
+        _pending.append(((path, req_body, authuser), fut))
+        if len(_pending) == 1:
+            threading.Timer(WINDOW_S, _flush).start()
+    return fut.result(timeout=300)
+
+
+class FirecrawlClient(GoogleAdsTransparency):
+    """El cliente del RPC con los pedidos por Firecrawl y las vistas previas por `previews` (directo)."""
+
+    def __init__(self, region: str, previews: requests.Session):
+        # Sin el __init__ del cliente: ese abre el Transparency Center desde acá para tomar cookies.
+        self.preview_session = previews
+        self._region = region
+        self._use_region = region != "anywhere"
+        self._region_num = REGIONS[region]["1"] if self._use_region else 0
+
+    def _rpc(self, path: str, req_body: dict[str, Any], authuser: str = "") -> dict[str, Any]:
+        return rpc(path, req_body, authuser)
+
 
 _IDS = re.compile(r"/advertiser/(AR\d+)/creative/(CR\d+)")
 _NAME = re.compile(r'class="advertiser-name[^"]*"[^>]*>([^<]*)<')
@@ -46,43 +138,6 @@ TEXT_WIDTH = "348"
 # La biblioteca no muestra algunos creativos («Sorry, we're not able to show you this ad»): no hay
 # nada que mostrar de ellos, así que no se listan.
 HIDDEN = "not able to show you this ad"
-
-# Esperas medidas: con 1,5 s la página ya mostró el botón y, tras apretarlo, los 40 creativos.
-_EXPAND = [
-    {"type": "wait", "milliseconds": 1500},
-    {"type": "executeJavascript", "script": "document.querySelector('.grid-expansion-button')?.click()"},
-    {"type": "wait", "milliseconds": 1500},
-]
-
-
-def _search(name: str) -> list[dict[str, Any]]:
-    return [
-        {"type": "wait", "milliseconds": 1000},
-        {"type": "click", "selector": "input"},
-        {"type": "write", "text": name},
-        {"type": "wait", "milliseconds": 2000},
-        {"type": "executeJavascript", "script": "document.querySelector('material-select-item')?.click()"},
-        {"type": "wait", "milliseconds": 2500},
-    ]
-
-
-def _page(url: str, actions: list[dict[str, Any]] | None = None) -> str:
-    body: dict[str, Any] = {"url": url, "formats": ["rawHtml"]}
-    if actions:
-        body["actions"] = actions
-    else:
-        body["maxAge"] = MAX_AGE_MS
-    for wait in (5, 10, 0):
-        resp = requests.post(SCRAPE, json=body, headers={"Authorization": f"Bearer {firecrawl_key()}"}, timeout=120)
-        if resp.status_code != 429 or not wait:
-            break
-        # Límite de pedidos por minuto del plan: se espera lo que pide y se vuelve a probar.
-        time.sleep(float(resp.headers.get("Retry-After") or wait))
-    if resp.status_code in UNAVAILABLE:
-        raise ReaderUnavailable(f"Firecrawl respondió {resp.status_code} al leer Google Transparency")
-    if not resp.ok:
-        raise SourceError(f"Firecrawl no pudo leer {url}: {resp.status_code} {resp.text[:200]}")
-    return resp.json()["data"]["rawHtml"]
 
 
 def _rows(page: str) -> list[dict[str, Any]]:
@@ -116,24 +171,10 @@ def _rows(page: str) -> list[dict[str, Any]]:
     return rows
 
 
-def _url(path: str, region: str, **params: str) -> str:
-    today = dt.date.today()
-    query = {"region": region, **params, "start-date": str(today - dt.timedelta(days=1)), "end-date": str(today)}
-    return f"{BASE}{path}?" + "&".join(f"{k}={v}" for k, v in query.items())
-
-
-def by_domain(domain: str, region: str) -> list[dict[str, Any]]:
-    """Los creativos activos que llevan a `domain`, hasta 40, de quien sea."""
-    return _rows(_page(_url("/", region, domain=domain), _EXPAND))
-
-
-def by_name(name: str, region: str) -> list[dict[str, Any]]:
-    """Los creativos activos del anunciante que el buscador sugiere primero para `name` (puede no
-    llamarse así: quien llama compara el nombre)."""
-    return _rows(_page(_url("/", region), _search(name)))
-
-
-def by_advertiser(advertiser_id: str, region: str, active_only: bool = True) -> list[dict[str, Any]]:
-    """Los creativos de un anunciante: hasta 40, los activos si `active_only`."""
-    url = _url(f"/advertiser/{advertiser_id}", region) if active_only else f"{BASE}/advertiser/{advertiser_id}?region={region}"
-    return _rows(_page(url))
+def advertiser_page(advertiser_id: str, region: str, active_only: bool = True) -> list[dict[str, Any]]:
+    """Los creativos de la página de un anunciante: hasta 40, los activos (de ayer a hoy) si `active_only`."""
+    url = f"{BASE}/advertiser/{advertiser_id}?region={region}"
+    if active_only:
+        today = dt.date.today()
+        url += f"&start-date={today - dt.timedelta(days=1)}&end-date={today}"
+    return _rows(_scrape({"url": url, "formats": ["rawHtml"], "maxAge": MAX_AGE_MS})["rawHtml"])

@@ -57,10 +57,10 @@ PROXY_FILE = Path("~/.config/ad-libraries/proxy").expanduser()
 # Firecrawl).
 GOOGLE_VIA_FILE = Path("~/.config/ad-libraries/google-via").expanduser()
 GOOGLE_VIA = GOOGLE_VIA_FILE.read_text().strip() if GOOGLE_VIA_FILE.exists() else "firecrawl"
-# Por Firecrawl tampoco sale de nuestra IP: 3 a la vez, igual que por el proxy.
+# Por Firecrawl, los 8 competidores a la vez: sus pedidos se juntan en una misma lectura.
 google_queue = (
-    GoogleQueue(gap=GOOGLE_INTERVAL, workers=3, cooldown=0)
-    if PROXY_FILE.exists() or GOOGLE_VIA == "firecrawl"
+    GoogleQueue(gap=GOOGLE_INTERVAL, workers=8, cooldown=0) if GOOGLE_VIA == "firecrawl"
+    else GoogleQueue(gap=GOOGLE_INTERVAL, workers=3, cooldown=0) if PROXY_FILE.exists()
     else GoogleQueue(gap=GOOGLE_INTERVAL)
 )
 google = GoogleSource(
