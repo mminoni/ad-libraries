@@ -47,7 +47,8 @@ const out = await Promise.all(calls.map(async ([path, body, authuser]) => {
 }));
 return JSON.stringify(out);
 })()"""
-_BATCH = PageBatch(f"{BASE}/?region=anywhere", _RUN)
+# 1 s de espera junta en una lectura los pedidos de todos los competidores (plan gratis: 10 por minuto).
+_BATCH = PageBatch(f"{BASE}/?region=anywhere", _RUN, window=1.0)
 
 
 def rpc(path: str, req_body: dict[str, Any], authuser: str = "") -> dict[str, Any]:

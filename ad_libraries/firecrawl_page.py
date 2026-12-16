@@ -6,7 +6,9 @@ pasan por nuestra IP ni por un proxy: no los frena un bloqueo ni un límite de p
 
 Cada lectura cuesta 1 crédito y tarda unos 5-8 s, haga uno o treinta pedidos. Los que llegan juntos
 (los competidores de una marca se piden todos a la vez) esperan WINDOW_S y van en la misma lectura,
-en paralelo dentro de la página. El plan de Firecrawl permite 2 lecturas a la vez.
+en paralelo dentro de la página. El plan gratis de Firecrawl (el de Matías) permite 2 lecturas a la vez
+y 10 por minuto: las de acá van de a 2 y a lo sumo READS_PER_MIN por minuto, y esperan su turno en vez
+de recibir un 429. Queda lugar para la lectura del sitio de la marca, que hace read-competitors.ts.
 """
 
 from __future__ import annotations
@@ -28,12 +30,31 @@ SCRAPE = "https://api.firecrawl.dev/v2/scrape"
 # Cuánto se espera a que lleguen más pedidos antes de hacer la lectura.
 WINDOW_S = 0.4
 MAX_CALLS = 10
+# Lecturas por minuto y a la vez desde este proceso (plan gratis: 10 y 2, contando la del sitio).
+READS_PER_MIN = 8
+_slots = threading.BoundedSemaphore(2)
+_turns = threading.Lock()
+_started: list[float] = []
+
+
+def _wait_turn() -> None:
+    """Espera hasta que una lectura más no pase de READS_PER_MIN en los últimos 60 s."""
+    with _turns:
+        while True:
+            now = time.monotonic()
+            _started[:] = [t for t in _started if now - t < 60]
+            if len(_started) < READS_PER_MIN:
+                _started.append(now)
+                return
+            time.sleep(60 - (now - _started[0]) + 0.05)
 
 
 def scrape(body: dict[str, Any]) -> dict[str, Any]:
-    """Una lectura de Firecrawl; espera y reintenta ante su límite por minuto (429)."""
+    """Una lectura de Firecrawl, en su turno; espera y reintenta ante su límite por minuto (429)."""
     for wait in (5, 10, 0):
-        resp = requests.post(SCRAPE, json=body, headers={"Authorization": f"Bearer {firecrawl_key()}"}, timeout=150)
+        _wait_turn()
+        with _slots:
+            resp = requests.post(SCRAPE, json=body, headers={"Authorization": f"Bearer {firecrawl_key()}"}, timeout=150)
         if resp.status_code != 429 or not wait:
             break
         time.sleep(float(resp.headers.get("Retry-After") or wait))
