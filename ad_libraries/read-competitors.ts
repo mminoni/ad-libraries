@@ -14,7 +14,10 @@
 // (para comparar modelos sobre la misma página y la misma búsqueda, sin créditos).
 // ADSGPT_MODELO=<id>: otro modelo en lugar del de AdsGPT, solo para medir.
 //
-// Uso: bun run --preload <preload> read-competitors.ts <url> <salida.json>
+// El país del playground (si no es ALL) va a Firecrawl como ubicación de la lectura: despegar.com leído
+// desde EE. UU. es el sitio global y sus competidores, Booking y Expedia; desde AR, el argentino.
+//
+// Uso: bun run --preload <preload> read-competitors.ts <url> <salida.json> [país]
 import { createHash } from 'node:crypto'
 import { existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs'
 import { join } from 'node:path'
@@ -135,14 +138,15 @@ function firecrawlStatus(error: unknown): number | undefined {
 
 const started = performance.now()
 const seconds = () => ((performance.now() - started) / 1000).toFixed(1)
-const [url, out] = process.argv.slice(2)
+const [url, out, where] = process.argv.slice(2)
 const { domain } = brandKeysOf(url)
 // Lo mismo que lee readPage para el texto, las imágenes y el lugar (settlePlace lee el HTML).
 const scraped = await firecrawl()
   .scrape(url, {
     formats: ['images', 'markdown', 'rawHtml'],
     actions: [{ script: REAL_IMAGES_SCRIPT, type: 'executeJavascript' }],
-    onlyMainContent: true
+    onlyMainContent: true,
+    ...(where && where !== 'ALL' ? { location: { country: where } } : {})
   })
   .catch((error: unknown) => {
     const status = firecrawlStatus(error)

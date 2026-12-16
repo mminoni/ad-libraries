@@ -4,6 +4,8 @@ from __future__ import annotations
 
 import json
 import re
+import threading
+import time
 import unicodedata
 from collections import Counter
 from dataclasses import dataclass
@@ -74,6 +76,21 @@ class _Reply:
         return json.loads(self.text.removeprefix("for (;;);"))
 
 
+# Desde nuestra IP, un pedido al GraphQL de Meta cada DIRECT_GAP_S como mucho, entre todos los hilos:
+# Meta limita la IP tras una ráfaga (la evaluación, con ~6 pedidos por competidor y varios a la vez).
+DIRECT_GAP_S = 1.0
+_direct_lock = threading.Lock()
+_direct_last = [0.0]
+
+
+def _pace_direct() -> None:
+    with _direct_lock:
+        wait = _direct_last[0] + DIRECT_GAP_S - time.monotonic()
+        if wait > 0:
+            time.sleep(wait)
+        _direct_last[0] = time.monotonic()
+
+
 class MetaSource:
     platform = "meta"
 
@@ -86,6 +103,15 @@ class MetaSource:
         if not firecrawl:
             # Por el proxy, una salida que no responde se deja rápido: quien llama prueba otra.
             self._collector = MetaAdsCollector(proxy=proxy, timeout=15, max_retries=1) if proxy else MetaAdsCollector()
+            if not proxy:
+                client = self._collector.client
+                send = client._make_graphql_request
+
+                def paced(payload: dict[str, str], headers: dict[str, str]) -> Any:
+                    _pace_direct()
+                    return send(payload, headers)
+
+                client._make_graphql_request = paced
             return
         self._collector = MetaAdsCollector(rate_limit_delay=0, jitter=0)
         client = self._collector.client

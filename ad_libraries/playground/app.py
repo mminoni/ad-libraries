@@ -71,18 +71,19 @@ google = GoogleSource(
     # La copia de un anuncio de texto no cambia: 30 días por creativo.
     previews=DiskCache(cache.root / "google-previews", 30 * 86400),
 )
-# Por dónde sale Meta (~/.config/ad-libraries/meta-via): "proxy" (por defecto si hay proxy), "directo"
-# o "firecrawl". Meta limita una IP tras una ráfaga: por el proxy cada hilo tiene su sesión y su
-# salida (Netsocks da otra IP por conexión), con la pausa de la librería entre pedidos de una misma
-# salida; si una salida falla, otra, y la última vez directo. Por Firecrawl, una búsqueda nueva costó
-# 12 a 22 créditos y 42 a 104 s (16/12), porque Meta limita la página que hace muchos pedidos.
+# Por dónde sale Meta (~/.config/ad-libraries/meta-via): "directo" (por defecto), "proxy" o "firecrawl".
+# Directo, los pedidos al GraphQL van de a uno con una pausa (meta.py, DIRECT_GAP_S) y, si Meta limita
+# igual, el intento siguiente sale por el proxy, por otra IP. Por el proxy primero, Meta limitó las
+# salidas de Netsocks con 8 a la vez (16/12, 03:45), y una de cada 3 conexiones falló (504, timeout).
+# Por Firecrawl, una búsqueda nueva costó 12 a 22 créditos y 42 a 104 s (16/12).
 META_VIA_FILE = Path("~/.config/ad-libraries/meta-via").expanduser()
-META_VIA = META_VIA_FILE.read_text().strip() if META_VIA_FILE.exists() else ("proxy" if PROXY_FILE.exists() else "directo")
+META_VIA = META_VIA_FILE.read_text().strip() if META_VIA_FILE.exists() else "directo"
 META_FIRECRAWL = META_VIA == "firecrawl"
-META_PROXY = PROXY_FILE.read_text().strip() if META_VIA == "proxy" else None
-# La sesión de Meta no es segura entre hilos: cada hilo tiene la suya. Directo, 4 (con 8 desde la misma
-# IP Meta llegó a devolver listas vacías); por el proxy o Firecrawl, los 8 competidores a la vez.
-meta_pool = ThreadPoolExecutor(4 if META_VIA == "directo" else 8, thread_name_prefix="meta")
+PROXY = PROXY_FILE.read_text().strip() if PROXY_FILE.exists() else None
+META_PROXY = PROXY if META_VIA == "proxy" else None
+# La sesión de Meta no es segura entre hilos: cada hilo tiene la suya; los 8 competidores a la vez
+# (directo, la pausa entre pedidos los ordena).
+meta_pool = ThreadPoolExecutor(8, thread_name_prefix="meta")
 # La página de Meta de cada competidor, por mucho tiempo: una búsqueda nueva lista sus anuncios con un
 # solo pedido, sin buscarla. Si un día lista 0, se busca de nuevo.
 meta_page_ids = DiskCache(cache.root / "meta-paginas", 90 * 86400)
@@ -228,7 +229,9 @@ async def brand(request: Request) -> JSONResponse:
         loop.call_soon_threadsafe(prefetch, read["competitors"], country, read["brand"])
 
     try:
-        body = await cached(["marca", domain], refresh, lambda: asyncio.to_thread(read_competitors, domain, early), brands)
+        # Por país: el sitio puede ser otro según desde dónde se lee (ALL, como antes, sin país).
+        key = ["marca", domain] if country == "ALL" else ["marca", domain, country]
+        body = await cached(key, refresh, lambda: asyncio.to_thread(read_competitors, domain, country, early), brands)
     finally:
         early_reads.pop(domain, None)
     prefetch(body["data"]["competitors"], country, body["data"].get("name", ""))
@@ -256,10 +259,10 @@ async def rival_meta(domain: str, name: str, country: str, refresh: bool, produc
     before = cache.get(key, expired=True)
     had_ads = bool(before and before[0]["ads"] and time.time() - before[1] < 7 * 86400)
 
-    direct: list[MetaSource] = []  # el último intento por el proxy sale directo
+    other: list[MetaSource] = []  # la sesión de otra salida para el intento siguiente
 
     def fn() -> dict[str, Any]:
-        m = direct[0] if direct else meta()
+        m = other[-1] if other else meta()
         known = meta_page_ids.get([domain, country])
         if known:
             page = Advertiser(**known[0])
@@ -292,12 +295,14 @@ async def rival_meta(domain: str, name: str, country: str, refresh: bool, produc
 
     def reset() -> None:
         resets.append(None)
-        if META_PROXY and len(resets) == TRIES - 1:
-            direct.append(MetaSource())
-        else:  # otra sesión; por el proxy, otra salida
+        if META_VIA == "directo" and PROXY:  # directo falló: por el proxy, cada vez por otra salida
+            other.append(MetaSource(proxy=PROXY))
+        elif META_PROXY and len(resets) == TRIES - 1:  # por el proxy, la última vez directo
+            other.append(MetaSource())
+        else:
             meta_local.source = MetaSource(proxy=META_PROXY, firecrawl=META_FIRECRAWL)
 
-    return await cached(key, refresh, lambda: on_meta(lambda: retrying(f"Meta {domain}", fn, reset, on_block=bool(META_PROXY))))
+    return await cached(key, refresh, lambda: on_meta(lambda: retrying(f"Meta {domain}", fn, reset, on_block=bool(PROXY))))
 
 
 async def rival_google(domain: str, name: str, country: str, refresh: bool, products: list[str]) -> dict[str, Any]:

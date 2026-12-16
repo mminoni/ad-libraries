@@ -47,17 +47,18 @@ def firecrawl_key() -> str:
         raise ReaderUnavailable(f"No está la clave de Firecrawl en {FIRECRAWL_KEY_FILE}") from exc
 
 
-def read_competitors(domain: str, early: Callable[[list[dict[str, str]]], None] = lambda _: None) -> dict[str, Any]:
+def read_competitors(domain: str, country: str = "ALL", early: Callable[[dict[str, Any]], None] = lambda _: None) -> dict[str, Any]:
     """{name, domain, country, market, category, summary, competitors: [{name, domain, reason}]}.
 
-    `early` recibe los competidores que GPT nombró con su sitio apenas responde, antes de que se
-    busquen por nombre los que vinieron sin sitio (unos 5 s antes de la lista final)."""
+    `country` (si no es ALL): desde dónde se lee el sitio, que puede cambiar con el país.
+    `early` recibe la marca y los competidores que GPT nombró con su sitio apenas responde, antes de
+    que se busquen por nombre los que vinieron sin sitio (unos 5 s antes de la lista final)."""
     env = {**os.environ, "ADSGPT_REPO": ADSGPT_REPO, "FIRECRAWL_API_KEY": firecrawl_key()}
     with tempfile.TemporaryDirectory() as tmp:
         out, err = Path(tmp) / "brand.json", Path(tmp) / "stderr.txt"
         with err.open("w") as err_file:
             proc = subprocess.Popen(
-                ["bun", "run", "--preload", PRELOAD, str(RUNNER), f"https://{domain}", str(out)],
+                ["bun", "run", "--preload", PRELOAD, str(RUNNER), f"https://{domain}", str(out), country],
                 cwd=Path(ADSGPT_REPO) / "apps" / "server",
                 env=env,
                 stdout=subprocess.PIPE,
@@ -79,6 +80,8 @@ def read_competitors(domain: str, early: Callable[[list[dict[str, str]]], None] 
         if returncode == 3:
             raise ReaderUnavailable(f"Firecrawl no está disponible al leer {domain}: {stderr.strip().splitlines()[-1]}")
         if returncode != 0 or not out.exists():
-            tail = (stderr or "".join(lines)).strip().splitlines()[-3:]
+            text = (stderr or "".join(lines)).strip().splitlines()
+            # El error de Firecrawl trae su mensaje en una línea "message"; si no, las últimas.
+            tail = [line.strip() for line in text if '"message"' in line][:2] or text[-3:]
             raise SourceError(f"AdsGPT no pudo leer {domain}: {' '.join(tail)[:400]}")
         return json.loads(out.read_text())
