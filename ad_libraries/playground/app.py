@@ -51,11 +51,12 @@ GOOGLE_INTERVAL = float(os.environ.get("AD_LIBRARIES_GOOGLE_INTERVAL", "0"))
 PROXY_FILE = Path("~/.config/ad-libraries/proxy").expanduser()
 # Por el proxy cada conexión sale por otra IP: 3 pedidos a la vez (con 8 el proxy se saturó) y un
 # bloqueo no frena la cola. En directo, de a uno y 15 min sin pedir tras un bloqueo.
-# ~/.config/ad-libraries/google-via elige cómo se listan los anuncios de Google: "firecrawl" (la página
-# pública leída por Firecrawl, 1 crédito por página, sin pedir nada a Google desde acá), "fallback"
-# (el RPC y, si falla, Firecrawl) o, sin el archivo, solo el RPC.
+# Cómo se listan los anuncios de Google: por defecto "firecrawl" (la página pública leída por Firecrawl,
+# 1 crédito por lectura, sin pedir nada a Google desde acá: no lo frena un bloqueo). Con
+# ~/.config/ad-libraries/google-via se elige "rpc" (proxy o directo) o "fallback" (el RPC y, si falla,
+# Firecrawl).
 GOOGLE_VIA_FILE = Path("~/.config/ad-libraries/google-via").expanduser()
-GOOGLE_VIA = GOOGLE_VIA_FILE.read_text().strip() if GOOGLE_VIA_FILE.exists() else "rpc"
+GOOGLE_VIA = GOOGLE_VIA_FILE.read_text().strip() if GOOGLE_VIA_FILE.exists() else "firecrawl"
 # Por Firecrawl tampoco sale de nuestra IP: 3 a la vez, igual que por el proxy.
 google_queue = (
     GoogleQueue(gap=GOOGLE_INTERVAL, workers=3, cooldown=0)

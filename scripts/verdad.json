@@ -1,0 +1,5730 @@
+{
+ "casos": [
+  {
+   "marca": "fravega.com",
+   "dominio": "fravega.com",
+   "nombre": "Frávega",
+   "pais": "AR",
+   "alias": [],
+   "google": {
+    "anuncia": true,
+    "ids": [
+     "AR04274173469534453761"
+    ],
+    "activos": 30,
+    "nombres": [
+     "Fravega Saciei"
+    ],
+    "nota": ""
+   },
+   "meta": {
+    "anuncia": true,
+    "ids": [
+     "246298762055609"
+    ],
+    "activos": 30,
+    "nombres": [
+     "Frávega"
+    ],
+    "nota": ""
+   },
+   "motivo": "Frávega es una tienda online y con sucursales que ofrece electrodomésticos, tecnología, muebles y artículos para el hogar. Cuenta con ofertas, cuotas, envíos a todo el país y retiro gratis en más de 100 sucursales.",
+   "marca_nombre": ""
+  },
+  {
+   "marca": "fravega.com",
+   "dominio": "naldo.com.ar",
+   "nombre": "Naldo",
+   "pais": "AR",
+   "alias": [],
+   "google": {
+    "anuncia": true,
+    "ids": [
+     "AR13085944909079248897"
+    ],
+    "activos": 30,
+    "nombres": [
+     "Naldo Lombardi S.A."
+    ],
+    "nota": ""
+   },
+   "meta": {
+    "anuncia": true,
+    "ids": [
+     "381131691177"
+    ],
+    "activos": 28,
+    "nombres": [
+     "Naldo Digital"
+    ],
+    "nota": ""
+   },
+   "motivo": "Cadena nacional que vende electrodomésticos, tecnología y artículos para el hogar, con ofertas y financiación.",
+   "marca_nombre": "Frávega"
+  },
+  {
+   "marca": "fravega.com",
+   "dominio": "cetrogar.com.ar",
+   "nombre": "Cetrogar",
+   "pais": "AR",
+   "alias": [],
+   "google": {
+    "anuncia": true,
+    "ids": [
+     "AR17649269114717339649"
+    ],
+    "activos": 30,
+    "nombres": [
+     "Cetrogar S.A."
+    ],
+    "nota": ""
+   },
+   "meta": {
+    "anuncia": true,
+    "ids": [
+     "102097393168003",
+     "317632185038683"
+    ],
+    "activos": 30,
+    "nombres": [
+     "CETROGAR",
+     "Cetrogar Motos"
+    ],
+    "nota": ""
+   },
+   "motivo": "Retailer argentino de electrodomésticos, tecnología y artículos para el hogar, con cuotas y envíos a todo el país.",
+   "marca_nombre": "Frávega"
+  },
+  {
+   "marca": "fravega.com",
+   "dominio": "rodo.com.ar",
+   "nombre": "Rodo",
+   "pais": "AR",
+   "alias": [],
+   "google": {
+    "anuncia": true,
+    "ids": [
+     "AR08093389505899266049"
+    ],
+    "activos": 30,
+    "nombres": [
+     "F G Medios Sociedad Anonima"
+    ],
+    "nota": ""
+   },
+   "meta": {
+    "anuncia": true,
+    "ids": [
+     "1905621636315980"
+    ],
+    "activos": 17,
+    "nombres": [
+     "RODO"
+    ],
+    "nota": ""
+   },
+   "motivo": "Cadena argentina especializada en electrodomésticos, tecnología y productos para el hogar, con venta online y financiación.",
+   "marca_nombre": "Frávega"
+  },
+  {
+   "marca": "fravega.com",
+   "dominio": "hendel.com",
+   "nombre": "Hendel",
+   "pais": "AR",
+   "alias": [],
+   "google": {
+    "anuncia": true,
+    "ids": [
+     "AR02018362843589509121"
+    ],
+    "activos": 9,
+    "nombres": [
+     "Hendel Hogar SA"
+    ],
+    "nota": ""
+   },
+   "meta": {
+    "anuncia": true,
+    "ids": [
+     "710143625760675"
+    ],
+    "activos": 20,
+    "nombres": [
+     "Hendel"
+    ],
+    "nota": ""
+   },
+   "motivo": "Tienda de electrodomésticos, tecnología, climatización y artículos para el hogar que compite mediante venta online y sucursales.",
+   "marca_nombre": "Frávega"
+  },
+  {
+   "marca": "fravega.com",
+   "dominio": "pardo.com.ar",
+   "nombre": "Pardo",
+   "pais": "AR",
+   "alias": [],
+   "google": {
+    "anuncia": false,
+    "ids": [],
+    "activos": 0,
+    "nombres": [],
+    "nota": ""
+   },
+   "meta": {
+    "anuncia": false,
+    "ids": [],
+    "activos": 0,
+    "nombres": [],
+    "nota": ""
+   },
+   "motivo": "Retailer argentino de tecnología, electrodomésticos, colchones y productos para el hogar, con envío y retiro en sucursales.",
+   "marca_nombre": "Frávega"
+  },
+  {
+   "marca": "fravega.com",
+   "dominio": "tiomusa.com.ar",
+   "nombre": "Tío Musa",
+   "pais": "AR",
+   "alias": [],
+   "google": {
+    "anuncia": true,
+    "ids": [
+     "AR03612384911199043585"
+    ],
+    "activos": 8,
+    "nombres": [
+     "TIO MUSA SOCIEDAD ANONIMA"
+    ],
+    "nota": ""
+   },
+   "meta": {
+    "anuncia": true,
+    "ids": [
+     "86521175973"
+    ],
+    "activos": 24,
+    "nombres": [
+     "Tio Musa"
+    ],
+    "nota": ""
+   },
+   "motivo": "Tienda argentina de electrodomésticos, televisores, climatización y artículos para el hogar, con cuotas, envíos y sucursales.",
+   "marca_nombre": "Frávega"
+  },
+  {
+   "marca": "fravega.com",
+   "dominio": "coppel.com.ar",
+   "nombre": "Coppel Argentina",
+   "pais": "AR",
+   "alias": [],
+   "google": {
+    "anuncia": true,
+    "ids": [
+     "AR13010251298807742465"
+    ],
+    "activos": 30,
+    "nombres": [
+     "COPPEL"
+    ],
+    "nota": ""
+   },
+   "meta": {
+    "anuncia": true,
+    "ids": [
+     "285445288223030",
+     "334308412570"
+    ],
+    "activos": 10,
+    "nombres": [
+     "Coppel Argentina",
+     "Coppel"
+    ],
+    "nota": ""
+   },
+   "motivo": "Retailer que comercializa electrodomésticos y productos para el hogar con ofertas y financiación en Argentina.",
+   "marca_nombre": "Frávega"
+  },
+  {
+   "marca": "fravega.com",
+   "dominio": "easy.com.ar",
+   "nombre": "Easy Argentina",
+   "pais": "AR",
+   "alias": [],
+   "google": {
+    "anuncia": true,
+    "ids": [
+     "AR02025528154709295105"
+    ],
+    "activos": 30,
+    "nombres": [
+     "Arena Argentina SA"
+    ],
+    "nota": "Easyways es otra empresa"
+   },
+   "meta": {
+    "anuncia": true,
+    "ids": [
+     "201606163231224"
+    ],
+    "activos": 30,
+    "nombres": [
+     "Easy"
+    ],
+    "nota": ""
+   },
+   "motivo": "Cadena minorista que ofrece electrodomésticos, televisores, audio y productos para el hogar mediante venta online y retiro o envío.",
+   "marca_nombre": "Frávega"
+  },
+  {
+   "marca": "mercadolibre.com.ar",
+   "dominio": "mercadolibre.com.ar",
+   "nombre": "Mercado Libre",
+   "pais": "AR",
+   "alias": [],
+   "google": {
+    "anuncia": true,
+    "ids": [
+     "AR04884857483325079553"
+    ],
+    "activos": 30,
+    "nombres": [
+     "MercadoLibre SRL"
+    ],
+    "nota": ""
+   },
+   "meta": {
+    "anuncia": true,
+    "ids": [
+     "23221995011",
+     "111542373916289",
+     "113797517021749"
+    ],
+    "activos": 30,
+    "nombres": [
+     "Mercado Libre",
+     "Mercado Libre",
+     "Mercado Libre"
+    ],
+    "nota": ""
+   },
+   "motivo": "Mercado Libre ofrece una plataforma en línea para usuarios nuevos y existentes. La página permite crear una cuenta o ingresar a una cuenta existente.",
+   "marca_nombre": ""
+  },
+  {
+   "marca": "mercadolibre.com.ar",
+   "dominio": "marketplaceargentino.com",
+   "nombre": "Marketplace Argentino",
+   "pais": "AR",
+   "alias": [],
+   "google": {
+    "anuncia": false,
+    "ids": [],
+    "activos": 0,
+    "nombres": [],
+    "nota": ""
+   },
+   "meta": {
+    "anuncia": false,
+    "ids": [],
+    "activos": 0,
+    "nombres": [],
+    "nota": ""
+   },
+   "motivo": "Marketplace argentino para comprar y vender productos nuevos y usados, compitiendo directamente por usuarios y vendedores con Mercado Libre.",
+   "marca_nombre": "Mercado Libre"
+  },
+  {
+   "marca": "mercadolibre.com.ar",
+   "dominio": "vendu.ar",
+   "nombre": "Vendu",
+   "pais": "AR",
+   "alias": [],
+   "google": {
+    "anuncia": false,
+    "ids": [],
+    "activos": 0,
+    "nombres": [],
+    "nota": ""
+   },
+   "meta": {
+    "anuncia": false,
+    "ids": [],
+    "activos": 0,
+    "nombres": [],
+    "nota": "Vendula London no es Vendu"
+   },
+   "motivo": "Marketplace argentino de compra y venta sin comisiones, con categorías amplias y usuarios objetivo similares a Mercado Libre.",
+   "marca_nombre": "Mercado Libre"
+  },
+  {
+   "marca": "mercadolibre.com.ar",
+   "dominio": "compraste.com",
+   "nombre": "Compraste",
+   "pais": "AR",
+   "alias": [],
+   "google": {
+    "anuncia": false,
+    "ids": [],
+    "activos": 0,
+    "nombres": [],
+    "nota": ""
+   },
+   "meta": {
+    "anuncia": true,
+    "ids": [
+     "849173531612068"
+    ],
+    "activos": 3,
+    "nombres": [
+     "Compraste"
+    ],
+    "nota": ""
+   },
+   "motivo": "Marketplace argentino sin comisiones para comprar y vender productos nuevos y usados, dirigido al mismo mercado nacional.",
+   "marca_nombre": "Mercado Libre"
+  },
+  {
+   "marca": "havanna.com.ar",
+   "dominio": "havanna.com.ar",
+   "nombre": "Havanna",
+   "pais": "AR",
+   "alias": [],
+   "google": {
+    "anuncia": true,
+    "ids": [
+     "AR13236694241079459841"
+    ],
+    "activos": 4,
+    "nombres": [
+     "Havanna S.A."
+    ],
+    "nota": ""
+   },
+   "meta": {
+    "anuncia": true,
+    "ids": [
+     "102577586449702"
+    ],
+    "activos": 28,
+    "nombres": [
+     "Havanna Argentina"
+    ],
+    "nota": ""
+   },
+   "motivo": "Havanna crea alfajores, chocolates, galletitas y otros sabores pensados para disfrutar, regalar y compartir. La marca nació en Mar del Plata y ofrece sus productos en locales y a través de ventas corporativas, con presencia alrededor del mundo.",
+   "marca_nombre": ""
+  },
+  {
+   "marca": "havanna.com.ar",
+   "dominio": "arcorencasa.com",
+   "nombre": "Arcor",
+   "pais": "AR",
+   "alias": [],
+   "google": {
+    "anuncia": true,
+    "ids": [
+     "AR00224043567381741569"
+    ],
+    "activos": 30,
+    "nombres": [
+     "Arcor S.A.I.C."
+    ],
+    "nota": ""
+   },
+   "meta": {
+    "anuncia": true,
+    "ids": [
+     "275625632476469"
+    ],
+    "activos": 14,
+    "nombres": [
+     "Arcor"
+    ],
+    "nota": ""
+   },
+   "motivo": "Compite en Argentina con una amplia oferta de alfajores y chocolates de sus marcas Aguila, Cofler, Bon o Bon y Tofi.",
+   "marca_nombre": "Havanna"
+  },
+  {
+   "marca": "havanna.com.ar",
+   "dominio": "alfajores-jorgito.com",
+   "nombre": "Jorgito",
+   "pais": "AR",
+   "alias": [],
+   "google": {
+    "anuncia": true,
+    "ids": [
+     "AR04451670938731151361"
+    ],
+    "activos": 5,
+    "nombres": [
+     "ALFAJORES JORGITO S A"
+    ],
+    "nota": ""
+   },
+   "meta": {
+    "anuncia": true,
+    "ids": [
+     "447279448646113"
+    ],
+    "activos": 20,
+    "nombres": [
+     "Alfajores Jorgito"
+    ],
+    "nota": ""
+   },
+   "motivo": "Es una marca argentina de alfajores de amplia presencia en kioscos y supermercados, con un público similar al de Havanna.",
+   "marca_nombre": "Havanna"
+  },
+  {
+   "marca": "cuantomesale.com.ar",
+   "dominio": "cuantomesale.com.ar",
+   "nombre": "CuantoMeSale",
+   "pais": "AR",
+   "alias": [],
+   "google": {
+    "anuncia": false,
+    "ids": [],
+    "activos": 0,
+    "nombres": [],
+    "nota": ""
+   },
+   "meta": {
+    "anuncia": false,
+    "ids": [],
+    "activos": 0,
+    "nombres": [],
+    "nota": ""
+   },
+   "motivo": "CuantoMeSale es un servicio argentino que compara diariamente los precios de productos en Coto, Carrefour, Día y Jumbo. Ayuda a encontrar el menor precio, consultar ofertas, seguir cambios y ver dónde conviene comprar.",
+   "marca_nombre": ""
+  },
+  {
+   "marca": "cuantomesale.com.ar",
+   "dominio": "chesuper.ar",
+   "nombre": "CheSuper",
+   "pais": "AR",
+   "alias": [],
+   "google": {
+    "anuncia": false,
+    "ids": [],
+    "activos": 0,
+    "nombres": [],
+    "nota": ""
+   },
+   "meta": {
+    "anuncia": false,
+    "ids": [],
+    "activos": 0,
+    "nombres": [],
+    "nota": ""
+   },
+   "motivo": "Comparador argentino de precios de supermercados que reúne precios online, ofertas y reintegros de cadenas como Carrefour, Coto y Jumbo.",
+   "marca_nombre": "CuantoMeSale"
+  },
+  {
+   "marca": "cuantomesale.com.ar",
+   "dominio": "ratoneando.ar",
+   "nombre": "Ratoneando",
+   "pais": "AR",
+   "alias": [],
+   "google": {
+    "anuncia": false,
+    "ids": [],
+    "activos": 0,
+    "nombres": [],
+    "nota": ""
+   },
+   "meta": {
+    "anuncia": false,
+    "ids": [],
+    "activos": 0,
+    "nombres": [],
+    "nota": ""
+   },
+   "motivo": "Servicio argentino que compara precios entre supermercados para ayudar a encontrar el precio más bajo.",
+   "marca_nombre": "CuantoMeSale"
+  },
+  {
+   "marca": "cuantomesale.com.ar",
+   "dominio": "convi.com.ar",
+   "nombre": "Convi",
+   "pais": "AR",
+   "alias": [],
+   "google": {
+    "anuncia": false,
+    "ids": [],
+    "activos": 0,
+    "nombres": [],
+    "nota": ""
+   },
+   "meta": {
+    "anuncia": false,
+    "ids": [],
+    "activos": 0,
+    "nombres": [],
+    "nota": ""
+   },
+   "motivo": "Comparador de precios de supermercados de Argentina que permite consultar y contrastar productos entre distintas cadenas.",
+   "marca_nombre": "CuantoMeSale"
+  },
+  {
+   "marca": "cuantomesale.com.ar",
+   "dominio": "comprabien.app",
+   "nombre": "CompraBien",
+   "pais": "AR",
+   "alias": [],
+   "google": {
+    "anuncia": false,
+    "ids": [],
+    "activos": 0,
+    "nombres": [],
+    "nota": ""
+   },
+   "meta": {
+    "anuncia": false,
+    "ids": [],
+    "activos": 0,
+    "nombres": [],
+    "nota": ""
+   },
+   "motivo": "Comparador argentino que muestra precios y stock de productos en supermercados de distintas zonas del país.",
+   "marca_nombre": "CuantoMeSale"
+  },
+  {
+   "marca": "cuantomesale.com.ar",
+   "dominio": "pricely.ar",
+   "nombre": "Pricely",
+   "pais": "AR",
+   "alias": [],
+   "google": {
+    "anuncia": false,
+    "ids": [],
+    "activos": 0,
+    "nombres": [],
+    "nota": ""
+   },
+   "meta": {
+    "anuncia": false,
+    "ids": [],
+    "activos": 0,
+    "nombres": [],
+    "nota": ""
+   },
+   "motivo": "Comparador argentino de precios de supermercados que permite analizar precios y su evolución para decidir dónde comprar.",
+   "marca_nombre": "CuantoMeSale"
+  },
+  {
+   "marca": "cuantomesale.com.ar",
+   "dominio": "comparapp.ar",
+   "nombre": "ComparApp",
+   "pais": "AR",
+   "alias": [],
+   "google": {
+    "anuncia": false,
+    "ids": [],
+    "activos": 0,
+    "nombres": [],
+    "nota": ""
+   },
+   "meta": {
+    "anuncia": false,
+    "ids": [],
+    "activos": 0,
+    "nombres": [],
+    "nota": ""
+   },
+   "motivo": "Servicio argentino que compara precios de supermercados para indicar dónde conviene hacer las compras.",
+   "marca_nombre": "CuantoMeSale"
+  },
+  {
+   "marca": "cuantomesale.com.ar",
+   "dominio": "historial.com.ar",
+   "nombre": "Historial de Precios",
+   "pais": "AR",
+   "alias": [],
+   "google": {
+    "anuncia": false,
+    "ids": [],
+    "activos": 0,
+    "nombres": [],
+    "nota": ""
+   },
+   "meta": {
+    "anuncia": false,
+    "ids": [],
+    "activos": 0,
+    "nombres": [],
+    "nota": ""
+   },
+   "motivo": "Servicio argentino para comparar precios, consultar ofertas y seguir la evolución de los precios antes de comprar.",
+   "marca_nombre": "CuantoMeSale"
+  },
+  {
+   "marca": "argysolutions.com",
+   "dominio": "argysolutions.com",
+   "nombre": "ArgySolutions",
+   "pais": "AR",
+   "alias": [],
+   "google": {
+    "anuncia": false,
+    "ids": [],
+    "activos": 0,
+    "nombres": [],
+    "nota": ""
+   },
+   "meta": {
+    "anuncia": false,
+    "ids": [],
+    "activos": 0,
+    "nombres": [],
+    "nota": ""
+   },
+   "motivo": "ArgySolutions ofrece hosting para sitios web y apps, automatización de conversaciones con clientes y herramientas de SEO en una sola cuenta. Está pensado para negocios que quieren publicar su sitio, atender clientes y crecer en Google con soporte en español.",
+   "marca_nombre": ""
+  },
+  {
+   "marca": "argysolutions.com",
+   "dominio": "donweb.com",
+   "nombre": "DonWeb",
+   "pais": "AR",
+   "alias": [],
+   "google": {
+    "anuncia": true,
+    "ids": [
+     "AR14429196549378539521"
+    ],
+    "activos": 30,
+    "nombres": [
+     "DATTATEC.COM S.R.L."
+    ],
+    "nota": ""
+   },
+   "meta": {
+    "anuncia": true,
+    "ids": [
+     "148469407526",
+     "104717129321409"
+    ],
+    "activos": 14,
+    "nombres": [
+     "donweb",
+     "Donweb Cloud & IaaS"
+    ],
+    "nota": ""
+   },
+   "motivo": "Ofrece alojamiento web, servidores y herramientas para publicar sitios y aplicaciones en Argentina, con soporte en español.",
+   "marca_nombre": "ArgySolutions"
+  },
+  {
+   "marca": "argysolutions.com",
+   "dominio": "wnpower.com",
+   "nombre": "WNPower",
+   "pais": "AR",
+   "alias": [],
+   "google": {
+    "anuncia": true,
+    "ids": [
+     "AR17353472122881572865"
+    ],
+    "activos": 5,
+    "nombres": [
+     "Webhosting SRL"
+    ],
+    "nota": ""
+   },
+   "meta": {
+    "anuncia": true,
+    "ids": [
+     "206875219331615"
+    ],
+    "activos": 2,
+    "nombres": [
+     "WNPower Hosting"
+    ],
+    "nota": ""
+   },
+   "motivo": "Compite en el mercado argentino con planes de web hosting, SSL, soporte 24/7 y soluciones escalables para negocios.",
+   "marca_nombre": "ArgySolutions"
+  },
+  {
+   "marca": "argysolutions.com",
+   "dominio": "wiroos.com",
+   "nombre": "Wiroos",
+   "pais": "AR",
+   "alias": [],
+   "google": {
+    "anuncia": false,
+    "ids": [],
+    "activos": 0,
+    "nombres": [],
+    "nota": ""
+   },
+   "meta": {
+    "anuncia": false,
+    "ids": [],
+    "activos": 0,
+    "nombres": [],
+    "nota": ""
+   },
+   "motivo": "Ofrece hosting web, planes reseller, servidores cloud y dedicados para clientes argentinos.",
+   "marca_nombre": "ArgySolutions"
+  },
+  {
+   "marca": "argysolutions.com",
+   "dominio": "neolo.com",
+   "nombre": "Neolo",
+   "pais": "AR",
+   "alias": [],
+   "google": {
+    "anuncia": false,
+    "ids": [],
+    "activos": 0,
+    "nombres": [],
+    "nota": ""
+   },
+   "meta": {
+    "anuncia": false,
+    "ids": [],
+    "activos": 0,
+    "nombres": [],
+    "nota": ""
+   },
+   "motivo": "Brinda hosting compartido, WordPress, VPS y servidores dedicados en Argentina, además de herramientas para crear sitios web.",
+   "marca_nombre": "ArgySolutions"
+  },
+  {
+   "marca": "argysolutions.com",
+   "dominio": "hostinger.com",
+   "nombre": "Hostinger",
+   "pais": "AR",
+   "alias": [],
+   "google": {
+    "anuncia": true,
+    "ids": [
+     "AR18395380018650808321"
+    ],
+    "activos": 30,
+    "nombres": [
+     "HOSTINGER operations UAB"
+    ],
+    "nota": ""
+   },
+   "meta": {
+    "anuncia": true,
+    "ids": [
+     "183074905109799"
+    ],
+    "activos": 30,
+    "nombres": [
+     "Hostinger"
+    ],
+    "nota": ""
+   },
+   "motivo": "Vende hosting web y WordPress a clientes de Argentina, con dominio, SSL, correo y soporte 24/7.",
+   "marca_nombre": "ArgySolutions"
+  },
+  {
+   "marca": "argysolutions.com",
+   "dominio": "bluehosting.com.ar",
+   "nombre": "BlueHosting",
+   "pais": "AR",
+   "alias": [],
+   "google": {
+    "anuncia": false,
+    "ids": [],
+    "activos": 0,
+    "nombres": [],
+    "nota": ""
+   },
+   "meta": {
+    "anuncia": false,
+    "ids": [],
+    "activos": 0,
+    "nombres": [],
+    "nota": ""
+   },
+   "motivo": "Es un proveedor argentino de web hosting con servidores SSD, alta disponibilidad y servicios para sitios comerciales.",
+   "marca_nombre": "ArgySolutions"
+  },
+  {
+   "marca": "argysolutions.com",
+   "dominio": "latincloud.com",
+   "nombre": "Latincloud",
+   "pais": "AR",
+   "alias": [],
+   "google": {
+    "anuncia": true,
+    "ids": [
+     "AR12803225422644903937"
+    ],
+    "activos": 16,
+    "nombres": [
+     "ELSERVER SRL"
+    ],
+    "nota": ""
+   },
+   "meta": {
+    "anuncia": true,
+    "ids": [
+     "1677325565865248"
+    ],
+    "activos": 8,
+    "nombres": [
+     "latincloud"
+    ],
+    "nota": ""
+   },
+   "motivo": "Ofrece hosting web, cloud y VPS con soporte 24/7 y datacenters en Argentina para empresas y proyectos digitales.",
+   "marca_nombre": "ArgySolutions"
+  },
+  {
+   "marca": "argysolutions.com",
+   "dominio": "argentinavirtual.ar",
+   "nombre": "Argentina Virtual",
+   "pais": "AR",
+   "alias": [],
+   "google": {
+    "anuncia": true,
+    "ids": [
+     "AR06962634224427859969"
+    ],
+    "activos": 8,
+    "nombres": [
+     "Argentina Virtual Networks SRL"
+    ],
+    "nota": ""
+   },
+   "meta": {
+    "anuncia": true,
+    "ids": [
+     "100371486498500"
+    ],
+    "activos": 1,
+    "nombres": [
+     "argentinavirtualnetworks"
+    ],
+    "nota": ""
+   },
+   "motivo": "Proporciona web hosting, VPS y herramientas para crear sitios web dirigidas al mercado argentino.",
+   "marca_nombre": "ArgySolutions"
+  },
+  {
+   "marca": "naranjax.com",
+   "dominio": "naranjax.com",
+   "nombre": "Naranja X",
+   "pais": "AR",
+   "alias": [
+    "Tarjeta Naranja"
+   ],
+   "google": {
+    "anuncia": true,
+    "ids": [
+     "AR00585821444546494465"
+    ],
+    "activos": 30,
+    "nombres": [
+     "TARJETA NARANJA S.A.U."
+    ],
+    "nota": ""
+   },
+   "meta": {
+    "anuncia": true,
+    "ids": [
+     "155986701109376"
+    ],
+    "activos": 30,
+    "nombres": [
+     "Naranja X"
+    ],
+    "nota": ""
+   },
+   "motivo": "",
+   "marca_nombre": ""
+  },
+  {
+   "marca": "gadnic.com.ar",
+   "dominio": "gadnic.com.ar",
+   "nombre": "Gadnic",
+   "pais": "AR",
+   "alias": [
+    "Bidcom"
+   ],
+   "google": {
+    "anuncia": true,
+    "ids": [
+     "AR14967182915924918273"
+    ],
+    "activos": 30,
+    "nombres": [
+     "Bidcom Srl"
+    ],
+    "nota": ""
+   },
+   "meta": {
+    "anuncia": true,
+    "ids": [
+     "303807380091362",
+     "118610577269"
+    ],
+    "activos": 30,
+    "nombres": [
+     "Gadnic",
+     "BIDCOM"
+    ],
+    "nota": ""
+   },
+   "motivo": "",
+   "marca_nombre": ""
+  },
+  {
+   "marca": "uala.com.ar",
+   "dominio": "uala.com.ar",
+   "nombre": "Ualá",
+   "pais": "AR",
+   "alias": [],
+   "google": {
+    "anuncia": true,
+    "ids": [
+     "AR08676643161298173953"
+    ],
+    "activos": 3,
+    "nombres": [
+     "UALA BANK S. A. U."
+    ],
+    "nota": "Ualan Tour es otra empresa"
+   },
+   "meta": {
+    "anuncia": true,
+    "ids": [
+     "376472742751325"
+    ],
+    "activos": 28,
+    "nombres": [
+     "Ualá"
+    ],
+    "nota": ""
+   },
+   "motivo": "",
+   "marca_nombre": ""
+  },
+  {
+   "marca": "rappi.com.ar",
+   "dominio": "rappi.com.ar",
+   "nombre": "Rappi",
+   "pais": "AR",
+   "alias": [],
+   "google": {
+    "anuncia": true,
+    "ids": [
+     "AR11291769926592757761"
+    ],
+    "activos": 30,
+    "nombres": [
+     "Rappi ARG S.A.S."
+    ],
+    "nota": ""
+   },
+   "meta": {
+    "anuncia": true,
+    "ids": [
+     "159070314716838"
+    ],
+    "activos": 30,
+    "nombres": [
+     "Rappi"
+    ],
+    "nota": ""
+   },
+   "motivo": "Rappi delivers food, groceries, pharmacy items and other products to people in Argentina. It offers restaurant ordering, store categories and fast delivery to your door.",
+   "marca_nombre": ""
+  },
+  {
+   "marca": "pedidosya.com.ar",
+   "dominio": "pedidosya.com.ar",
+   "nombre": "PedidosYa",
+   "pais": "AR",
+   "alias": [],
+   "google": {
+    "anuncia": true,
+    "ids": [
+     "AR14402774666487791617"
+    ],
+    "activos": 30,
+    "nombres": [
+     "PEDIDOSYA S.A."
+    ],
+    "nota": ""
+   },
+   "meta": {
+    "anuncia": true,
+    "ids": [
+     "122623507778526",
+     "1606981949623311",
+     "103070458527388"
+    ],
+    "activos": 30,
+    "nombres": [
+     "PedidosYa",
+     "PedidosYa",
+     "PedidosYa Guatemala"
+    ],
+    "nota": ""
+   },
+   "motivo": "",
+   "marca_nombre": ""
+  },
+  {
+   "marca": "bancogalicia.com",
+   "dominio": "bancogalicia.com",
+   "nombre": "Banco Galicia",
+   "pais": "AR",
+   "alias": [
+    "Galicia"
+   ],
+   "google": {
+    "anuncia": true,
+    "ids": [
+     "AR11725135820431032321",
+     "AR18187483904804388865"
+    ],
+    "activos": 30,
+    "nombres": [
+     "Banco de Galicia y Buenos Aires SAU",
+     "Banco de Galicia y Buenos Aires S.A.U."
+    ],
+    "nota": "el banco anuncia hacia galicia.ar, no hacia bancogalicia.com"
+   },
+   "meta": {
+    "anuncia": true,
+    "ids": [
+     "200742993286221"
+    ],
+    "activos": 30,
+    "nombres": [
+     "Banco Galicia"
+    ],
+    "nota": ""
+   },
+   "motivo": "Banco Galicia ofrece servicios bancarios para personas, como cuentas, pagos, transferencias, inversiones, préstamos, tarjetas, seguros y promociones. También brinda la App Galicia, herramientas de finanzas personales, educación financiera y ayuda 24/7.",
+   "marca_nombre": ""
+  },
+  {
+   "marca": "personal.com.ar",
+   "dominio": "personal.com.ar",
+   "nombre": "Personal",
+   "pais": "AR",
+   "alias": [
+    "Telecom"
+   ],
+   "google": {
+    "anuncia": true,
+    "ids": [
+     "AR16891173851868692481",
+     "AR12463455954337267713"
+    ],
+    "activos": 30,
+    "nombres": [
+     "Telecom Argentina S.A.",
+     "Telecom Argentina S.A."
+    ],
+    "nota": ""
+   },
+   "meta": {
+    "anuncia": true,
+    "ids": [
+     "123576404337836",
+     "109222701397082"
+    ],
+    "activos": 30,
+    "nombres": [
+     "Personal Argentina",
+     "Personal Pay"
+    ],
+    "nota": ""
+   },
+   "motivo": "Personal ofrece telefonía móvil, internet WiFi para el hogar y televisión con Flow, además de celulares y servicios digitales. Permite gestionar los servicios desde Mi Personal y acceder a beneficios por contratar más de un servicio.",
+   "marca_nombre": ""
+  },
+  {
+   "marca": "despegar.com.ar",
+   "dominio": "despegar.com.ar",
+   "nombre": "Despegar",
+   "pais": "AR",
+   "alias": [],
+   "google": {
+    "anuncia": true,
+    "ids": [
+     "AR17380904714656284673",
+     "AR09176472093494083585",
+     "AR07438082637329072129",
+     "AR05249333218427011073"
+    ],
+    "activos": 30,
+    "nombres": [
+     "Travel Reservations SRL",
+     "Despegar.com AR SA",
+     "DESPEGAR.COM MEXICO",
+     "Despegar.com Chile SPA"
+    ],
+    "nota": ""
+   },
+   "meta": {
+    "anuncia": true,
+    "ids": [
+     "108270726024539"
+    ],
+    "activos": 30,
+    "nombres": [
+     "Despegar"
+    ],
+    "nota": ""
+   },
+   "motivo": "Despegar es una agencia de viajes online que ofrece vuelos, alojamientos, paquetes, actividades, autos, asistencias y otros servicios turísticos. Opera para personas que buscan organizar y reservar sus viajes.",
+   "marca_nombre": ""
+  },
+  {
+   "marca": "tiendanube.com",
+   "dominio": "tiendanube.com",
+   "nombre": "Tiendanube",
+   "pais": "AR",
+   "alias": [],
+   "google": {
+    "anuncia": true,
+    "ids": [
+     "AR17852744736553566209"
+    ],
+    "activos": 30,
+    "nombres": [
+     "LINKEDSTORE ARGENTINA SRL"
+    ],
+    "nota": ""
+   },
+   "meta": {
+    "anuncia": true,
+    "ids": [
+     "163502500391712"
+    ],
+    "activos": 30,
+    "nombres": [
+     "Tiendanube"
+    ],
+    "nota": ""
+   },
+   "motivo": "Tiendanube ofrece una plataforma de e-commerce para que marcas y negocios creen, personalicen y gestionen su tienda online. También integra ventas físicas, redes sociales, WhatsApp, pagos, envíos y marketing.",
+   "marca_nombre": ""
+  },
+  {
+   "marca": "mercadopago.com.ar",
+   "dominio": "mercadopago.com.ar",
+   "nombre": "Mercado Pago",
+   "pais": "AR",
+   "alias": [],
+   "google": {
+    "anuncia": true,
+    "ids": [
+     "AR04884857483325079553",
+     "AR10594399093218344961",
+     "AR06991099549678829569"
+    ],
+    "activos": 30,
+    "nombres": [
+     "MercadoLibre SRL",
+     "MERCADO PAGO INSTITUICAO DE PAGAMENTO LTDA",
+     "MERCADO PAGO INSTITUICAO DE PAGAMENTO LTDA"
+    ],
+    "nota": ""
+   },
+   "meta": {
+    "anuncia": true,
+    "ids": [
+     "146814615361772",
+     "100351028381230",
+     "102115481535702"
+    ],
+    "activos": 30,
+    "nombres": [
+     "Mercado Pago",
+     "Mercado Pago",
+     "Mercado Pago"
+    ],
+    "nota": ""
+   },
+   "motivo": "",
+   "marca_nombre": ""
+  },
+  {
+   "marca": "brubank.com",
+   "dominio": "brubank.com",
+   "nombre": "Brubank",
+   "pais": "AR",
+   "alias": [],
+   "google": {
+    "anuncia": true,
+    "ids": [
+     "AR09502437571272114177"
+    ],
+    "activos": 30,
+    "nombres": [
+     "BRUBANK S.A.U."
+    ],
+    "nota": ""
+   },
+   "meta": {
+    "anuncia": true,
+    "ids": [
+     "565443483915501"
+    ],
+    "activos": 13,
+    "nombres": [
+     "Brubank"
+    ],
+    "nota": ""
+   },
+   "motivo": "Brubank es un banco digital que ofrece cuentas, tarjetas, transferencias, pagos, préstamos e inversiones desde una app. Está dirigido a personas en Argentina que buscan administrar sus finanzas de forma simple y dinámica.",
+   "marca_nombre": ""
+  },
+  {
+   "marca": "cafemartinez.com",
+   "dominio": "cafemartinez.com",
+   "nombre": "Café Martínez",
+   "pais": "AR",
+   "alias": [],
+   "google": {
+    "anuncia": true,
+    "ids": [
+     "AR05758413321199943681"
+    ],
+    "activos": 15,
+    "nombres": [
+     "MARTINEZ HERMANOS Y COMPAÑÍA S.A."
+    ],
+    "nota": ""
+   },
+   "meta": {
+    "anuncia": true,
+    "ids": [
+     "179250898764237",
+     "1521821678143333"
+    ],
+    "activos": 13,
+    "nombres": [
+     "Café Martínez",
+     "Cafe Martinez Santiago"
+    ],
+    "nota": ""
+   },
+   "motivo": "Café Martínez vende por internet café molido, en grano, en cápsulas y soluble, además de acompañamientos, combos y productos para preparar café. Ofrece productos para disfrutar el café en casa y realizar pedidos con pago online.",
+   "marca_nombre": ""
+  },
+  {
+   "marca": "garbarino.com",
+   "dominio": "garbarino.com",
+   "nombre": "Garbarino",
+   "pais": "AR",
+   "alias": [],
+   "google": {
+    "anuncia": false,
+    "ids": [],
+    "activos": 0,
+    "nombres": [],
+    "nota": ""
+   },
+   "meta": {
+    "anuncia": false,
+    "ids": [],
+    "activos": 0,
+    "nombres": [],
+    "nota": ""
+   },
+   "motivo": "",
+   "marca_nombre": ""
+  },
+  {
+   "marca": "minecraft.com",
+   "dominio": "minecraft.com",
+   "nombre": "Minecraft",
+   "pais": "ALL",
+   "alias": [
+    "Mojang"
+   ],
+   "google": {
+    "anuncia": false,
+    "ids": [],
+    "activos": 0,
+    "nombres": [],
+    "nota": ""
+   },
+   "meta": {
+    "anuncia": true,
+    "ids": [
+     "165039663531531",
+     "329934416866437"
+    ],
+    "activos": 13,
+    "nombres": [
+     "Minecraft",
+     "Minecraft Experience"
+    ],
+    "nota": ""
+   },
+   "motivo": "Minecraft offers games, downloadable content, Marketplace add-ons, Realms Pro subscriptions, accessories, and merchandise. Its games include sandbox survival, dungeon-crawling, action RPG, and strategy experiences for single-player and multiplayer play.",
+   "marca_nombre": ""
+  },
+  {
+   "marca": "minecraft.com",
+   "dominio": "roblox.com",
+   "nombre": "Roblox Corporation",
+   "pais": "ALL",
+   "alias": [],
+   "google": {
+    "anuncia": true,
+    "ids": [
+     "AR18222345432791515137"
+    ],
+    "activos": 30,
+    "nombres": [
+     "ROBLOX Corporation"
+    ],
+    "nota": ""
+   },
+   "meta": {
+    "anuncia": true,
+    "ids": [
+     "20519263579",
+     "267696003089092"
+    ],
+    "activos": 13,
+    "nombres": [
+     "Roblox",
+     "Roblox VN"
+    ],
+    "nota": ""
+   },
+   "motivo": "Roblox offers a user-generated sandbox and multiplayer gaming platform targeting a similar audience of players who enjoy creating, exploring, and playing together.",
+   "marca_nombre": "Minecraft.net"
+  },
+  {
+   "marca": "minecraft.com",
+   "dominio": "epicgames.com",
+   "nombre": "Epic Games",
+   "pais": "ALL",
+   "alias": [
+    "Fortnite"
+   ],
+   "google": {
+    "anuncia": true,
+    "ids": [
+     "AR16414406780928393217",
+     "AR03223059577654214657",
+     "AR13211392983875715073"
+    ],
+    "activos": 30,
+    "nombres": [
+     "Epic Games, Inc.",
+     "Epic Games Entertainment International GmbH",
+     "Starform, Inc."
+    ],
+    "nota": ""
+   },
+   "meta": {
+    "anuncia": true,
+    "ids": [
+     "209696469107685"
+    ],
+    "activos": 13,
+    "nombres": [
+     "Fortnite"
+    ],
+    "nota": "Epic anuncia por la página de Fortnite"
+   },
+   "motivo": "Epic Games competes through Fortnite’s multiplayer, creative, and user-generated gaming experiences aimed at a similar broad audience.",
+   "marca_nombre": "Minecraft.net"
+  },
+  {
+   "marca": "minecraft.com",
+   "dominio": "re-logic.com",
+   "nombre": "Re-Logic",
+   "pais": "ALL",
+   "alias": [],
+   "google": {
+    "anuncia": false,
+    "ids": [],
+    "activos": 0,
+    "nombres": [],
+    "nota": ""
+   },
+   "meta": {
+    "anuncia": false,
+    "ids": [],
+    "activos": 0,
+    "nombres": [],
+    "nota": ""
+   },
+   "motivo": "Re-Logic offers Terraria, a sandbox adventure game centered on exploration, crafting, building, and survival.",
+   "marca_nombre": "Minecraft.net"
+  },
+  {
+   "marca": "minecraft.com",
+   "dominio": "nintendo.com",
+   "nombre": "Nintendo",
+   "pais": "ALL",
+   "alias": [],
+   "google": {
+    "anuncia": true,
+    "ids": [
+     "AR17966235570858360833",
+     "AR04688237127509475329",
+     "AR08524258855507460097",
+     "AR17550902277600968705",
+     "AR03784525344996851713"
+    ],
+    "activos": 30,
+    "nombres": [
+     "Nintendo of Europe SE",
+     "NINTENDO OF AMERICA INC",
+     "NINTENDO OF EUROPE GMBH",
+     "Nintendo of Canada Ltd",
+     "OMD Latin America LLC"
+    ],
+    "nota": "OMD es la agencia; sus anuncios llevan a nintendo.com"
+   },
+   "meta": {
+    "anuncia": true,
+    "ids": [
+     "435609070611782",
+     "1629107234007257",
+     "1098655106888255",
+     "1809951462609880",
+     "1810150215872801",
+     "426137244095121"
+    ],
+    "activos": 13,
+    "nombres": [
+     "Nintendo",
+     "Nintendo",
+     "Nintendo Switch",
+     "Nintendo Switch",
+     "Nintendo Switch",
+     "Nintendo"
+    ],
+    "nota": ""
+   },
+   "motivo": "Nintendo sells family-friendly adventure, sandbox, and multiplayer games that compete for many of the same players as Minecraft.",
+   "marca_nombre": "Minecraft.net"
+  },
+  {
+   "marca": "minecraft.com",
+   "dominio": "xbox.com",
+   "nombre": "Xbox Game Studios",
+   "pais": "ALL",
+   "alias": [
+    "Xbox"
+   ],
+   "google": {
+    "anuncia": true,
+    "ids": [
+     "AR15495076796520464385"
+    ],
+    "activos": 30,
+    "nombres": [
+     "Microsoft Corporation"
+    ],
+    "nota": ""
+   },
+   "meta": {
+    "anuncia": true,
+    "ids": [
+     "16547831022"
+    ],
+    "activos": 13,
+    "nombres": [
+     "XBOX"
+    ],
+    "nota": ""
+   },
+   "motivo": "Xbox Game Studios publishes and sells first-party PC and console games, including multiplayer and adventure titles competing for similar players.",
+   "marca_nombre": "Minecraft.net"
+  },
+  {
+   "marca": "duolingo.com",
+   "dominio": "duolingo.com",
+   "nombre": "Duolingo",
+   "pais": "ALL",
+   "alias": [],
+   "google": {
+    "anuncia": true,
+    "ids": [
+     "AR01320432650854334465"
+    ],
+    "activos": 30,
+    "nombres": [
+     "Duolingo Inc"
+    ],
+    "nota": ""
+   },
+   "meta": {
+    "anuncia": true,
+    "ids": [
+     "141935472517297"
+    ],
+    "activos": 13,
+    "nombres": [
+     "Duolingo"
+    ],
+    "nota": ""
+   },
+   "motivo": "Duolingo offers free, fun, and effective language courses with quick, personalized lessons designed to build real-world communication skills. It also offers a fast and affordable English test powered by assessment science and AI.",
+   "marca_nombre": ""
+  },
+  {
+   "marca": "duolingo.com",
+   "dominio": "babbel.com",
+   "nombre": "Babbel",
+   "pais": "ALL",
+   "alias": [],
+   "google": {
+    "anuncia": true,
+    "ids": [
+     "AR17052795464081997825"
+    ],
+    "activos": 30,
+    "nombres": [
+     "Babbel GmbH"
+    ],
+    "nota": ""
+   },
+   "meta": {
+    "anuncia": false,
+    "ids": [],
+    "activos": 0,
+    "nombres": [],
+    "nota": ""
+   },
+   "motivo": "Structured language-learning app with lessons, grammar practice, and real-world conversation exercises for global learners.",
+   "marca_nombre": "Duolingo"
+  },
+  {
+   "marca": "duolingo.com",
+   "dominio": "busuu.com",
+   "nombre": "Busuu",
+   "pais": "ALL",
+   "alias": [],
+   "google": {
+    "anuncia": true,
+    "ids": [
+     "AR10122694483049971713"
+    ],
+    "activos": 30,
+    "nombres": [
+     "Busuu Limited"
+    ],
+    "nota": ""
+   },
+   "meta": {
+    "anuncia": false,
+    "ids": [],
+    "activos": 0,
+    "nombres": [],
+    "nota": ""
+   },
+   "motivo": "Global language-learning app offering structured courses, bite-sized lessons, and AI-powered speaking practice.",
+   "marca_nombre": "Duolingo"
+  },
+  {
+   "marca": "duolingo.com",
+   "dominio": "memrise.com",
+   "nombre": "Memrise",
+   "pais": "ALL",
+   "alias": [],
+   "google": {
+    "anuncia": false,
+    "ids": [],
+    "activos": 0,
+    "nombres": [],
+    "nota": ""
+   },
+   "meta": {
+    "anuncia": false,
+    "ids": [],
+    "activos": 0,
+    "nombres": [],
+    "nota": ""
+   },
+   "motivo": "Language-learning app using vocabulary practice, native-speaker videos, and AI conversation features.",
+   "marca_nombre": "Duolingo"
+  },
+  {
+   "marca": "duolingo.com",
+   "dominio": "speak.com",
+   "nombre": "Speak",
+   "pais": "ALL",
+   "alias": [],
+   "google": {
+    "anuncia": true,
+    "ids": [
+     "AR00705977088842137601",
+     "AR12183167393622654977"
+    ],
+    "activos": 30,
+    "nombres": [
+     "Speakeasy Labs, Inc",
+     "Speakeasy Labs, Inc"
+    ],
+    "nota": ""
+   },
+   "meta": {
+    "anuncia": false,
+    "ids": [],
+    "activos": 0,
+    "nombres": [],
+    "nota": ""
+   },
+   "motivo": "AI-powered language-learning app focused on short lessons, pronunciation feedback, and real-time speaking practice.",
+   "marca_nombre": "Duolingo"
+  },
+  {
+   "marca": "duolingo.com",
+   "dominio": "pimsleur.com",
+   "nombre": "Pimsleur",
+   "pais": "ALL",
+   "alias": [],
+   "google": {
+    "anuncia": true,
+    "ids": [
+     "AR14200343649417428993"
+    ],
+    "activos": 30,
+    "nombres": [
+     "Simon & Schuster, Inc."
+    ],
+    "nota": ""
+   },
+   "meta": {
+    "anuncia": true,
+    "ids": [
+     "118136133748"
+    ],
+    "activos": 13,
+    "nombres": [
+     "Pimsleur Language Programs"
+    ],
+    "nota": ""
+   },
+   "motivo": "Global language-learning app offering audio-first courses and practice across dozens of languages.",
+   "marca_nombre": "Duolingo"
+  },
+  {
+   "marca": "duolingo.com",
+   "dominio": "lingq.com",
+   "nombre": "LingQ",
+   "pais": "ALL",
+   "alias": [],
+   "google": {
+    "anuncia": false,
+    "ids": [],
+    "activos": 0,
+    "nombres": [],
+    "nota": ""
+   },
+   "meta": {
+    "anuncia": true,
+    "ids": [
+     "47793958785"
+    ],
+    "activos": 13,
+    "nombres": [
+     "LingQ"
+    ],
+    "nota": ""
+   },
+   "motivo": "Language-learning app for beginner-to-advanced learners that combines reading, listening, imported content, and vocabulary tracking.",
+   "marca_nombre": "Duolingo"
+  },
+  {
+   "marca": "duolingo.com",
+   "dominio": "beelinguapp.com",
+   "nombre": "Beelinguapp",
+   "pais": "ALL",
+   "alias": [],
+   "google": {
+    "anuncia": true,
+    "ids": [
+     "AR12902891667756941313"
+    ],
+    "activos": 14,
+    "nombres": [
+     "Beelinguapp UG"
+    ],
+    "nota": ""
+   },
+   "meta": {
+    "anuncia": true,
+    "ids": [
+     "204165199997964"
+    ],
+    "activos": 13,
+    "nombres": [
+     "Beelinguapp: Learn Languages with Music and Audiobooks"
+    ],
+    "nota": ""
+   },
+   "motivo": "Language-learning app that teaches through parallel-text stories, music, audiobooks, quizzes, and flashcards.",
+   "marca_nombre": "Duolingo"
+  },
+  {
+   "marca": "spotify.com",
+   "dominio": "spotify.com",
+   "nombre": "Spotify",
+   "pais": "ALL",
+   "alias": [],
+   "google": {
+    "anuncia": true,
+    "ids": [
+     "AR04217635482122584065",
+     "AR08483868321630912513",
+     "AR11935250774512107521"
+    ],
+    "activos": 30,
+    "nombres": [
+     "Spotify USA Inc",
+     "Spotify India LLP",
+     "Spotify USA Inc"
+    ],
+    "nota": ""
+   },
+   "meta": {
+    "anuncia": true,
+    "ids": [
+     "6243987495",
+     "244929708853349",
+     "521058277979486"
+    ],
+    "activos": 13,
+    "nombres": [
+     "Spotify",
+     "Spotify",
+     "Spotify"
+    ],
+    "nota": ""
+   },
+   "motivo": "Spotify lets people listen to music, podcasts, and audiobooks online. It offers artist radio, curated playlists, and global and regional charts through its web player and app.",
+   "marca_nombre": ""
+  },
+  {
+   "marca": "spotify.com",
+   "dominio": "apple.com",
+   "nombre": "Apple Music",
+   "pais": "ALL",
+   "alias": [],
+   "google": {
+    "anuncia": false,
+    "ids": [
+     "AR01039782067346341889"
+    ],
+    "activos": 30,
+    "nombres": [
+     "Apple Distribution International Ltd"
+    ],
+    "nota": "Apple Music no tiene anunciante propio: los de apple.com son de toda Apple (dominio compartido)"
+   },
+   "meta": {
+    "anuncia": false,
+    "ids": [],
+    "activos": 0,
+    "nombres": [],
+    "nota": "dominio compartido: ninguna página de Apple Music con anuncios en la muestra"
+   },
+   "motivo": "Global music streaming service offering a large catalog, curated playlists, offline listening, and podcasts.",
+   "marca_nombre": "Spotify"
+  },
+  {
+   "marca": "spotify.com",
+   "dominio": "amazon.com",
+   "nombre": "Amazon Music Unlimited",
+   "pais": "ALL",
+   "alias": [],
+   "google": {
+    "anuncia": false,
+    "ids": [],
+    "activos": 0,
+    "nombres": [],
+    "nota": "Amazon Music no tiene anunciante propio (dominio compartido)"
+   },
+   "meta": {
+    "anuncia": true,
+    "ids": [
+     "16559141567"
+    ],
+    "activos": 13,
+    "nombres": [
+     "Amazon Music"
+    ],
+    "nota": "dominio compartido: vale Amazon Music"
+   },
+   "motivo": "Global music streaming service competing with Spotify through on-demand music, podcasts, audiobooks, and personalized recommendations.",
+   "marca_nombre": "Spotify"
+  },
+  {
+   "marca": "spotify.com",
+   "dominio": "youtube.com",
+   "nombre": "YouTube Music",
+   "pais": "ALL",
+   "alias": [],
+   "google": {
+    "anuncia": false,
+    "ids": [],
+    "activos": 0,
+    "nombres": [],
+    "nota": "YouTube Music no tiene anunciante propio: los de youtube.com son de todo YouTube (dominio compartido)"
+   },
+   "meta": {
+    "anuncia": false,
+    "ids": [],
+    "activos": 0,
+    "nombres": [],
+    "nota": "dominio compartido: ninguna página de YouTube Music con anuncios en la muestra"
+   },
+   "motivo": "Global music streaming service offering on-demand songs, music videos, remixes, live performances, and personalized recommendations.",
+   "marca_nombre": "Spotify"
+  },
+  {
+   "marca": "spotify.com",
+   "dominio": "tidal.com",
+   "nombre": "TIDAL",
+   "pais": "ALL",
+   "alias": [],
+   "google": {
+    "anuncia": false,
+    "ids": [],
+    "activos": 0,
+    "nombres": [],
+    "nota": ""
+   },
+   "meta": {
+    "anuncia": false,
+    "ids": [],
+    "activos": 0,
+    "nombres": [],
+    "nota": "ninguna página de TIDAL con anuncios en la muestra"
+   },
+   "motivo": "Global music streaming platform offering a large catalog, curated content, artist-focused features, and high-fidelity audio.",
+   "marca_nombre": "Spotify"
+  },
+  {
+   "marca": "spotify.com",
+   "dominio": "deezer.com",
+   "nombre": "Deezer",
+   "pais": "ALL",
+   "alias": [],
+   "google": {
+    "anuncia": true,
+    "ids": [
+     "AR13131194691645079553"
+    ],
+    "activos": 30,
+    "nombres": [
+     "Deezer SA"
+    ],
+    "nota": ""
+   },
+   "meta": {
+    "anuncia": true,
+    "ids": [
+     "318290861663543",
+     "173259534981",
+     "1472221289689466"
+    ],
+    "activos": 13,
+    "nombres": [
+     "Deezer",
+     "Deezer",
+     "Deezer"
+    ],
+    "nota": ""
+   },
+   "motivo": "Global music streaming service offering on-demand music, personalized recommendations, curated playlists, and free listening.",
+   "marca_nombre": "Spotify"
+  },
+  {
+   "marca": "spotify.com",
+   "dominio": "qobuz.com",
+   "nombre": "Qobuz",
+   "pais": "ALL",
+   "alias": [],
+   "google": {
+    "anuncia": true,
+    "ids": [
+     "AR07670517265137139713"
+    ],
+    "activos": 30,
+    "nombres": [
+     "XANDRIE SA"
+    ],
+    "nota": ""
+   },
+   "meta": {
+    "anuncia": true,
+    "ids": [
+     "946339105437176",
+     "72544727433",
+     "110066671614880",
+     "510707835776936"
+    ],
+    "activos": 13,
+    "nombres": [
+     "Qobuz",
+     "Qobuz",
+     "Qobuz",
+     "Qobuz"
+    ],
+    "nota": ""
+   },
+   "motivo": "Global music streaming service competing through its extensive catalog, high-resolution audio, editorial content, and offline listening.",
+   "marca_nombre": "Spotify"
+  },
+  {
+   "marca": "wortise.com",
+   "dominio": "wortise.com",
+   "nombre": "Wortise",
+   "pais": "ALL",
+   "alias": [],
+   "google": {
+    "anuncia": true,
+    "ids": [
+     "AR02632867746186002433"
+    ],
+    "activos": 2,
+    "nombres": [
+     "Wortise Chile SPA"
+    ],
+    "nota": ""
+   },
+   "meta": {
+    "anuncia": false,
+    "ids": [],
+    "activos": 0,
+    "nombres": [],
+    "nota": ""
+   },
+   "motivo": "Wortise provides AI-based solutions to improve the advertising revenue and monetization of apps and games. It also helps businesses create targeted audiences and deliver premium ads across app and game categories.",
+   "marca_nombre": ""
+  },
+  {
+   "marca": "wortise.com",
+   "dominio": "google.com",
+   "nombre": "Google AdMob",
+   "pais": "ALL",
+   "alias": [],
+   "google": {
+    "anuncia": true,
+    "ids": [
+     "AR04530940805061279745"
+    ],
+    "activos": 3,
+    "nombres": [
+     "Google AdMob"
+    ],
+    "nota": "solo el anunciante Google AdMob; Google LLC es toda Google"
+   },
+   "meta": {
+    "anuncia": false,
+    "ids": [],
+    "activos": 0,
+    "nombres": [],
+    "nota": "dominio compartido: ninguna página de AdMob con anuncios en la muestra"
+   },
+   "motivo": "Provides global in-app advertising, mediation, analytics, and monetization tools for mobile app and game developers.",
+   "marca_nombre": "Wortise"
+  },
+  {
+   "marca": "wortise.com",
+   "dominio": "applovin.com",
+   "nombre": "AppLovin",
+   "pais": "ALL",
+   "alias": [],
+   "google": {
+    "anuncia": true,
+    "ids": [
+     "AR02030741214214488065"
+    ],
+    "activos": 30,
+    "nombres": [
+     "AppLovin Corporation"
+    ],
+    "nota": ""
+   },
+   "meta": {
+    "anuncia": false,
+    "ids": [],
+    "activos": 0,
+    "nombres": [],
+    "nota": ""
+   },
+   "motivo": "Offers AI-powered mobile app monetization and mediation through MAX, serving app and game publishers globally.",
+   "marca_nombre": "Wortise"
+  },
+  {
+   "marca": "wortise.com",
+   "dominio": "unity.com",
+   "nombre": "Unity",
+   "pais": "ALL",
+   "alias": [],
+   "google": {
+    "anuncia": true,
+    "ids": [
+     "AR05808847747767336961"
+    ],
+    "activos": 30,
+    "nombres": [
+     "Unity Technologies SF"
+    ],
+    "nota": ""
+   },
+   "meta": {
+    "anuncia": true,
+    "ids": [
+     "208821641772"
+    ],
+    "activos": 13,
+    "nombres": [
+     "Unity"
+    ],
+    "nota": ""
+   },
+   "motivo": "Provides LevelPlay mediation and Unity Ads to help mobile apps and games optimize advertising revenue globally.",
+   "marca_nombre": "Wortise"
+  },
+  {
+   "marca": "wortise.com",
+   "dominio": "liftoff.ai",
+   "nombre": "Liftoff Monetize",
+   "pais": "ALL",
+   "alias": [],
+   "google": {
+    "anuncia": true,
+    "ids": [
+     "AR07597968704797671425"
+    ],
+    "activos": 3,
+    "nombres": [
+     "LMI, Inc."
+    ],
+    "nota": ""
+   },
+   "meta": {
+    "anuncia": false,
+    "ids": [],
+    "activos": 0,
+    "nombres": [],
+    "nota": "Liftoff app no es Liftoff Monetize"
+   },
+   "motivo": "Helps mobile app publishers monetize inventory through programmatic in-app advertising, bidding, and mediation.",
+   "marca_nombre": "Wortise"
+  },
+  {
+   "marca": "wortise.com",
+   "dominio": "appodeal.com",
+   "nombre": "Appodeal",
+   "pais": "ALL",
+   "alias": [],
+   "google": {
+    "anuncia": true,
+    "ids": [
+     "AR04441803620735778817",
+     "AR16165599669068496897"
+    ],
+    "activos": 9,
+    "nombres": [
+     "Appodeal Inc.",
+     "Appodeal, Inc."
+    ],
+    "nota": ""
+   },
+   "meta": {
+    "anuncia": false,
+    "ids": [],
+    "activos": 0,
+    "nombres": [],
+    "nota": ""
+   },
+   "motivo": "Offers ad mediation and real-time network optimization to maximize revenue for mobile app publishers.",
+   "marca_nombre": "Wortise"
+  },
+  {
+   "marca": "wortise.com",
+   "dominio": "inmobi.com",
+   "nombre": "InMobi",
+   "pais": "ALL",
+   "alias": [],
+   "google": {
+    "anuncia": false,
+    "ids": [],
+    "activos": 0,
+    "nombres": [],
+    "nota": "Inmobile es otra empresa"
+   },
+   "meta": {
+    "anuncia": false,
+    "ids": [],
+    "activos": 0,
+    "nombres": [],
+    "nota": ""
+   },
+   "motivo": "Provides global mobile advertising demand and in-app monetization solutions across multiple ad formats.",
+   "marca_nombre": "Wortise"
+  },
+  {
+   "marca": "wortise.com",
+   "dominio": "pubmatic.com",
+   "nombre": "PubMatic",
+   "pais": "ALL",
+   "alias": [],
+   "google": {
+    "anuncia": false,
+    "ids": [],
+    "activos": 0,
+    "nombres": [],
+    "nota": ""
+   },
+   "meta": {
+    "anuncia": false,
+    "ids": [],
+    "activos": 0,
+    "nombres": [],
+    "nota": ""
+   },
+   "motivo": "Offers OpenWrap SDK for in-app programmatic demand, auction management, and mobile advertising monetization.",
+   "marca_nombre": "Wortise"
+  },
+  {
+   "marca": "adsgpt.dev",
+   "dominio": "adsgpt.dev",
+   "nombre": "AdsGPT",
+   "pais": "ALL",
+   "alias": [],
+   "google": {
+    "anuncia": true,
+    "ids": [
+     "AR02632867746186002433"
+    ],
+    "activos": 2,
+    "nombres": [
+     "Wortise Chile SPA"
+    ],
+    "nota": ""
+   },
+   "meta": {
+    "anuncia": true,
+    "ids": [
+     "1323425614186487"
+    ],
+    "activos": 2,
+    "nombres": [
+     "Ads GPT"
+    ],
+    "nota": ""
+   },
+   "motivo": "AdsGPT is AI-powered advertising software that creates, launches and optimizes campaigns on Google, Instagram and more. It helps brands, teams and agencies manage advertising networks, generate creatives and shift budgets toward what works.",
+   "marca_nombre": ""
+  },
+  {
+   "marca": "adsgpt.dev",
+   "dominio": "adstellar.ai",
+   "nombre": "AdStellar",
+   "pais": "ALL",
+   "alias": [],
+   "google": {
+    "anuncia": false,
+    "ids": [],
+    "activos": 0,
+    "nombres": [],
+    "nota": ""
+   },
+   "meta": {
+    "anuncia": false,
+    "ids": [],
+    "activos": 0,
+    "nombres": [],
+    "nota": ""
+   },
+   "motivo": "AI-native media buying software that autonomously plans, launches and optimizes campaigns across paid channels.",
+   "marca_nombre": "AdsGPT"
+  },
+  {
+   "marca": "adsgpt.dev",
+   "dominio": "creatify.ai",
+   "nombre": "Creatify",
+   "pais": "ALL",
+   "alias": [],
+   "google": {
+    "anuncia": true,
+    "ids": [
+     "AR04824503374521040897"
+    ],
+    "activos": 30,
+    "nombres": [
+     "Creatify Lab Inc."
+    ],
+    "nota": ""
+   },
+   "meta": {
+    "anuncia": true,
+    "ids": [
+     "145266828662281",
+     "260016067688368",
+     "699235706613158"
+    ],
+    "activos": 13,
+    "nombres": [
+     "Creatify AI",
+     "CREATIFY",
+     "Creatify"
+    ],
+    "nota": ""
+   },
+   "motivo": "AI advertising software that researches, creates, launches and optimizes ad campaigns.",
+   "marca_nombre": "AdsGPT"
+  },
+  {
+   "marca": "adsgpt.dev",
+   "dominio": "admanage.ai",
+   "nombre": "AdManage",
+   "pais": "ALL",
+   "alias": [],
+   "google": {
+    "anuncia": false,
+    "ids": [],
+    "activos": 0,
+    "nombres": [],
+    "nota": "Admanage (Polonia) no es admanage.ai"
+   },
+   "meta": {
+    "anuncia": false,
+    "ids": [],
+    "activos": 0,
+    "nombres": [],
+    "nota": "Ad Manager Scaling Lab no es AdManage"
+   },
+   "motivo": "AI ad management software for creating and bulk-launching campaigns across Meta, TikTok and Google.",
+   "marca_nombre": "AdsGPT"
+  },
+  {
+   "marca": "adsgpt.dev",
+   "dominio": "smartly.io",
+   "nombre": "Smartly",
+   "pais": "ALL",
+   "alias": [],
+   "google": {
+    "anuncia": true,
+    "ids": [
+     "AR15506462789181898753"
+    ],
+    "activos": 30,
+    "nombres": [
+     "Smartly.io Solutions Oy"
+    ],
+    "nota": ""
+   },
+   "meta": {
+    "anuncia": true,
+    "ids": [
+     "571810332841952"
+    ],
+    "activos": 13,
+    "nombres": [
+     "Smartly.io"
+    ],
+    "nota": ""
+   },
+   "motivo": "AI advertising platform for creating and optimizing performance-focused campaigns across digital channels.",
+   "marca_nombre": "AdsGPT"
+  },
+  {
+   "marca": "adsgpt.dev",
+   "dominio": "albert.ai",
+   "nombre": "Albert.ai",
+   "pais": "ALL",
+   "alias": [],
+   "google": {
+    "anuncia": false,
+    "ids": [],
+    "activos": 0,
+    "nombres": [],
+    "nota": ""
+   },
+   "meta": {
+    "anuncia": false,
+    "ids": [],
+    "activos": 0,
+    "nombres": [],
+    "nota": ""
+   },
+   "motivo": "AI-powered digital advertising software that personalizes and optimizes campaigns across social media and paid search.",
+   "marca_nombre": "AdsGPT"
+  },
+  {
+   "marca": "adsgpt.dev",
+   "dominio": "adcreative.ai",
+   "nombre": "AdCreative.ai",
+   "pais": "ALL",
+   "alias": [],
+   "google": {
+    "anuncia": true,
+    "ids": [
+     "AR13024509095581843457"
+    ],
+    "activos": 30,
+    "nombres": [
+     "ADYOUNEED"
+    ],
+    "nota": ""
+   },
+   "meta": {
+    "anuncia": true,
+    "ids": [
+     "359094321846854"
+    ],
+    "activos": 13,
+    "nombres": [
+     "AdCreative.ai"
+    ],
+    "nota": ""
+   },
+   "motivo": "AI advertising platform that generates ad creatives, predicts performance and supports campaign optimization.",
+   "marca_nombre": "AdsGPT"
+  },
+  {
+   "marca": "adsgpt.dev",
+   "dominio": "stackadapt.com",
+   "nombre": "StackAdapt",
+   "pais": "ALL",
+   "alias": [],
+   "google": {
+    "anuncia": true,
+    "ids": [
+     "AR13792847322855505921"
+    ],
+    "activos": 30,
+    "nombres": [
+     "StackAdapt Inc."
+    ],
+    "nota": ""
+   },
+   "meta": {
+    "anuncia": true,
+    "ids": [
+     "318203578335153"
+    ],
+    "activos": 13,
+    "nombres": [
+     "StackAdapt"
+    ],
+    "nota": ""
+   },
+   "motivo": "AI-powered advertising and orchestration platform for planning, activating and optimizing cross-channel campaigns.",
+   "marca_nombre": "AdsGPT"
+  },
+  {
+   "marca": "adsgpt.dev",
+   "dominio": "hubspot.com",
+   "nombre": "HubSpot Campaign Assistant",
+   "pais": "ALL",
+   "alias": [],
+   "google": {
+    "anuncia": true,
+    "ids": [
+     "AR10072600183532683265"
+    ],
+    "activos": 30,
+    "nombres": [
+     "Hubspot, Inc."
+    ],
+    "nota": ""
+   },
+   "meta": {
+    "anuncia": true,
+    "ids": [
+     "6039999393",
+     "151402415246767",
+     "196330403733090",
+     "192993730741131",
+     "1050382038307784"
+    ],
+    "activos": 13,
+    "nombres": [
+     "HubSpot",
+     "HubSpot Academy",
+     "HubSpot",
+     "HubSpot",
+     "HubSpot"
+    ],
+    "nota": ""
+   },
+   "motivo": "AI advertising software that generates customized ad content and supports campaign creation for businesses and marketing teams.",
+   "marca_nombre": "AdsGPT"
+  },
+  {
+   "marca": "godaddy.com",
+   "dominio": "godaddy.com",
+   "nombre": "GoDaddy",
+   "pais": "ALL",
+   "alias": [],
+   "google": {
+    "anuncia": true,
+    "ids": [
+     "AR08602453631393857537"
+    ],
+    "activos": 30,
+    "nombres": [
+     "GoDaddy.com, LLC"
+    ],
+    "nota": ""
+   },
+   "meta": {
+    "anuncia": true,
+    "ids": [
+     "8749090685",
+     "1925804064407605",
+     "150179368929670"
+    ],
+    "activos": 13,
+    "nombres": [
+     "GoDaddy",
+     "GoDaddy España",
+     "GoDaddy Deutschland"
+    ],
+    "nota": ""
+   },
+   "motivo": "GoDaddy is an all-in-one AI platform that helps small businesses and entrepreneurs build, run, and grow online with domains, websites, web hosting, email, marketing, payments, and business tools.",
+   "marca_nombre": ""
+  },
+  {
+   "marca": "godaddy.com",
+   "dominio": "hostinger.com",
+   "nombre": "Hostinger",
+   "pais": "ALL",
+   "alias": [],
+   "google": {
+    "anuncia": true,
+    "ids": [
+     "AR18395380018650808321"
+    ],
+    "activos": 30,
+    "nombres": [
+     "HOSTINGER operations UAB"
+    ],
+    "nota": ""
+   },
+   "meta": {
+    "anuncia": true,
+    "ids": [
+     "183074905109799"
+    ],
+    "activos": 13,
+    "nombres": [
+     "Hostinger"
+    ],
+    "nota": ""
+   },
+   "motivo": "Provides web hosting with AI tools, free domains, SSL, email, and support for small businesses and entrepreneurs.",
+   "marca_nombre": "GoDaddy"
+  },
+  {
+   "marca": "godaddy.com",
+   "dominio": "wix.com",
+   "nombre": "Wix",
+   "pais": "ALL",
+   "alias": [],
+   "google": {
+    "anuncia": true,
+    "ids": [
+     "AR05773566893533167617",
+     "AR06047321614989656065",
+     "AR12539414065874731009"
+    ],
+    "activos": 30,
+    "nombres": [
+     "WIX.COM LTD.",
+     "Wix.com Inc.",
+     "Wix.com Inc."
+    ],
+    "nota": ""
+   },
+   "meta": {
+    "anuncia": true,
+    "ids": [
+     "106270215428",
+     "110381447224074"
+    ],
+    "activos": 13,
+    "nombres": [
+     "Wix",
+     "Wix Studio"
+    ],
+    "nota": ""
+   },
+   "motivo": "Offers integrated website creation and web hosting for businesses and entrepreneurs, including a free domain with select plans.",
+   "marca_nombre": "GoDaddy"
+  },
+  {
+   "marca": "godaddy.com",
+   "dominio": "hosting.com",
+   "nombre": "Hosting.com",
+   "pais": "ALL",
+   "alias": [],
+   "google": {
+    "anuncia": true,
+    "ids": [
+     "AR07012397519405580289"
+    ],
+    "activos": 30,
+    "nombres": [
+     "A2 Hosting, LLC."
+    ],
+    "nota": ""
+   },
+   "meta": {
+    "anuncia": true,
+    "ids": [
+     "288254057096"
+    ],
+    "activos": 5,
+    "nombres": [
+     "hosting.com"
+    ],
+    "nota": ""
+   },
+   "motivo": "Provides scalable web hosting with migration assistance, expert support, and uptime guarantees for growing businesses.",
+   "marca_nombre": "GoDaddy"
+  },
+  {
+   "marca": "godaddy.com",
+   "dominio": "inmotionhosting.com",
+   "nombre": "InMotion Hosting",
+   "pais": "ALL",
+   "alias": [],
+   "google": {
+    "anuncia": true,
+    "ids": [
+     "AR10023829610115891201"
+    ],
+    "activos": 30,
+    "nombres": [
+     "InMotion Hosting, Inc."
+    ],
+    "nota": ""
+   },
+   "meta": {
+    "anuncia": true,
+    "ids": [
+     "72192211886"
+    ],
+    "activos": 13,
+    "nombres": [
+     "InMotion Hosting, Inc"
+    ],
+    "nota": ""
+   },
+   "motivo": "US-based web hosting provider offering hosting services to businesses and entrepreneurs.",
+   "marca_nombre": "GoDaddy"
+  },
+  {
+   "marca": "godaddy.com",
+   "dominio": "siteground.com",
+   "nombre": "SiteGround",
+   "pais": "ALL",
+   "alias": [],
+   "google": {
+    "anuncia": true,
+    "ids": [
+     "AR08240924312576458753",
+     "AR05935081303362764801"
+    ],
+    "activos": 30,
+    "nombres": [
+     "SiteGround Hosting EOOD",
+     "Siteground Spain S.L."
+    ],
+    "nota": ""
+   },
+   "meta": {
+    "anuncia": true,
+    "ids": [
+     "210700559336841",
+     "159112671483136",
+     "1660135217554922",
+     "43726922006"
+    ],
+    "activos": 13,
+    "nombres": [
+     "SiteGround",
+     "SiteGround Life",
+     "SiteGround",
+     "SiteGround"
+    ],
+    "nota": ""
+   },
+   "motivo": "Offers shared web and WordPress hosting for small businesses and website owners in the US.",
+   "marca_nombre": "GoDaddy"
+  },
+  {
+   "marca": "godaddy.com",
+   "dominio": "ionos.com",
+   "nombre": "IONOS",
+   "pais": "ALL",
+   "alias": [],
+   "google": {
+    "anuncia": true,
+    "ids": [
+     "AR16607410654021681153",
+     "AR10981166498860498945",
+     "AR08704884065917992961"
+    ],
+    "activos": 30,
+    "nombres": [
+     "IONOS Inc.",
+     "IONOS SE",
+     "IONOS SE"
+    ],
+    "nota": ""
+   },
+   "meta": {
+    "anuncia": true,
+    "ids": [
+     "104232412930",
+     "162150880545539",
+     "274885549244916"
+    ],
+    "activos": 13,
+    "nombres": [
+     "IONOS",
+     "IONOS",
+     "IONOS"
+    ],
+    "nota": ""
+   },
+   "motivo": "Provides shared web hosting with scalable resources for businesses and website owners in the US.",
+   "marca_nombre": "GoDaddy"
+  },
+  {
+   "marca": "godaddy.com",
+   "dominio": "unitedwebhost.com",
+   "nombre": "United Web Host",
+   "pais": "ALL",
+   "alias": [],
+   "google": {
+    "anuncia": false,
+    "ids": [],
+    "activos": 0,
+    "nombres": [],
+    "nota": ""
+   },
+   "meta": {
+    "anuncia": false,
+    "ids": [],
+    "activos": 0,
+    "nombres": [],
+    "nota": ""
+   },
+   "motivo": "Offers affordable US web hosting, WordPress hosting, and reseller hosting for businesses and agencies.",
+   "marca_nombre": "GoDaddy"
+  },
+  {
+   "marca": "stanley1913.com",
+   "dominio": "stanley1913.com",
+   "nombre": "Stanley 1913",
+   "pais": "ALL",
+   "alias": [
+    "Stanley"
+   ],
+   "google": {
+    "anuncia": true,
+    "ids": [
+     "AR00418144838978895873",
+     "AR15627588297222520833",
+     "AR17172796163137470465"
+    ],
+    "activos": 30,
+    "nombres": [
+     "PMI WW BRANDS B.V",
+     "マインドゲートウェイ株式会社",
+     "PACIFIC MARKET INTERNATIONAL, LLC"
+    ],
+    "nota": ""
+   },
+   "meta": {
+    "anuncia": true,
+    "ids": [
+     "30147264485",
+     "114581529963639",
+     "1010381035661590"
+    ],
+    "activos": 13,
+    "nombres": [
+     "Stanley 1913",
+     "Stanley 1913 Europe",
+     "Stanley Brasil"
+    ],
+    "nota": ""
+   },
+   "motivo": "Stanley 1913 sells its own drinkware and gear, including vacuum bottles, tumblers, mugs, thermoses, growlers and cookware. The store also offers gift collections and holiday favorites.",
+   "marca_nombre": ""
+  },
+  {
+   "marca": "stanley1913.com",
+   "dominio": "yeti.com",
+   "nombre": "YETI",
+   "pais": "ALL",
+   "alias": [],
+   "google": {
+    "anuncia": true,
+    "ids": [
+     "AR09926992408422121473",
+     "AR10100188648260501505",
+     "AR00984179042775203841"
+    ],
+    "activos": 30,
+    "nombres": [
+     "YETI (EUROPE) LIMITED",
+     "Yeti Australia Pty Ltd",
+     "YETI Coolers LLC"
+    ],
+    "nota": ""
+   },
+   "meta": {
+    "anuncia": true,
+    "ids": [
+     "116297488051716",
+     "91454100943",
+     "387316852111182"
+    ],
+    "activos": 13,
+    "nombres": [
+     "YETI Europe",
+     "YETI",
+     "YETI Australia"
+    ],
+    "nota": ""
+   },
+   "motivo": "Sells insulated tumblers, bottles, mugs and other drinkware competing directly with Stanley 1913 worldwide.",
+   "marca_nombre": "Stanley 1913"
+  },
+  {
+   "marca": "stanley1913.com",
+   "dominio": "owalalife.com",
+   "nombre": "Owala",
+   "pais": "ALL",
+   "alias": [],
+   "google": {
+    "anuncia": true,
+    "ids": [
+     "AR02904678874681966593"
+    ],
+    "activos": 30,
+    "nombres": [
+     "Trove Brands, LLC"
+    ],
+    "nota": ""
+   },
+   "meta": {
+    "anuncia": true,
+    "ids": [
+     "108049637392344",
+     "258632633999946"
+    ],
+    "activos": 13,
+    "nombres": [
+     "Owala",
+     "Owala New Zealand"
+    ],
+    "nota": ""
+   },
+   "motivo": "Sells insulated stainless-steel tumblers and water bottles for the same everyday drinkware customers.",
+   "marca_nombre": "Stanley 1913"
+  },
+  {
+   "marca": "stanley1913.com",
+   "dominio": "corkcicle.com",
+   "nombre": "Corkcicle",
+   "pais": "ALL",
+   "alias": [],
+   "google": {
+    "anuncia": true,
+    "ids": [
+     "AR17334797484819480577"
+    ],
+    "activos": 30,
+    "nombres": [
+     "Corkcicle LLC"
+    ],
+    "nota": ""
+   },
+   "meta": {
+    "anuncia": true,
+    "ids": [
+     "140527019358724",
+     "102465822065824",
+     "114692646587687"
+    ],
+    "activos": 13,
+    "nombres": [
+     "CORKCICLE",
+     "Corkcicle Thailand",
+     "Corkcicle Malaysia"
+    ],
+    "nota": ""
+   },
+   "motivo": "Produces stainless-steel insulated tumblers, bottles and cups competing with Stanley products.",
+   "marca_nombre": "Stanley 1913"
+  },
+  {
+   "marca": "stanley1913.com",
+   "dominio": "tervis.com",
+   "nombre": "Tervis",
+   "pais": "ALL",
+   "alias": [],
+   "google": {
+    "anuncia": true,
+    "ids": [
+     "AR14007409595312504833"
+    ],
+    "activos": 30,
+    "nombres": [
+     "Tervis Tumbler Co."
+    ],
+    "nota": ""
+   },
+   "meta": {
+    "anuncia": true,
+    "ids": [
+     "56603524505"
+    ],
+    "activos": 5,
+    "nombres": [
+     "Tervis"
+    ],
+    "nota": ""
+   },
+   "motivo": "Sells reusable insulated tumblers and water bottles to the same drinkware customers worldwide.",
+   "marca_nombre": "Stanley 1913"
+  },
+  {
+   "marca": "king.com",
+   "dominio": "king.com",
+   "nombre": "King",
+   "pais": "ALL",
+   "alias": [
+    "Candy Crush"
+   ],
+   "google": {
+    "anuncia": true,
+    "ids": [
+     "AR15240677061715558401"
+    ],
+    "activos": 1,
+    "nombres": [
+     "King.com Limited"
+    ],
+    "nota": ""
+   },
+   "meta": {
+    "anuncia": true,
+    "ids": [
+     "244944385603396"
+    ],
+    "activos": 13,
+    "nombres": [
+     "Candy Crush Saga"
+    ],
+    "nota": ""
+   },
+   "motivo": "King creates fun and popular games for people to play in a browser or through game apps on computers, mobile devices and tablets. Its games are easy to pick up, allow players to sync their progress and include Candy Crush and Farm Heroes titles.",
+   "marca_nombre": ""
+  },
+  {
+   "marca": "king.com",
+   "dominio": "zynga.com",
+   "nombre": "Zynga",
+   "pais": "ALL",
+   "alias": [],
+   "google": {
+    "anuncia": true,
+    "ids": [
+     "AR15014262285839368193"
+    ],
+    "activos": 30,
+    "nombres": [
+     "Zynga Inc."
+    ],
+    "nota": ""
+   },
+   "meta": {
+    "anuncia": true,
+    "ids": [
+     "271464258033"
+    ],
+    "activos": 3,
+    "nombres": [
+     "Zynga Inc."
+    ],
+    "nota": ""
+   },
+   "motivo": "Develops and publishes popular casual and social games for mobile and web players worldwide.",
+   "marca_nombre": "King"
+  },
+  {
+   "marca": "king.com",
+   "dominio": "supercell.com",
+   "nombre": "Supercell",
+   "pais": "ALL",
+   "alias": [],
+   "google": {
+    "anuncia": true,
+    "ids": [
+     "AR15931189330534465537",
+     "AR10208655539060080641"
+    ],
+    "activos": 30,
+    "nombres": [
+     "Supercell Oy",
+     "Supercell Oy"
+    ],
+    "nota": ""
+   },
+   "meta": {
+    "anuncia": true,
+    "ids": [
+     "107455738926074"
+    ],
+    "activos": 1,
+    "nombres": [
+     "Supercell"
+    ],
+    "nota": ""
+   },
+   "motivo": "Develops globally popular, easy-to-play mobile games for broad audiences.",
+   "marca_nombre": "King"
+  },
+  {
+   "marca": "dove.com",
+   "dominio": "dove.com",
+   "nombre": "Dove",
+   "pais": "ALL",
+   "alias": [],
+   "google": {
+    "anuncia": true,
+    "ids": [
+     "AR06129295189002420225",
+     "AR14691706548237893633",
+     "AR00694945293543669761"
+    ],
+    "activos": 30,
+    "nombres": [
+     "Unilever United States, Inc.",
+     "Unilever Magyarország Kft.",
+     "UNILEVER DE MEXICO"
+    ],
+    "nota": "Dove anuncia con las razones sociales de Unilever"
+   },
+   "meta": {
+    "anuncia": true,
+    "ids": [
+     "228229833969772",
+     "382082355205211",
+     "157374764431046"
+    ],
+    "activos": 13,
+    "nombres": [
+     "Dove",
+     "Dove",
+     "Dove"
+    ],
+    "nota": ""
+   },
+   "motivo": "Dove offers skin, hair, body care, deodorant, baby, and kids and teens products designed to celebrate authentic beauty. Its products include nourishing washes, gentle deodorants, beauty bars, body scrubs, shampoos, conditioners, and serums.",
+   "marca_nombre": ""
+  },
+  {
+   "marca": "dove.com",
+   "dominio": "niveausa.com",
+   "nombre": "NIVEA",
+   "pais": "ALL",
+   "alias": [],
+   "google": {
+    "anuncia": true,
+    "ids": [
+     "AR17140866826503192577",
+     "AR06504531638246965249",
+     "AR12852698034236030977",
+     "AR04559181658141491201"
+    ],
+    "activos": 30,
+    "nombres": [
+     "Beiersdorf, Inc.",
+     "NIVEA Polska",
+     "BDF NIVEA LTDA",
+     "BDF NIVEA LTDA"
+    ],
+    "nota": ""
+   },
+   "meta": {
+    "anuncia": true,
+    "ids": [
+     "247653285264788",
+     "541368475916786",
+     "116098045125668"
+    ],
+    "activos": 13,
+    "nombres": [
+     "NIVEA",
+     "NIVEA",
+     "NIVEA"
+    ],
+    "nota": ""
+   },
+   "motivo": "Global personal care brand offering skin, body, deodorant, hair care, and baby products that compete directly with Dove.",
+   "marca_nombre": "dove"
+  },
+  {
+   "marca": "dove.com",
+   "dominio": "olay.com",
+   "nombre": "Olay",
+   "pais": "ALL",
+   "alias": [],
+   "google": {
+    "anuncia": true,
+    "ids": [
+     "AR07721089646054080513"
+    ],
+    "activos": 30,
+    "nombres": [
+     "The Procter & Gamble Company"
+    ],
+    "nota": "los anuncios hacia olay.com (P&G) no están activos"
+   },
+   "meta": {
+    "anuncia": true,
+    "ids": [
+     "286863750778",
+     "1514667102182846",
+     "128031440589528"
+    ],
+    "activos": 13,
+    "nombres": [
+     "Olay",
+     "Olay",
+     "Olay"
+    ],
+    "nota": ""
+   },
+   "motivo": "Global skincare and body care brand competing with Dove in moisturizers, cleansers, washes, and other everyday personal care products.",
+   "marca_nombre": "dove"
+  },
+  {
+   "marca": "dove.com",
+   "dominio": "neutrogena.com",
+   "nombre": "Neutrogena",
+   "pais": "ALL",
+   "alias": [],
+   "google": {
+    "anuncia": true,
+    "ids": [
+     "AR05300029440430964737"
+    ],
+    "activos": 30,
+    "nombres": [
+     "KENVUE BRANDS LLC"
+    ],
+    "nota": ""
+   },
+   "meta": {
+    "anuncia": true,
+    "ids": [
+     "523724637799039",
+     "187881504589190",
+     "200495209989734"
+    ],
+    "activos": 13,
+    "nombres": [
+     "Neutrogena",
+     "Neutrogena",
+     "Neutrogena"
+    ],
+    "nota": ""
+   },
+   "motivo": "Global skincare and hair care brand offering cleansers, moisturizers, body care, and related products for the same personal care customers.",
+   "marca_nombre": "dove"
+  },
+  {
+   "marca": "dove.com",
+   "dominio": "vaseline.com",
+   "nombre": "Vaseline",
+   "pais": "ALL",
+   "alias": [],
+   "google": {
+    "anuncia": true,
+    "ids": [
+     "AR06129295189002420225"
+    ],
+    "activos": 30,
+    "nombres": [
+     "Unilever United States, Inc."
+    ],
+    "nota": ""
+   },
+   "meta": {
+    "anuncia": true,
+    "ids": [
+     "253469831489093",
+     "440025382775391",
+     "521467174613946"
+    ],
+    "activos": 13,
+    "nombres": [
+     "Vaseline",
+     "Vaseline",
+     "Vaseline"
+    ],
+    "nota": ""
+   },
+   "motivo": "Global skin and body care brand competing with Dove through lotions, body moisturizers, cleansers, and repair products.",
+   "marca_nombre": "dove"
+  },
+  {
+   "marca": "nike.com",
+   "dominio": "nike.com",
+   "nombre": "Nike",
+   "pais": "ALL",
+   "alias": [],
+   "google": {
+    "anuncia": true,
+    "ids": [
+     "AR18378488041124659201",
+     "AR16735076323512287233",
+     "AR14612997888104464385",
+     "AR06365026152670560257"
+    ],
+    "activos": 30,
+    "nombres": [
+     "Nike Retail BV",
+     "Nike, Inc.",
+     "NIKE GLOBAL TRADING B.V. SINGAPORE BRANCH",
+     "WPP MEDIA MANAGEMENT"
+    ],
+    "nota": ""
+   },
+   "meta": {
+    "anuncia": true,
+    "ids": [
+     "15087023444",
+     "20825389113"
+    ],
+    "activos": 13,
+    "nombres": [
+     "Nike",
+     "Nike Sportswear"
+    ],
+    "nota": ""
+   },
+   "motivo": "Nike delivers innovative products, experiences and services to inspire athletes. Its store offers sportswear, shoes, training apparel, outdoor gear, Jordan products, fan gear and gifts.",
+   "marca_nombre": ""
+  },
+  {
+   "marca": "canva.com",
+   "dominio": "canva.com",
+   "nombre": "Canva",
+   "pais": "ALL",
+   "alias": [],
+   "google": {
+    "anuncia": true,
+    "ids": [
+     "AR06374349942554624001",
+     "AR13289988016354361345",
+     "AR07949960533338226689"
+    ],
+    "activos": 30,
+    "nombres": [
+     "Canva, Pty Ltd",
+     "CANVA US, INC.",
+     "Jellyfish Digital Australia Pty Ltd"
+    ],
+    "nota": ""
+   },
+   "meta": {
+    "anuncia": true,
+    "ids": [
+     "124858434834924",
+     "373884039318606",
+     "831728470323355",
+     "1445547955491727",
+     "149615577246203",
+     "187563091103086"
+    ],
+    "activos": 13,
+    "nombres": [
+     "Canva Japan",
+     "Canva",
+     "Canva Mexico",
+     "Canva",
+     "Canva",
+     "Canva"
+    ],
+    "nota": ""
+   },
+   "motivo": "Canva is a free-to-use online graphic design tool for creating presentations, social posts, videos, documents and more. Its Visual Suite brings creation and collaboration tools together in one place, powered by AI.",
+   "marca_nombre": ""
+  },
+  {
+   "marca": "airbnb.com",
+   "dominio": "airbnb.com",
+   "nombre": "Airbnb",
+   "pais": "ALL",
+   "alias": [],
+   "google": {
+    "anuncia": true,
+    "ids": [
+     "AR15908226811872411649",
+     "AR14072213135616376833"
+    ],
+    "activos": 30,
+    "nombres": [
+     "Airbnb, Inc.",
+     "Airbnb Japan株式会社"
+    ],
+    "nota": ""
+   },
+   "meta": {
+    "anuncia": true,
+    "ids": [
+     "324826532457"
+    ],
+    "activos": 13,
+    "nombres": [
+     "Airbnb"
+    ],
+    "nota": ""
+   },
+   "motivo": "Airbnb helps people find vacation rentals, hotels, experiences, and nearby services for trips in 220+ countries and regions worldwide.",
+   "marca_nombre": ""
+  },
+  {
+   "marca": "booking.com",
+   "dominio": "booking.com",
+   "nombre": "Booking.com",
+   "pais": "ALL",
+   "alias": [],
+   "google": {
+    "anuncia": true,
+    "ids": [
+     "AR02934798844673654785",
+     "AR05666126465557594113",
+     "AR11939921173489385473"
+    ],
+    "activos": 30,
+    "nombres": [
+     "Booking.com",
+     "Booking.com",
+     "BOOKING.COM LIMITED"
+    ],
+    "nota": ""
+   },
+   "meta": {
+    "anuncia": true,
+    "ids": [
+     "131840030178250"
+    ],
+    "activos": 13,
+    "nombres": [
+     "Booking.com"
+    ],
+    "nota": ""
+   },
+   "motivo": "",
+   "marca_nombre": ""
+  },
+  {
+   "marca": "notion.so",
+   "dominio": "notion.so",
+   "nombre": "Notion",
+   "pais": "ALL",
+   "alias": [],
+   "google": {
+    "anuncia": false,
+    "ids": [],
+    "activos": 0,
+    "nombres": [],
+    "nota": ""
+   },
+   "meta": {
+    "anuncia": true,
+    "ids": [
+     "825120160874613"
+    ],
+    "activos": 13,
+    "nombres": [
+     "Notion"
+    ],
+    "nota": ""
+   },
+   "motivo": "Notion is a workspace where company knowledge and context—including docs, projects, meetings, and tools—come together for teams and AI agents. It helps teams find shared information, work with agents, and get more done faster.",
+   "marca_nombre": ""
+  },
+  {
+   "marca": "temu.com",
+   "dominio": "temu.com",
+   "nombre": "Temu",
+   "pais": "ALL",
+   "alias": [],
+   "google": {
+    "anuncia": true,
+    "ids": [
+     "AR07816964328396947457",
+     "AR00931916197090295809"
+    ],
+    "activos": 30,
+    "nombres": [
+     "ELEMENTARY INNOVATION PTE. LTD.",
+     "Whaleco Inc."
+    ],
+    "nota": ""
+   },
+   "meta": {
+    "anuncia": true,
+    "ids": [
+     "101886952638461",
+     "121464947710952",
+     "595563866970512",
+     "104501432668636",
+     "111371135257936"
+    ],
+    "activos": 13,
+    "nombres": [
+     "Temu",
+     "Temu Philippines",
+     "Temu Argentina",
+     "Temu Europe",
+     "Temu Italia"
+    ],
+    "nota": ""
+   },
+   "motivo": "Temu is a one-stop online destination for fashion products, cosmetics, home goods, jewelry and many other products. It offers shoppers deals, delivery guarantees, free returns and price adjustments.",
+   "marca_nombre": ""
+  },
+  {
+   "marca": "pg.com",
+   "dominio": "pg.com",
+   "nombre": "Procter & Gamble",
+   "pais": "ALL",
+   "alias": [],
+   "google": {
+    "anuncia": true,
+    "ids": [
+     "AR07716239734623698945",
+     "AR11218444148971405313",
+     "AR18037196814364442625",
+     "AR00586711104072187905"
+    ],
+    "activos": 30,
+    "nombres": [
+     "Mediacom Miami",
+     "Procter & Gamble GmbH",
+     "PROCTER & GAMBLE INC.",
+     "Procter & Gamble"
+    ],
+    "nota": ""
+   },
+   "meta": {
+    "anuncia": false,
+    "ids": [],
+    "activos": 0,
+    "nombres": [],
+    "nota": "PGA Tour y PGYTECH no son P&G"
+   },
+   "motivo": "",
+   "marca_nombre": ""
+  },
+  {
+   "marca": "unilever.com",
+   "dominio": "unilever.com",
+   "nombre": "Unilever",
+   "pais": "ALL",
+   "alias": [],
+   "google": {
+    "anuncia": true,
+    "ids": [
+     "AR06145661565610754049",
+     "AR13707710677227929601",
+     "AR03574979748960403457"
+    ],
+    "activos": 30,
+    "nombres": [
+     "Unilever",
+     "Unilever PLC",
+     "Grapevine Frankfurt GmbH"
+    ],
+    "nota": ""
+   },
+   "meta": {
+    "anuncia": true,
+    "ids": [
+     "24496278123",
+     "1451565415068873",
+     "1421493814761983"
+    ],
+    "activos": 13,
+    "nombres": [
+     "Unilever",
+     "Unilever",
+     "Unilever Food Solutions España"
+    ],
+    "nota": ""
+   },
+   "motivo": "",
+   "marca_nombre": ""
+  },
+  {
+   "marca": "suckless.org",
+   "dominio": "suckless.org",
+   "nombre": "suckless.org",
+   "pais": "ALL",
+   "alias": [],
+   "google": {
+    "anuncia": false,
+    "ids": [],
+    "activos": 0,
+    "nombres": [],
+    "nota": ""
+   },
+   "meta": {
+    "anuncia": false,
+    "ids": [],
+    "activos": 0,
+    "nombres": [],
+    "nota": ""
+   },
+   "motivo": "",
+   "marca_nombre": ""
+  },
+  {
+   "marca": "bancogalicia.com",
+   "dominio": "bbva.com.ar",
+   "nombre": "BBVA Argentina",
+   "pais": "AR",
+   "alias": [],
+   "google": {
+    "anuncia": true,
+    "ids": [
+     "AR13271395893203959809",
+     "AR06609485486316584961"
+    ],
+    "activos": 30,
+    "nombres": [
+     "Banco BBVA Argentina S.A.",
+     "BBVA SEGUROS ARGENTINA S.A."
+    ],
+    "nota": ""
+   },
+   "meta": {
+    "anuncia": true,
+    "ids": [
+     "226155970768275",
+     "179196972095957"
+    ],
+    "activos": 13,
+    "nombres": [
+     "BBVA",
+     "BBVA World"
+    ],
+    "nota": ""
+   },
+   "motivo": "Ofrece servicios de banca minorista para personas en Argentina, como cuentas, tarjetas, préstamos, inversiones y otros servicios financieros.",
+   "marca_nombre": "Personas | Banco Galicia"
+  },
+  {
+   "marca": "bancogalicia.com",
+   "dominio": "bna.com.ar",
+   "nombre": "Banco de la Nación Argentina",
+   "pais": "AR",
+   "alias": [],
+   "google": {
+    "anuncia": true,
+    "ids": [
+     "AR13993049707165777921"
+    ],
+    "activos": 30,
+    "nombres": [
+     "BANCO DE LA NACION ARGENTINA"
+    ],
+    "nota": ""
+   },
+   "meta": {
+    "anuncia": true,
+    "ids": [
+     "961143233909724"
+    ],
+    "activos": 13,
+    "nombres": [
+     "Banco Nación"
+    ],
+    "nota": ""
+   },
+   "motivo": "Es un banco nacional que ofrece cuentas, tarjetas, préstamos, inversiones y promociones para personas en todo el país.",
+   "marca_nombre": "Personas | Banco Galicia"
+  },
+  {
+   "marca": "bancogalicia.com",
+   "dominio": "santander.com.ar",
+   "nombre": "Santander Argentina",
+   "pais": "AR",
+   "alias": [],
+   "google": {
+    "anuncia": true,
+    "ids": [
+     "AR02021647978174873601"
+    ],
+    "activos": 30,
+    "nombres": [
+     "Banco Santander Argentina S.A."
+    ],
+    "nota": ""
+   },
+   "meta": {
+    "anuncia": true,
+    "ids": [
+     "150573768313946"
+    ],
+    "activos": 13,
+    "nombres": [
+     "Santander Argentina"
+    ],
+    "nota": ""
+   },
+   "motivo": "Compite en banca minorista ofreciendo cuentas, tarjetas, préstamos, inversiones, seguros y servicios digitales para personas.",
+   "marca_nombre": "Personas | Banco Galicia"
+  },
+  {
+   "marca": "bancogalicia.com",
+   "dominio": "macro.com.ar",
+   "nombre": "Banco Macro",
+   "pais": "AR",
+   "alias": [],
+   "google": {
+    "anuncia": true,
+    "ids": [
+     "AR06079551229967466497"
+    ],
+    "activos": 30,
+    "nombres": [
+     "Banco Macro"
+    ],
+    "nota": ""
+   },
+   "meta": {
+    "anuncia": true,
+    "ids": [
+     "730429596811574",
+     "545420368820084"
+    ],
+    "activos": 13,
+    "nombres": [
+     "Macro Selecta",
+     "Banco Macro"
+    ],
+    "nota": ""
+   },
+   "motivo": "Ofrece productos y servicios bancarios para personas en Argentina, incluyendo cuentas, tarjetas, préstamos, inversiones y banca digital.",
+   "marca_nombre": "Personas | Banco Galicia"
+  },
+  {
+   "marca": "bancogalicia.com",
+   "dominio": "bancoprovincia.com.ar",
+   "nombre": "Banco Provincia",
+   "pais": "AR",
+   "alias": [],
+   "google": {
+    "anuncia": true,
+    "ids": [
+     "AR06223872928660848641"
+    ],
+    "activos": 30,
+    "nombres": [
+     "BAPRO MEDIOS DE PAGO S A"
+    ],
+    "nota": ""
+   },
+   "meta": {
+    "anuncia": true,
+    "ids": [
+     "588210521248187"
+    ],
+    "activos": 13,
+    "nombres": [
+     "Banco Provincia"
+    ],
+    "nota": ""
+   },
+   "motivo": "Compite por clientes minoristas en Argentina con cuentas, tarjetas, préstamos, inversiones, seguros y promociones.",
+   "marca_nombre": "Personas | Banco Galicia"
+  },
+  {
+   "marca": "bancogalicia.com",
+   "dominio": "icbc.com.ar",
+   "nombre": "ICBC Argentina",
+   "pais": "AR",
+   "alias": [],
+   "google": {
+    "anuncia": true,
+    "ids": [
+     "AR14205947181579370497"
+    ],
+    "activos": 30,
+    "nombres": [
+     "INDUSTRIAL AND COMMERCIAL BANK OF CHINA (ARGENTINA) S.A.U"
+    ],
+    "nota": ""
+   },
+   "meta": {
+    "anuncia": true,
+    "ids": [
+     "108833445841505"
+    ],
+    "activos": 13,
+    "nombres": [
+     "ICBC Argentina"
+    ],
+    "nota": ""
+   },
+   "motivo": "Ofrece servicios de banca minorista para personas, como cuentas, tarjetas, préstamos, inversiones y canales digitales.",
+   "marca_nombre": "Personas | Banco Galicia"
+  },
+  {
+   "marca": "bancogalicia.com",
+   "dominio": "bancociudad.com.ar",
+   "nombre": "Banco Ciudad",
+   "pais": "AR",
+   "alias": [],
+   "google": {
+    "anuncia": true,
+    "ids": [
+     "AR16410317284867833857"
+    ],
+    "activos": 30,
+    "nombres": [
+     "Banco de la Ciudad de Buenos Aires"
+    ],
+    "nota": ""
+   },
+   "meta": {
+    "anuncia": true,
+    "ids": [
+     "123488887691126"
+    ],
+    "activos": 13,
+    "nombres": [
+     "Banco Ciudad"
+    ],
+    "nota": ""
+   },
+   "motivo": "Ofrece cuentas, tarjetas, préstamos y otros servicios de banca minorista para clientes particulares en Argentina.",
+   "marca_nombre": "Personas | Banco Galicia"
+  },
+  {
+   "marca": "personal.com.ar",
+   "dominio": "claro.com.ar",
+   "nombre": "Claro Argentina",
+   "pais": "AR",
+   "alias": [],
+   "google": {
+    "anuncia": true,
+    "ids": [
+     "AR17109519749995298817",
+     "AR12486095414149251073",
+     "AR01597035416664408065"
+    ],
+    "activos": 30,
+    "nombres": [
+     "AMX ARGENTINA",
+     "AMX ARGENTINA SOCIEDAD ANONIMA ",
+     "Havas Media Argentina S.A."
+    ],
+    "nota": ""
+   },
+   "meta": {
+    "anuncia": true,
+    "ids": [
+     "253622671333956"
+    ],
+    "activos": 13,
+    "nombres": [
+     "Claro Argentina"
+    ],
+    "nota": ""
+   },
+   "motivo": "Compite en Argentina con telefonía móvil, internet para el hogar y servicios de televisión y entretenimiento.",
+   "marca_nombre": "Personal"
+  },
+  {
+   "marca": "personal.com.ar",
+   "dominio": "movistar.com.ar",
+   "nombre": "Movistar Argentina",
+   "pais": "AR",
+   "alias": [],
+   "google": {
+    "anuncia": true,
+    "ids": [
+     "AR15998412449254473729"
+    ],
+    "activos": 30,
+    "nombres": [
+     "TELEFONICA MOVILES ARGENTINA SOCIEDAD ANONIMA"
+    ],
+    "nota": ""
+   },
+   "meta": {
+    "anuncia": true,
+    "ids": [
+     "233815212529"
+    ],
+    "activos": 13,
+    "nombres": [
+     "Movistar Argentina"
+    ],
+    "nota": ""
+   },
+   "motivo": "Ofrece telefonía móvil, internet para el hogar y servicios digitales a los mismos clientes nacionales.",
+   "marca_nombre": "Personal"
+  },
+  {
+   "marca": "personal.com.ar",
+   "dominio": "telecentro.com.ar",
+   "nombre": "Telecentro",
+   "pais": "AR",
+   "alias": [],
+   "google": {
+    "anuncia": true,
+    "ids": [
+     "AR13891720974702739457"
+    ],
+    "activos": 30,
+    "nombres": [
+     "TELECENTRO S A"
+    ],
+    "nota": ""
+   },
+   "meta": {
+    "anuncia": true,
+    "ids": [
+     "239470792802382"
+    ],
+    "activos": 13,
+    "nombres": [
+     "Telecentro"
+    ],
+    "nota": ""
+   },
+   "motivo": "Compite con internet para el hogar, televisión por suscripción y telefonía en Argentina.",
+   "marca_nombre": "Personal"
+  },
+  {
+   "marca": "personal.com.ar",
+   "dominio": "directvla.com",
+   "nombre": "DIRECTV Argentina",
+   "pais": "AR",
+   "alias": [],
+   "google": {
+    "anuncia": true,
+    "ids": [
+     "AR10849338078347132929"
+    ],
+    "activos": 30,
+    "nombres": [
+     "DIRECTV ARGENTINA SOCIEDAD ANONIMA"
+    ],
+    "nota": "BGLOBAL y los otros son revendedores"
+   },
+   "meta": {
+    "anuncia": false,
+    "ids": [],
+    "activos": 0,
+    "nombres": [],
+    "nota": ""
+   },
+   "motivo": "Compite en televisión paga, entretenimiento y servicios de conectividad para hogares argentinos.",
+   "marca_nombre": "Personal"
+  },
+  {
+   "marca": "personal.com.ar",
+   "dominio": "tuenti.com.ar",
+   "nombre": "Tuenti Argentina",
+   "pais": "AR",
+   "alias": [],
+   "google": {
+    "anuncia": true,
+    "ids": [
+     "AR11987618434578907137"
+    ],
+    "activos": 30,
+    "nombres": [
+     "TELEFONICA MOVILES ARGENTINA SOCIEDAD ANONIMA"
+    ],
+    "nota": ""
+   },
+   "meta": {
+    "anuncia": true,
+    "ids": [
+     "504460039641759"
+    ],
+    "activos": 13,
+    "nombres": [
+     "Tuenti Argentina"
+    ],
+    "nota": ""
+   },
+   "motivo": "Compite en el mercado argentino de telefonía móvil y planes de conectividad.",
+   "marca_nombre": "Personal"
+  },
+  {
+   "marca": "personal.com.ar",
+   "dominio": "sion.com",
+   "nombre": "Sion",
+   "pais": "AR",
+   "alias": [],
+   "google": {
+    "anuncia": false,
+    "ids": [],
+    "activos": 0,
+    "nombres": [],
+    "nota": ""
+   },
+   "meta": {
+    "anuncia": false,
+    "ids": [],
+    "activos": 0,
+    "nombres": [],
+    "nota": ""
+   },
+   "motivo": "Ofrece internet para hogares argentinos y compite en conectividad fija residencial.",
+   "marca_nombre": "Personal"
+  },
+  {
+   "marca": "personal.com.ar",
+   "dominio": "iptel.com.ar",
+   "nombre": "Iptel Argentina",
+   "pais": "AR",
+   "alias": [],
+   "google": {
+    "anuncia": true,
+    "ids": [
+     "AR11583808349598121985"
+    ],
+    "activos": 20,
+    "nombres": [
+     "IP-TEL SA"
+    ],
+    "nota": ""
+   },
+   "meta": {
+    "anuncia": true,
+    "ids": [
+     "330283129541"
+    ],
+    "activos": 10,
+    "nombres": [
+     "Iptel Argentina"
+    ],
+    "nota": ""
+   },
+   "motivo": "Compite con servicios de internet, telefonía IP y televisión para clientes del mercado argentino.",
+   "marca_nombre": "Personal"
+  },
+  {
+   "marca": "personal.com.ar",
+   "dominio": "tele.com.ar",
+   "nombre": "Tele",
+   "pais": "AR",
+   "alias": [],
+   "google": {
+    "anuncia": false,
+    "ids": [],
+    "activos": 0,
+    "nombres": [],
+    "nota": ""
+   },
+   "meta": {
+    "anuncia": false,
+    "ids": [],
+    "activos": 0,
+    "nombres": [],
+    "nota": ""
+   },
+   "motivo": "Compite en internet por fibra óptica y televisión para hogares de algunas zonas de Argentina.",
+   "marca_nombre": "Personal"
+  },
+  {
+   "marca": "despegar.com.ar",
+   "dominio": "almundo.com.ar",
+   "nombre": "Almundo",
+   "pais": "AR",
+   "alias": [],
+   "google": {
+    "anuncia": true,
+    "ids": [
+     "AR17144035619014443009"
+    ],
+    "activos": 30,
+    "nombres": [
+     "ALMUNDO.COM SRL"
+    ],
+    "nota": ""
+   },
+   "meta": {
+    "anuncia": true,
+    "ids": [
+     "89810780916",
+     "842204532305211"
+    ],
+    "activos": 13,
+    "nombres": [
+     "Almundo",
+     "Almundo Bolívar"
+    ],
+    "nota": ""
+   },
+   "motivo": "Agencia de viajes online en Argentina que ofrece vuelos, hoteles, paquetes, alquiler de autos, actividades y seguros de viaje.",
+   "marca_nombre": "Despegar"
+  },
+  {
+   "marca": "despegar.com.ar",
+   "dominio": "travelservices.com.ar",
+   "nombre": "Travel Services",
+   "pais": "AR",
+   "alias": [],
+   "google": {
+    "anuncia": true,
+    "ids": [
+     "AR17868327221500837889"
+    ],
+    "activos": 26,
+    "nombres": [
+     "TTS VIAJES SA"
+    ],
+    "nota": ""
+   },
+   "meta": {
+    "anuncia": true,
+    "ids": [
+     "209520145742703"
+    ],
+    "activos": 13,
+    "nombres": [
+     "Travel Services Argentina"
+    ],
+    "nota": ""
+   },
+   "motivo": "Agencia de viajes argentina que vende vuelos, hoteles, paquetes turísticos, alquiler de autos y cruceros.",
+   "marca_nombre": "Despegar"
+  },
+  {
+   "marca": "despegar.com.ar",
+   "dominio": "deturista.com",
+   "nombre": "deTurista.com",
+   "pais": "AR",
+   "alias": [],
+   "google": {
+    "anuncia": true,
+    "ids": [
+     "AR12119800794757201921"
+    ],
+    "activos": 30,
+    "nombres": [
+     "ATERRIZANDO S.A."
+    ],
+    "nota": ""
+   },
+   "meta": {
+    "anuncia": true,
+    "ids": [
+     "102729089890201"
+    ],
+    "activos": 13,
+    "nombres": [
+     "Deturista.com"
+    ],
+    "nota": ""
+   },
+   "motivo": "Agencia de viajes online que ofrece vuelos, hoteles, paquetes turísticos, alquiler de autos y cruceros.",
+   "marca_nombre": "Despegar"
+  },
+  {
+   "marca": "despegar.com.ar",
+   "dominio": "viajobien.com",
+   "nombre": "Viajobien",
+   "pais": "AR",
+   "alias": [],
+   "google": {
+    "anuncia": true,
+    "ids": [
+     "AR15164952209851940865"
+    ],
+    "activos": 23,
+    "nombres": [
+     "Editando Sociedad de Responsabilidad Limitada"
+    ],
+    "nota": ""
+   },
+   "meta": {
+    "anuncia": true,
+    "ids": [
+     "53542142028"
+    ],
+    "activos": 13,
+    "nombres": [
+     "Viajobien.com"
+    ],
+    "nota": ""
+   },
+   "motivo": "Agencia de viajes argentina que comercializa paquetes, hoteles y vuelos con asesoramiento y financiación.",
+   "marca_nombre": "Despegar"
+  },
+  {
+   "marca": "despegar.com.ar",
+   "dominio": "multitravel.com.ar",
+   "nombre": "Multitravel",
+   "pais": "AR",
+   "alias": [],
+   "google": {
+    "anuncia": true,
+    "ids": [
+     "AR01036972986936066049"
+    ],
+    "activos": 30,
+    "nombres": [
+     "Multitravel SA"
+    ],
+    "nota": ""
+   },
+   "meta": {
+    "anuncia": true,
+    "ids": [
+     "100432599384474",
+     "1271847592682846",
+     "1334044386440361",
+     "1298602536667099",
+     "1328352350358989"
+    ],
+    "activos": 13,
+    "nombres": [
+     "Multitravel.com",
+     "Multitravel.com - Córdoba",
+     "Multitravel.com - Salta",
+     "Multitravel.com - Neuquen",
+     "Multitravel.com - Mendoza"
+    ],
+    "nota": ""
+   },
+   "motivo": "Agencia de viajes argentina que ofrece vuelos, hoteles y paquetes turísticos con opciones de financiación.",
+   "marca_nombre": "Despegar"
+  },
+  {
+   "marca": "despegar.com.ar",
+   "dominio": "pezzati.com",
+   "nombre": "Pezzati Viajes",
+   "pais": "AR",
+   "alias": [],
+   "google": {
+    "anuncia": true,
+    "ids": [
+     "AR00392924533318746113"
+    ],
+    "activos": 11,
+    "nombres": [
+     "ITS International Travel Services S.A"
+    ],
+    "nota": ""
+   },
+   "meta": {
+    "anuncia": true,
+    "ids": [
+     "248876565143163"
+    ],
+    "activos": 13,
+    "nombres": [
+     "Pezzati Viajes"
+    ],
+    "nota": ""
+   },
+   "motivo": "Agencia de viajes argentina que vende vuelos, paquetes y otros servicios turísticos a viajeros del país.",
+   "marca_nombre": "Despegar"
+  },
+  {
+   "marca": "despegar.com.ar",
+   "dominio": "siviajo.com",
+   "nombre": "Sí, Viajo",
+   "pais": "AR",
+   "alias": [],
+   "google": {
+    "anuncia": true,
+    "ids": [
+     "AR17499305366595305473"
+    ],
+    "activos": 2,
+    "nombres": [
+     "Nuevos Emprendimientos Internacionales SRL"
+    ],
+    "nota": ""
+   },
+   "meta": {
+    "anuncia": true,
+    "ids": [
+     "109635655841433"
+    ],
+    "activos": 13,
+    "nombres": [
+     "Sí Viajo"
+    ],
+    "nota": ""
+   },
+   "motivo": "Agencia de viajes argentina que ofrece paquetes con vuelo, hotel y servicios de concierge para viajeros.",
+   "marca_nombre": "Despegar"
+  },
+  {
+   "marca": "despegar.com.ar",
+   "dominio": "costaazulviajes.com.ar",
+   "nombre": "Costa Azul Viajes",
+   "pais": "AR",
+   "alias": [],
+   "google": {
+    "anuncia": false,
+    "ids": [],
+    "activos": 0,
+    "nombres": [],
+    "nota": ""
+   },
+   "meta": {
+    "anuncia": false,
+    "ids": [],
+    "activos": 0,
+    "nombres": [],
+    "nota": ""
+   },
+   "motivo": "Agencia argentina especializada en paquetes turísticos y promociones de viaje a medida.",
+   "marca_nombre": "Despegar"
+  },
+  {
+   "marca": "tiendanube.com",
+   "dominio": "shopify.com",
+   "nombre": "Shopify",
+   "pais": "AR",
+   "alias": [],
+   "google": {
+    "anuncia": true,
+    "ids": [
+     "AR01625195283841286145"
+    ],
+    "activos": 30,
+    "nombres": [
+     "Shopify Inc."
+    ],
+    "nota": ""
+   },
+   "meta": {
+    "anuncia": true,
+    "ids": [
+     "20409006880"
+    ],
+    "activos": 13,
+    "nombres": [
+     "Shopify"
+    ],
+    "nota": ""
+   },
+   "motivo": "Plataforma global de e-commerce que permite a marcas e negócios criar, personalizar e gerir lojas online com vendas multicanal.",
+   "marca_nombre": "Tiendanube"
+  },
+  {
+   "marca": "tiendanube.com",
+   "dominio": "woocommerce.com",
+   "nombre": "WooCommerce",
+   "pais": "AR",
+   "alias": [],
+   "google": {
+    "anuncia": false,
+    "ids": [],
+    "activos": 0,
+    "nombres": [],
+    "nota": "Asad Ali vende plugins: tercero"
+   },
+   "meta": {
+    "anuncia": false,
+    "ids": [],
+    "activos": 0,
+    "nombres": [],
+    "nota": ""
+   },
+   "motivo": "Plataforma de e-commerce amplamente utilizada para criar e gerir lojas online, com elevada personalização e extensibilidade.",
+   "marca_nombre": "Tiendanube"
+  },
+  {
+   "marca": "tiendanube.com",
+   "dominio": "wix.com",
+   "nombre": "Wix",
+   "pais": "AR",
+   "alias": [],
+   "google": {
+    "anuncia": true,
+    "ids": [
+     "AR05773566893533167617"
+    ],
+    "activos": 30,
+    "nombres": [
+     "WIX.COM LTD."
+    ],
+    "nota": ""
+   },
+   "meta": {
+    "anuncia": false,
+    "ids": [],
+    "activos": 0,
+    "nombres": [],
+    "nota": ""
+   },
+   "motivo": "Plataforma global que permite criar, personalizar e gerir lojas online, com ferramentas de vendas multicanal e integrações.",
+   "marca_nombre": "Tiendanube"
+  },
+  {
+   "marca": "tiendanube.com",
+   "dominio": "prestashop.com",
+   "nombre": "PrestaShop",
+   "pais": "AR",
+   "alias": [],
+   "google": {
+    "anuncia": false,
+    "ids": [],
+    "activos": 0,
+    "nombres": [],
+    "nota": ""
+   },
+   "meta": {
+    "anuncia": false,
+    "ids": [],
+    "activos": 0,
+    "nombres": [],
+    "nota": ""
+   },
+   "motivo": "Plataforma de e-commerce de código aberto que permite às empresas criar e gerir lojas online com amplo controlo técnico.",
+   "marca_nombre": "Tiendanube"
+  },
+  {
+   "marca": "tiendanube.com",
+   "dominio": "magazord.com.br",
+   "nombre": "Magazord",
+   "pais": "AR",
+   "alias": [],
+   "google": {
+    "anuncia": false,
+    "ids": [],
+    "activos": 0,
+    "nombres": [],
+    "nota": ""
+   },
+   "meta": {
+    "anuncia": false,
+    "ids": [],
+    "activos": 0,
+    "nombres": [],
+    "nota": ""
+   },
+   "motivo": "Plataforma brasileira de e-commerce que oferece criação e gestão de lojas online, integrações, pagamentos e operações multicanal.",
+   "marca_nombre": "Tiendanube"
+  },
+  {
+   "marca": "tiendanube.com",
+   "dominio": "olist.com",
+   "nombre": "Olist",
+   "pais": "AR",
+   "alias": [],
+   "google": {
+    "anuncia": true,
+    "ids": [
+     "AR12170585329878695937"
+    ],
+    "activos": 2,
+    "nombres": [
+     "TINY SOFTWARE LTDA"
+    ],
+    "nota": "Tiny es de Olist"
+   },
+   "meta": {
+    "anuncia": false,
+    "ids": [],
+    "activos": 0,
+    "nombres": [],
+    "nota": ""
+   },
+   "motivo": "Plataforma de e-commerce que reúne ferramentas de gestão, personalização e inteligência de vendas para operações digitais.",
+   "marca_nombre": "Tiendanube"
+  },
+  {
+   "marca": "tiendanube.com",
+   "dominio": "oruc.com.br",
+   "nombre": "Oruc",
+   "pais": "AR",
+   "alias": [],
+   "google": {
+    "anuncia": false,
+    "ids": [],
+    "activos": 0,
+    "nombres": [],
+    "nota": ""
+   },
+   "meta": {
+    "anuncia": false,
+    "ids": [],
+    "activos": 0,
+    "nombres": [],
+    "nota": ""
+   },
+   "motivo": "Plataforma de e-commerce que permite criar rapidamente uma loja virtual e vender produtos em vários canais.",
+   "marca_nombre": "Tiendanube"
+  },
+  {
+   "marca": "brubank.com",
+   "dominio": "reba.com.ar",
+   "nombre": "Reba",
+   "pais": "AR",
+   "alias": [],
+   "google": {
+    "anuncia": true,
+    "ids": [
+     "AR11994179168922238977"
+    ],
+    "activos": 4,
+    "nombres": [
+     "Reba compañia financiera SA"
+    ],
+    "nota": ""
+   },
+   "meta": {
+    "anuncia": false,
+    "ids": [],
+    "activos": 0,
+    "nombres": [],
+    "nota": ""
+   },
+   "motivo": "Banco digital argentino que ofrece cuentas, tarjetas, préstamos, inversiones y operaciones financieras desde una app.",
+   "marca_nombre": "Brubank"
+  },
+  {
+   "marca": "brubank.com",
+   "dominio": "bancodelsol.com",
+   "nombre": "Banco del Sol",
+   "pais": "AR",
+   "alias": [],
+   "google": {
+    "anuncia": true,
+    "ids": [
+     "AR08692678043740667905"
+    ],
+    "activos": 16,
+    "nombres": [
+     "BANCO DEL SOL S.A"
+    ],
+    "nota": ""
+   },
+   "meta": {
+    "anuncia": false,
+    "ids": [],
+    "activos": 0,
+    "nombres": [],
+    "nota": ""
+   },
+   "motivo": "Banco digital argentino que ofrece cuentas, tarjetas, préstamos, inversiones y servicios financieros desde canales digitales.",
+   "marca_nombre": "Brubank"
+  },
+  {
+   "marca": "brubank.com",
+   "dominio": "buepp.com.ar",
+   "nombre": "Buepp",
+   "pais": "AR",
+   "alias": [],
+   "google": {
+    "anuncia": true,
+    "ids": [
+     "AR16410317284867833857"
+    ],
+    "activos": 30,
+    "nombres": [
+     "Banco de la Ciudad de Buenos Aires"
+    ],
+    "nota": ""
+   },
+   "meta": {
+    "anuncia": true,
+    "ids": [
+     "124398930753079"
+    ],
+    "activos": 13,
+    "nombres": [
+     "Buepp.ok"
+    ],
+    "nota": ""
+   },
+   "motivo": "Billetera digital argentina que ofrece caja de ahorro, pagos QR, transferencias, pago de servicios y recargas.",
+   "marca_nombre": "Brubank"
+  },
+  {
+   "marca": "brubank.com",
+   "dominio": "galicia.ar",
+   "nombre": "Banco Galicia",
+   "pais": "AR",
+   "alias": [],
+   "google": {
+    "anuncia": true,
+    "ids": [
+     "AR18187483904804388865",
+     "AR11725135820431032321"
+    ],
+    "activos": 30,
+    "nombres": [
+     "Banco de Galicia y Buenos Aires S.A.U.",
+     "Banco de Galicia y Buenos Aires SAU"
+    ],
+    "nota": ""
+   },
+   "meta": {
+    "anuncia": true,
+    "ids": [
+     "200742993286221",
+     "374287319095358"
+    ],
+    "activos": 13,
+    "nombres": [
+     "Banco Galicia",
+     "Galicia Eminent"
+    ],
+    "nota": ""
+   },
+   "motivo": "Banco argentino que compite con cuentas, tarjetas, préstamos, inversiones y banca móvil para personas.",
+   "marca_nombre": "Brubank"
+  },
+  {
+   "marca": "cafemartinez.com",
+   "dominio": "thecoffeestore.com",
+   "nombre": "The Coffee Store",
+   "pais": "AR",
+   "alias": [],
+   "google": {
+    "anuncia": false,
+    "ids": [],
+    "activos": 0,
+    "nombres": [],
+    "nota": ""
+   },
+   "meta": {
+    "anuncia": true,
+    "ids": [
+     "480021268695798"
+    ],
+    "activos": 13,
+    "nombres": [
+     "The Coffee Store"
+    ],
+    "nota": ""
+   },
+   "motivo": "Vende café de especialidad y productos para preparar café online en Argentina, compitiendo directamente por consumidores de café en el hogar.",
+   "marca_nombre": "Café Martínez"
+  },
+  {
+   "marca": "cafemartinez.com",
+   "dominio": "juanvaldez.com",
+   "nombre": "Juan Valdez Café Argentina",
+   "pais": "AR",
+   "alias": [],
+   "google": {
+    "anuncia": true,
+    "ids": [
+     "AR15299945995492655105"
+    ],
+    "activos": 30,
+    "nombres": [
+     "Grupo Reacsa SA"
+    ],
+    "nota": ""
+   },
+   "meta": {
+    "anuncia": true,
+    "ids": [
+     "105008422079700"
+    ],
+    "activos": 13,
+    "nombres": [
+     "Juan Valdez Café"
+    ],
+    "nota": ""
+   },
+   "motivo": "Ofrece café colombiano en grano, molido y cápsulas con venta online y envíos a todo el país.",
+   "marca_nombre": "Café Martínez"
+  },
+  {
+   "marca": "cafemartinez.com",
+   "dominio": "cabrales.com",
+   "nombre": "Tienda Familia Cabrales",
+   "pais": "AR",
+   "alias": [],
+   "google": {
+    "anuncia": true,
+    "ids": [
+     "AR17820627495100088321"
+    ],
+    "activos": 6,
+    "nombres": [
+     "Cabrales S.A"
+    ],
+    "nota": ""
+   },
+   "meta": {
+    "anuncia": true,
+    "ids": [
+     "755112987695666"
+    ],
+    "activos": 6,
+    "nombres": [
+     "Familia Cabrales Locales"
+    ],
+    "nota": ""
+   },
+   "motivo": "Vende online café en distintas presentaciones para consumo en el hogar y compite como marca argentina de café.",
+   "marca_nombre": "Café Martínez"
+  },
+  {
+   "marca": "cafemartinez.com",
+   "dominio": "bonafide.com.ar",
+   "nombre": "Bonafide",
+   "pais": "AR",
+   "alias": [],
+   "google": {
+    "anuncia": true,
+    "ids": [
+     "AR04434302889850044417"
+    ],
+    "activos": 13,
+    "nombres": [
+     "Carat Argentina S.A."
+    ],
+    "nota": "Carat es la agencia de Bonafide"
+   },
+   "meta": {
+    "anuncia": true,
+    "ids": [
+     "137627266348891"
+    ],
+    "activos": 13,
+    "nombres": [
+     "Bonafide"
+    ],
+    "nota": ""
+   },
+   "motivo": "Comercializa café de su propia marca en grano y otros formatos para consumidores argentinos.",
+   "marca_nombre": "Café Martínez"
+  },
+  {
+   "marca": "cafemartinez.com",
+   "dominio": "lafazenda.com.ar",
+   "nombre": "La Fazenda",
+   "pais": "AR",
+   "alias": [],
+   "google": {
+    "anuncia": true,
+    "ids": [
+     "AR02544148994754347009"
+    ],
+    "activos": 3,
+    "nombres": [
+     "COFFEA SRL"
+    ],
+    "nota": ""
+   },
+   "meta": {
+    "anuncia": true,
+    "ids": [
+     "106136406081740"
+    ],
+    "activos": 10,
+    "nombres": [
+     "LA FAZENDA"
+    ],
+    "nota": ""
+   },
+   "motivo": "Ofrece café en grano, cápsulas y equipamiento con envíos a toda Argentina mediante su tienda online.",
+   "marca_nombre": "Café Martínez"
+  },
+  {
+   "marca": "cafemartinez.com",
+   "dominio": "cafedelirante.com.ar",
+   "nombre": "Café Delirante",
+   "pais": "AR",
+   "alias": [],
+   "google": {
+    "anuncia": false,
+    "ids": [],
+    "activos": 0,
+    "nombres": [],
+    "nota": ""
+   },
+   "meta": {
+    "anuncia": false,
+    "ids": [],
+    "activos": 0,
+    "nombres": [],
+    "nota": ""
+   },
+   "motivo": "Vende café de especialidad tostado, en grano o molido, con compra online y envíos a todo el país.",
+   "marca_nombre": "Café Martínez"
+  },
+  {
+   "marca": "cafemartinez.com",
+   "dominio": "puertocafe.com.ar",
+   "nombre": "Puerto Café",
+   "pais": "AR",
+   "alias": [],
+   "google": {
+    "anuncia": false,
+    "ids": [],
+    "activos": 0,
+    "nombres": [],
+    "nota": ""
+   },
+   "meta": {
+    "anuncia": false,
+    "ids": [],
+    "activos": 0,
+    "nombres": [],
+    "nota": ""
+   },
+   "motivo": "Vende online café de especialidad molido, en grano y en cápsulas con envíos dentro de Argentina.",
+   "marca_nombre": "Café Martínez"
+  },
+  {
+   "marca": "epicgames.com",
+   "dominio": "steampowered.com",
+   "nombre": "Steam",
+   "pais": "ALL",
+   "alias": [],
+   "google": {
+    "anuncia": false,
+    "ids": [],
+    "activos": 0,
+    "nombres": [],
+    "nota": "los anuncios hacia Steam son de editores de juegos: terceros"
+   },
+   "meta": {
+    "anuncia": false,
+    "ids": [],
+    "activos": 0,
+    "nombres": [],
+    "nota": "Squad y SteamOne no son Steam"
+   },
+   "motivo": "A major US PC game store offering downloadable games, discounts, and community features.",
+   "marca_nombre": "Epic Games Store"
+  },
+  {
+   "marca": "epicgames.com",
+   "dominio": "gog.com",
+   "nombre": "GOG.com",
+   "pais": "ALL",
+   "alias": [],
+   "google": {
+    "anuncia": true,
+    "ids": [
+     "AR10179244427650793473"
+    ],
+    "activos": 30,
+    "nombres": [
+     "GOG SPÓŁKA Z OGRANICZONĄ ODPOWIEDZIALNOŚCIĄ"
+    ],
+    "nota": ""
+   },
+   "meta": {
+    "anuncia": true,
+    "ids": [
+     "55892962656"
+    ],
+    "activos": 2,
+    "nombres": [
+     "GOG.com"
+    ],
+    "nota": ""
+   },
+   "motivo": "A PC game store offering new and classic downloadable games, primarily DRM-free.",
+   "marca_nombre": "Epic Games Store"
+  },
+  {
+   "marca": "epicgames.com",
+   "dominio": "microsoft.com",
+   "nombre": "Microsoft Store",
+   "pais": "ALL",
+   "alias": [
+    "Xbox"
+   ],
+   "google": {
+    "anuncia": true,
+    "ids": [
+     "AR15495076796520464385",
+     "AR17291256523711840257"
+    ],
+    "activos": 30,
+    "nombres": [
+     "Microsoft Corporation",
+     "Microsoft Limited"
+    ],
+    "nota": ""
+   },
+   "meta": {
+    "anuncia": true,
+    "ids": [
+     "20528438720"
+    ],
+    "activos": 13,
+    "nombres": [
+     "Microsoft"
+    ],
+    "nota": ""
+   },
+   "motivo": "A US digital storefront where customers can buy and download Windows PC and Xbox games.",
+   "marca_nombre": "Epic Games Store"
+  },
+  {
+   "marca": "epicgames.com",
+   "dominio": "humblebundle.com",
+   "nombre": "Humble Bundle",
+   "pais": "ALL",
+   "alias": [],
+   "google": {
+    "anuncia": true,
+    "ids": [
+     "AR02181197148408774657"
+    ],
+    "activos": 30,
+    "nombres": [
+     "Humble Bundle, Inc."
+    ],
+    "nota": ""
+   },
+   "meta": {
+    "anuncia": true,
+    "ids": [
+     "162315830478396"
+    ],
+    "activos": 13,
+    "nombres": [
+     "Humble Bundle"
+    ],
+    "nota": ""
+   },
+   "motivo": "A digital PC game store offering downloadable games, bundles, discounts, and subscriptions.",
+   "marca_nombre": "Epic Games Store"
+  },
+  {
+   "marca": "epicgames.com",
+   "dominio": "fanatical.com",
+   "nombre": "Fanatical",
+   "pais": "ALL",
+   "alias": [],
+   "google": {
+    "anuncia": true,
+    "ids": [
+     "AR15564844107837734913"
+    ],
+    "activos": 15,
+    "nombres": [
+     "Focus Multimedia Limited"
+    ],
+    "nota": ""
+   },
+   "meta": {
+    "anuncia": false,
+    "ids": [],
+    "activos": 0,
+    "nombres": [],
+    "nota": "ninguna página de Fanatical con anuncios"
+   },
+   "motivo": "A digital PC game store selling discounted games, Steam keys, and game bundles.",
+   "marca_nombre": "Epic Games Store"
+  },
+  {
+   "marca": "epicgames.com",
+   "dominio": "loaded.com",
+   "nombre": "Loaded",
+   "pais": "ALL",
+   "alias": [],
+   "google": {
+    "anuncia": true,
+    "ids": [
+     "AR06350574661461344257"
+    ],
+    "activos": 30,
+    "nombres": [
+     "This Game LLC"
+    ],
+    "nota": ""
+   },
+   "meta": {
+    "anuncia": true,
+    "ids": [
+     "148867658594834"
+    ],
+    "activos": 4,
+    "nombres": [
+     "Loaded"
+    ],
+    "nota": ""
+   },
+   "motivo": "A digital game store selling discounted PC games, memberships, and gaming top-ups.",
+   "marca_nombre": "Epic Games Store"
+  },
+  {
+   "marca": "epicgames.com",
+   "dominio": "instant-gaming.com",
+   "nombre": "Instant Gaming",
+   "pais": "ALL",
+   "alias": [],
+   "google": {
+    "anuncia": true,
+    "ids": [
+     "AR00423808406193700865"
+    ],
+    "activos": 30,
+    "nombres": [
+     "Instant Gaming Limited"
+    ],
+    "nota": ""
+   },
+   "meta": {
+    "anuncia": true,
+    "ids": [
+     "379545618917406",
+     "525879850759174",
+     "1540951019489414",
+     "107768088303390"
+    ],
+    "activos": 13,
+    "nombres": [
+     "Instant Gaming",
+     "Instant Gaming",
+     "Instant Gaming",
+     "Instant Gaming"
+    ],
+    "nota": ""
+   },
+   "motivo": "An online game store selling discounted PC games and digital game offers to US customers.",
+   "marca_nombre": "Epic Games Store"
+  },
+  {
+   "marca": "epicgames.com",
+   "dominio": "gamestop.com",
+   "nombre": "GameStop",
+   "pais": "ALL",
+   "alias": [],
+   "google": {
+    "anuncia": true,
+    "ids": [
+     "AR15470800679290798081"
+    ],
+    "activos": 30,
+    "nombres": [
+     "Gamestop Holdings Corp."
+    ],
+    "nota": ""
+   },
+   "meta": {
+    "anuncia": true,
+    "ids": [
+     "1198857349970934",
+     "601599476378113"
+    ],
+    "activos": 11,
+    "nombres": [
+     "GameStop Power Packs",
+     "Game Stop"
+    ],
+    "nota": ""
+   },
+   "motivo": "A US video game retailer selling PC games and other gaming products online.",
+   "marca_nombre": "Epic Games Store"
+  },
+  {
+   "marca": "nike.com",
+   "dominio": "adidas.com",
+   "nombre": "adidas",
+   "pais": "ALL",
+   "alias": [],
+   "google": {
+    "anuncia": true,
+    "ids": [
+     "AR14017378248766259201",
+     "AR02943497948744384513",
+     "AR12755377537052311553",
+     "AR00601222071988518913"
+    ],
+    "activos": 30,
+    "nombres": [
+     "Adidas America, Inc",
+     "adidas Emerging Markets FZE",
+     "adidas",
+     "adidas argentina S.A"
+    ],
+    "nota": ""
+   },
+   "meta": {
+    "anuncia": true,
+    "ids": [
+     "182162001806727",
+     "404969166353",
+     "2005593623024412"
+    ],
+    "activos": 13,
+    "nombres": [
+     "adidas",
+     "adidas",
+     "adidas"
+    ],
+    "nota": ""
+   },
+   "motivo": "Offers its own broad range of sportswear, athletic shoes, training apparel and sports products to US consumers.",
+   "marca_nombre": "Nike.com"
+  },
+  {
+   "marca": "nike.com",
+   "dominio": "puma.com",
+   "nombre": "Puma",
+   "pais": "ALL",
+   "alias": [],
+   "google": {
+    "anuncia": true,
+    "ids": [
+     "AR00526329344268697601",
+     "AR14143981515146526721",
+     "AR07594240089069191169",
+     "AR06333138666197614593",
+     "AR04297698276724965377",
+     "AR04483604115066191873"
+    ],
+    "activos": 30,
+    "nombres": [
+     "PUMA Europe GmbH",
+     "PUMA United Kingdom Ltd",
+     "PUMA SPORTS LTDA",
+     "Puma Australia Pty Ltd",
+     "PUMA MEXICO SPORT",
+     "PUMA SOUTH EAST ASIA PTE. LTD."
+    ],
+    "nota": ""
+   },
+   "meta": {
+    "anuncia": true,
+    "ids": [
+     "100992831278213",
+     "1463400223890245",
+     "56470448215",
+     "632919303514931",
+     "1493701657516130"
+    ],
+    "activos": 13,
+    "nombres": [
+     "PUMA",
+     "PUMA",
+     "PUMA",
+     "PUMA",
+     "PUMA"
+    ],
+    "nota": ""
+   },
+   "motivo": "Sells branded athletic footwear, sportswear and training products to the same US sports and lifestyle customers.",
+   "marca_nombre": "Nike.com"
+  },
+  {
+   "marca": "nike.com",
+   "dominio": "underarmour.com",
+   "nombre": "Under Armour",
+   "pais": "ALL",
+   "alias": [],
+   "google": {
+    "anuncia": true,
+    "ids": [
+     "AR16916677161513910273",
+     "AR17609292796076752897",
+     "AR01173566398786437121"
+    ],
+    "activos": 30,
+    "nombres": [
+     "Under Armour, Inc.",
+     "Under Armour Europe B.V.",
+     "UNDER ARMOUR, INC."
+    ],
+    "nota": ""
+   },
+   "meta": {
+    "anuncia": true,
+    "ids": [
+     "8741241286",
+     "111962982223627",
+     "226810974166269"
+    ],
+    "activos": 13,
+    "nombres": [
+     "Under Armour",
+     "Under Armour",
+     "Under Armour"
+    ],
+    "nota": ""
+   },
+   "motivo": "Competes with Nike through its own performance sportswear, footwear and training apparel in the US.",
+   "marca_nombre": "Nike.com"
+  },
+  {
+   "marca": "nike.com",
+   "dominio": "newbalance.com",
+   "nombre": "New Balance",
+   "pais": "ALL",
+   "alias": [],
+   "google": {
+    "anuncia": true,
+    "ids": [
+     "AR04323445746671026177",
+     "AR07975901190913261569",
+     "AR09722647622644137985",
+     "AR04351791774910382081"
+    ],
+    "activos": 30,
+    "nombres": [
+     "New Balance Athletic Shoe, Inc.",
+     "New Balance Canada",
+     "New Balance Athletic Shoes UK Ltd",
+     "NEW BALANCE AUSTRALIA PTY LTD"
+    ],
+    "nota": ""
+   },
+   "meta": {
+    "anuncia": true,
+    "ids": [
+     "14299383245",
+     "106392826711034",
+     "113882868655424",
+     "508791905825092"
+    ],
+    "activos": 13,
+    "nombres": [
+     "New Balance",
+     "New Balance Basketball",
+     "New Balance",
+     "New Balance"
+    ],
+    "nota": ""
+   },
+   "motivo": "Offers its own athletic shoes, sportswear and performance apparel to US athletes and consumers.",
+   "marca_nombre": "Nike.com"
+  },
+  {
+   "marca": "canva.com",
+   "dominio": "adobe.com",
+   "nombre": "Adobe Express",
+   "pais": "ALL",
+   "alias": [],
+   "google": {
+    "anuncia": true,
+    "ids": [
+     "AR15000638237259595777"
+    ],
+    "activos": 30,
+    "nombres": [
+     "Adobe, Inc"
+    ],
+    "nota": ""
+   },
+   "meta": {
+    "anuncia": true,
+    "ids": [
+     "284002627318",
+     "6147239684",
+     "127640497282659",
+     "339019825618",
+     "286471728036410",
+     "305115773870"
+    ],
+    "activos": 13,
+    "nombres": [
+     "Adobe Acrobat",
+     "Adobe Photoshop",
+     "Adobe Latinoamerica",
+     "Adobe Video",
+     "Adobe Creative Cloud",
+     "Adobe"
+    ],
+    "nota": ""
+   },
+   "motivo": "Online design app for creating social graphics, videos, web pages and other visual content.",
+   "marca_nombre": "Canva"
+  },
+  {
+   "marca": "canva.com",
+   "dominio": "vista.com",
+   "nombre": "VistaCreate",
+   "pais": "ALL",
+   "alias": [],
+   "google": {
+    "anuncia": true,
+    "ids": [
+     "AR11169737209790070785"
+    ],
+    "activos": 30,
+    "nombres": [
+     "Crello Limited"
+    ],
+    "nota": ""
+   },
+   "meta": {
+    "anuncia": true,
+    "ids": [
+     "95314278455",
+     "95347013605",
+     "101225191532"
+    ],
+    "activos": 13,
+    "nombres": [
+     "VistaPrint",
+     "VistaPrint",
+     "VistaPrint"
+    ],
+    "nota": ""
+   },
+   "motivo": "AI-powered online graphic design platform for creating marketing and social media content.",
+   "marca_nombre": "Canva"
+  },
+  {
+   "marca": "canva.com",
+   "dominio": "figma.com",
+   "nombre": "Figma",
+   "pais": "ALL",
+   "alias": [],
+   "google": {
+    "anuncia": true,
+    "ids": [
+     "AR15466204033491927041"
+    ],
+    "activos": 30,
+    "nombres": [
+     "Figma INC"
+    ],
+    "nota": ""
+   },
+   "meta": {
+    "anuncia": true,
+    "ids": [
+     "1594970084102564"
+    ],
+    "activos": 13,
+    "nombres": [
+     "Figma"
+    ],
+    "nota": ""
+   },
+   "motivo": "Collaborative online design tool for creating and sharing digital designs.",
+   "marca_nombre": "Canva"
+  },
+  {
+   "marca": "canva.com",
+   "dominio": "picsart.com",
+   "nombre": "Picsart",
+   "pais": "ALL",
+   "alias": [],
+   "google": {
+    "anuncia": true,
+    "ids": [
+     "AR12734317293765394433"
+    ],
+    "activos": 30,
+    "nombres": [
+     "Picsart, Inc."
+    ],
+    "nota": ""
+   },
+   "meta": {
+    "anuncia": true,
+    "ids": [
+     "338534792839928",
+     "361463843714313"
+    ],
+    "activos": 13,
+    "nombres": [
+     "Picsart",
+     "Picsart Academy"
+    ],
+    "nota": ""
+   },
+   "motivo": "Online design platform for creating social posts, graphics and other visual content with AI-powered tools.",
+   "marca_nombre": "Canva"
+  },
+  {
+   "marca": "canva.com",
+   "dominio": "visme.co",
+   "nombre": "Visme",
+   "pais": "ALL",
+   "alias": [],
+   "google": {
+    "anuncia": true,
+    "ids": [
+     "AR06264790412074942465"
+    ],
+    "activos": 3,
+    "nombres": [
+     "Easy WebContent, Inc."
+    ],
+    "nota": ""
+   },
+   "meta": {
+    "anuncia": false,
+    "ids": [],
+    "activos": 0,
+    "nombres": [],
+    "nota": "Vismed no es Visme"
+   },
+   "motivo": "Online design tool for creating presentations, social graphics, infographics and reports.",
+   "marca_nombre": "Canva"
+  },
+  {
+   "marca": "canva.com",
+   "dominio": "postermywall.com",
+   "nombre": "PosterMyWall",
+   "pais": "ALL",
+   "alias": [],
+   "google": {
+    "anuncia": true,
+    "ids": [
+     "AR18364536544238239745"
+    ],
+    "activos": 30,
+    "nombres": [
+     "Fredric Goell"
+    ],
+    "nota": ""
+   },
+   "meta": {
+    "anuncia": false,
+    "ids": [],
+    "activos": 0,
+    "nombres": [],
+    "nota": ""
+   },
+   "motivo": "Online graphic design platform for creating marketing graphics, videos, posters and social media content.",
+   "marca_nombre": "Canva"
+  },
+  {
+   "marca": "canva.com",
+   "dominio": "befunky.com",
+   "nombre": "BeFunky",
+   "pais": "ALL",
+   "alias": [],
+   "google": {
+    "anuncia": true,
+    "ids": [
+     "AR09870963701052342273"
+    ],
+    "activos": 30,
+    "nombres": [
+     "BeFunky Inc"
+    ],
+    "nota": ""
+   },
+   "meta": {
+    "anuncia": false,
+    "ids": [],
+    "activos": 0,
+    "nombres": [],
+    "nota": ""
+   },
+   "motivo": "Online graphic design tool with templates and easy-to-use tools for creating visual content.",
+   "marca_nombre": "Canva"
+  },
+  {
+   "marca": "canva.com",
+   "dominio": "designcap.com",
+   "nombre": "DesignCap",
+   "pais": "ALL",
+   "alias": [],
+   "google": {
+    "anuncia": false,
+    "ids": [],
+    "activos": 0,
+    "nombres": [],
+    "nota": ""
+   },
+   "meta": {
+    "anuncia": false,
+    "ids": [],
+    "activos": 0,
+    "nombres": [],
+    "nota": ""
+   },
+   "motivo": "Online graphic design software with templates for creating custom visual designs.",
+   "marca_nombre": "Canva"
+  },
+  {
+   "marca": "airbnb.com",
+   "dominio": "vrbo.com",
+   "nombre": "Vrbo",
+   "pais": "ALL",
+   "alias": [],
+   "google": {
+    "anuncia": true,
+    "ids": [
+     "AR02916784446164172801"
+    ],
+    "activos": 30,
+    "nombres": [
+     "Vrbo"
+    ],
+    "nota": ""
+   },
+   "meta": {
+    "anuncia": true,
+    "ids": [
+     "34888716653"
+    ],
+    "activos": 13,
+    "nombres": [
+     "Vrbo"
+    ],
+    "nota": ""
+   },
+   "motivo": "Vrbo is a global vacation rental marketplace offering homes, cabins, condos, and other stays to travelers.",
+   "marca_nombre": "Airbnb"
+  },
+  {
+   "marca": "airbnb.com",
+   "dominio": "hometogo.com",
+   "nombre": "HomeToGo",
+   "pais": "ALL",
+   "alias": [],
+   "google": {
+    "anuncia": true,
+    "ids": [
+     "AR13175686429663035393"
+    ],
+    "activos": 30,
+    "nombres": [
+     "HomeToGo GmbH"
+    ],
+    "nota": ""
+   },
+   "meta": {
+    "anuncia": true,
+    "ids": [
+     "213636561981119",
+     "1599245700356280",
+     "636151589819127",
+     "1388031501521984"
+    ],
+    "activos": 13,
+    "nombres": [
+     "HomeToGo",
+     "HomeToGo",
+     "HomeToGo",
+     "HomeToGo"
+    ],
+    "nota": ""
+   },
+   "motivo": "HomeToGo helps travelers find and compare vacation rentals worldwide, including cabins, condos, houses, and villas.",
+   "marca_nombre": "Airbnb"
+  },
+  {
+   "marca": "airbnb.com",
+   "dominio": "expedia.com",
+   "nombre": "Expedia",
+   "pais": "ALL",
+   "alias": [],
+   "google": {
+    "anuncia": true,
+    "ids": [
+     "AR12910272019299303425",
+     "AR11988547745242677249",
+     "AR07298029491882819585",
+     "AR14006521679543533569"
+    ],
+    "activos": 30,
+    "nombres": [
+     "Expedia Inc",
+     "Expedia Inc",
+     "Expedia Inc",
+     "Expedia Inc"
+    ],
+    "nota": ""
+   },
+   "meta": {
+    "anuncia": true,
+    "ids": [
+     "64067037679",
+     "154357697969091"
+    ],
+    "activos": 13,
+    "nombres": [
+     "Expedia",
+     "Expedia"
+    ],
+    "nota": ""
+   },
+   "motivo": "Expedia offers vacation rentals, condos, cabins, and home rentals to travelers worldwide.",
+   "marca_nombre": "Airbnb"
+  },
+  {
+   "marca": "airbnb.com",
+   "dominio": "vacasa.com",
+   "nombre": "Vacasa",
+   "pais": "ALL",
+   "alias": [],
+   "google": {
+    "anuncia": true,
+    "ids": [
+     "AR07749339398306529281"
+    ],
+    "activos": 30,
+    "nombres": [
+     "Vacasa LLC"
+    ],
+    "nota": ""
+   },
+   "meta": {
+    "anuncia": false,
+    "ids": [],
+    "activos": 0,
+    "nombres": [],
+    "nota": ""
+   },
+   "motivo": "Vacasa offers vacation rentals to travelers and manages properties across many destinations.",
+   "marca_nombre": "Airbnb"
+  },
+  {
+   "marca": "airbnb.com",
+   "dominio": "houfy.com",
+   "nombre": "Houfy",
+   "pais": "ALL",
+   "alias": [],
+   "google": {
+    "anuncia": false,
+    "ids": [],
+    "activos": 0,
+    "nombres": [],
+    "nota": ""
+   },
+   "meta": {
+    "anuncia": false,
+    "ids": [],
+    "activos": 0,
+    "nombres": [],
+    "nota": ""
+   },
+   "motivo": "Houfy is a direct-booking vacation rental marketplace with homes, condos, cabins, and apartments listed by hosts.",
+   "marca_nombre": "Airbnb"
+  },
+  {
+   "marca": "airbnb.com",
+   "dominio": "tripping.com",
+   "nombre": "Tripping.com",
+   "pais": "ALL",
+   "alias": [],
+   "google": {
+    "anuncia": false,
+    "ids": [],
+    "activos": 0,
+    "nombres": [],
+    "nota": ""
+   },
+   "meta": {
+    "anuncia": false,
+    "ids": [],
+    "activos": 0,
+    "nombres": [],
+    "nota": ""
+   },
+   "motivo": "Tripping.com lets travelers search and compare millions of vacation rental properties worldwide.",
+   "marca_nombre": "Airbnb"
+  },
+  {
+   "marca": "temu.com",
+   "dominio": "ebay.com",
+   "nombre": "eBay",
+   "pais": "ALL",
+   "alias": [],
+   "google": {
+    "anuncia": true,
+    "ids": [
+     "AR14751927607545036801",
+     "AR08146342819116613633"
+    ],
+    "activos": 30,
+    "nombres": [
+     "eBay Inc.",
+     "eBay Japan合同会社"
+    ],
+    "nota": ""
+   },
+   "meta": {
+    "anuncia": true,
+    "ids": [
+     "185499393135",
+     "223413057676192",
+     "102597117269"
+    ],
+    "activos": 13,
+    "nombres": [
+     "eBay",
+     "eBay.de",
+     "eBay.co.uk"
+    ],
+    "nota": ""
+   },
+   "motivo": "Global online marketplace where consumers can buy a broad range of new and used products from businesses and independent sellers.",
+   "marca_nombre": "temu"
+  },
+  {
+   "marca": "temu.com",
+   "dominio": "aliexpress.com",
+   "nombre": "AliExpress",
+   "pais": "ALL",
+   "alias": [],
+   "google": {
+    "anuncia": true,
+    "ids": [
+     "AR01262079369745006593",
+     "AR16448691151210283009"
+    ],
+    "activos": 30,
+    "nombres": [
+     "Salesoar S.r.l.",
+     "ALIEXPRESS KOREA HOLDING (SINGAPORE) PTE. LTD."
+    ],
+    "nota": ""
+   },
+   "meta": {
+    "anuncia": true,
+    "ids": [
+     "335963307560",
+     "430909280317152",
+     "1435736516657045"
+    ],
+    "activos": 13,
+    "nombres": [
+     "AliExpress",
+     "AliExpress",
+     "AliExpress"
+    ],
+    "nota": ""
+   },
+   "motivo": "Global marketplace offering low-priced fashion, electronics, cosmetics, home goods and other products from international sellers.",
+   "marca_nombre": "temu"
+  },
+  {
+   "marca": "temu.com",
+   "dominio": "walmart.com",
+   "nombre": "Walmart",
+   "pais": "ALL",
+   "alias": [],
+   "google": {
+    "anuncia": true,
+    "ids": [
+     "AR07091023166411112449",
+     "AR15281265627944189953",
+     "AR08902249778948079617",
+     "AR00485197627885879297"
+    ],
+    "activos": 30,
+    "nombres": [
+     "Wal-Mart Stores, Inc",
+     "Walmart Chile S.A.",
+     "Walmart Inc.",
+     "WALMART INC"
+    ],
+    "nota": ""
+   },
+   "meta": {
+    "anuncia": true,
+    "ids": [
+     "159616034235",
+     "116233558420020",
+     "208174322634134"
+    ],
+    "activos": 13,
+    "nombres": [
+     "Walmart",
+     "Walmart México",
+     "Walmart Canada"
+    ],
+    "nota": ""
+   },
+   "motivo": "Large online marketplace selling affordable fashion, electronics, home goods and other everyday products to consumers in multiple markets.",
+   "marca_nombre": "temu"
+  },
+  {
+   "marca": "temu.com",
+   "dominio": "alibaba.com",
+   "nombre": "Alibaba.com",
+   "pais": "ALL",
+   "alias": [],
+   "google": {
+    "anuncia": true,
+    "ids": [
+     "AR08586558610266390529",
+     "AR00096661228293718017",
+     "AR15102579698347016193"
+    ],
+    "activos": 30,
+    "nombres": [
+     "Alibaba.com Hong Kong Limited",
+     "Alibaba.com Singapore E-Commerce Private Limited",
+     "Alibaba.com Hong Kong Limited"
+    ],
+    "nota": ""
+   },
+   "meta": {
+    "anuncia": true,
+    "ids": [
+     "22437985072",
+     "1181588521857104",
+     "1153603134756262"
+    ],
+    "activos": 13,
+    "nombres": [
+     "Alibaba.com",
+     "Alibaba Cloud",
+     "Alibaba Group"
+    ],
+    "nota": ""
+   },
+   "motivo": "Global online marketplace connecting shoppers and businesses with suppliers across many product categories.",
+   "marca_nombre": "temu"
+  },
+  {
+   "marca": "xbox.com",
+   "dominio": "sonyinteractive.com",
+   "nombre": "Sony Interactive Entertainment (PlayStation)",
+   "pais": "ALL",
+   "alias": [],
+   "google": {
+    "anuncia": false,
+    "ids": [],
+    "activos": 0,
+    "nombres": [],
+    "nota": ""
+   },
+   "meta": {
+    "anuncia": false,
+    "ids": [],
+    "activos": 0,
+    "nombres": [],
+    "nota": ""
+   },
+   "motivo": "Competes globally with Xbox through PlayStation consoles, video games, accessories, digital stores, and subscription services.",
+   "marca_nombre": "xbox.com"
+  }
+ ]
+}
