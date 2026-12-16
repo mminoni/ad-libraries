@@ -14,9 +14,13 @@
 // (para comparar modelos sobre la misma página y la misma búsqueda, sin créditos). Con FIRECRAWL_SIN_RED=1,
 // lo que no está guardado falla en vez de pedirse (una búsqueda por nombre que falla deja a ese
 // competidor sin sitio, como en readCompetitors).
-// Solo para medir: ADSGPT_MODELO=<id>, otro modelo en lugar del de AdsGPT; ADSGPT_TAXONOMIA=corta, la
-// taxonomía IAB del prompt de readContent solo con sus dos primeros niveles (el 90 % del prompt es la
-// taxonomía; el rubro, el resumen y el lugar, que eligen los competidores, no dependen de ella).
+// Solo para medir: ADSGPT_MODELO=<id>, otro modelo en lugar del de AdsGPT.
+//
+// En readCompetitors, dos cambios al cargarlo (el plugin, sin tocar el checkout): cuando la búsqueda del
+// rubro da notas y listas en vez de sitios (Havanna: «Alfajores brands Argentina»), los competidores
+// salen sin sitio y solo 4 se buscaban por nombre; ahora se buscan todos los que falten (hasta 8, 2
+// créditos cada uno). Y el nombre se busca con el rubro: «Balcarce Argentina» daba la ciudad y
+// «Balcarce Alfajores Argentina» da la marca.
 //
 // El país del playground (si no es ALL) va a Firecrawl como ubicación de la lectura, y es el mercado de
 // la búsqueda de competidores: quien busca en AR quiere los de AR. AdsGPT lee despegar.com y naranjax.com
@@ -35,15 +39,19 @@ Bun.plugin({
   name: 'read-page-para-competidores',
   setup(build) {
     build.onLoad({ filter: /services\/brands\/read-page\.ts$/ }, async ({ path }) => {
-      let contents = await Bun.file(path).text()
-      if (process.env.ADSGPT_TAXONOMIA === 'corta') {
-        contents = contents.replace(
-          'TAXONOMY = `## IAB Content Taxonomy\\n${Object.entries(IabContentCategory)',
-          "TAXONOMY = `## IAB Content Taxonomy\\n${Object.entries(IabContentCategory).filter(([tiers]) => tiers.split(' > ').length <= 2)"
-        )
-        if (!contents.includes("split(' > ')")) throw new Error('read-page.ts cambió: no se pudo acortar la taxonomía')
-      }
+      const contents = await Bun.file(path).text()
       return { contents: `${contents}\nexport { readContent, REAL_IMAGES_SCRIPT, pageMetadataSchema }\n`, loader: 'ts' }
+    })
+    build.onLoad({ filter: /services\/brands\/read-competitors\.ts$/ }, async ({ path }) => {
+      let contents = await Bun.file(path).text()
+      for (const [from, to] of [
+        ['const NAME_SEARCHES_LIMIT = 4', 'const NAME_SEARCHES_LIMIT = 8'],
+        ['search([named[i]?.name, place].filter(Boolean)', 'search([named[i]?.name, category, place].filter(Boolean)']
+      ]) {
+        if (!contents.includes(from)) throw new Error(`read-competitors.ts cambió: falta «${from}»`)
+        contents = contents.replace(from, to)
+      }
+      return { contents, loader: 'ts' }
     })
     const model = process.env.ADSGPT_MODELO
     if (model) {

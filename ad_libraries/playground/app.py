@@ -7,6 +7,7 @@ from __future__ import annotations
 
 import argparse
 import asyncio
+import hashlib
 import logging
 import os
 import threading
@@ -42,6 +43,9 @@ log = logging.getLogger("ad_libraries.playground")
 cache = default_cache()
 # Leer los competidores cuesta créditos de Firecrawl: se guardan 30 días por dominio.
 brands = DiskCache(cache.root / "marcas", 30 * 86400)
+# Las imágenes de Google que sirve google_media: un archivo por URL (no cambian), así la búsqueda
+# repetida no las vuelve a pedir a Google (2-5 s cada tanda).
+google_media_dir = cache.root / "google-medios"
 # Segundos entre llamadas a Google: 0 por defecto. Por el proxy cada llamada tarda ~0,6 s y la IP de
 # salida cambia cada 10; en directo, con 3 s la IP de la Mac quedó bloqueada el 15/12 tras ~40
 # llamadas. Ante el primer 429 se corta (max_retries=1) en vez de insistir.
@@ -358,13 +362,16 @@ async def google_media(request: Request) -> Response:
     url = request.query_params.get("u", "")
     if not url.startswith("https://tpc.googlesyndication.com/"):
         return Response(status_code=404)
+    headers = {"Cache-Control": "public, max-age=86400"}
+    name = hashlib.sha1(url.encode()).hexdigest()
+    if saved := next(google_media_dir.glob(f"{name}.*"), None):
+        return Response(saved.read_bytes(), media_type=saved.suffix[1:].replace("_", "/"), headers=headers)
     resp = await asyncio.to_thread(requests.get, url, timeout=20)
-    return Response(
-        resp.content,
-        status_code=resp.status_code,
-        media_type=resp.headers.get("content-type"),
-        headers={"Cache-Control": "public, max-age=86400"},
-    )
+    media_type = resp.headers.get("content-type", "")
+    if resp.ok and media_type.startswith("image/"):
+        google_media_dir.mkdir(exist_ok=True)
+        (google_media_dir / f"{name}.{media_type.replace('/', '_')}").write_bytes(resp.content)
+    return Response(resp.content, status_code=resp.status_code, media_type=media_type or None, headers=headers)
 
 
 async def index(request: Request) -> FileResponse:

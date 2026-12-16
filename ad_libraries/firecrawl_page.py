@@ -12,6 +12,7 @@ en paralelo dentro de la página. El plan de Firecrawl permite 2 lecturas a la v
 from __future__ import annotations
 
 import json
+import logging
 import threading
 import time
 from concurrent.futures import Future
@@ -22,6 +23,7 @@ import requests
 from .competitors import UNAVAILABLE, ReaderUnavailable, firecrawl_key
 from .models import SourceError
 
+log = logging.getLogger(__name__)
 SCRAPE = "https://api.firecrawl.dev/v2/scrape"
 # Cuánto se espera a que lleguen más pedidos antes de hacer la lectura.
 WINDOW_S = 0.4
@@ -46,8 +48,8 @@ class PageBatch:
     """Junta los pedidos y los hace con `script` desde `url`. El script recibe la lista de pedidos (en
     lugar de su %s) y devuelve, como JSON, [{status, body}] en el mismo orden."""
 
-    def __init__(self, url: str, script: str, wait_ms: int = 500, window: float = WINDOW_S):
-        self._url, self._script, self._wait_ms, self._window = url, script, wait_ms, window
+    def __init__(self, url: str, script: str, wait_ms: int = 500, window: float = WINDOW_S, max_calls: int = MAX_CALLS):
+        self._url, self._script, self._wait_ms, self._window, self._max = url, script, wait_ms, window, max_calls
         self._lock = threading.Lock()
         self._pending: list[tuple[Any, Future[dict[str, Any]]]] = []
 
@@ -64,13 +66,14 @@ class PageBatch:
         with self._lock:
             batch = self._pending[:]
             self._pending.clear()
-        # De a MAX_CALLS por lectura: más pedidos a la vez desde una misma página hacen que el sitio
+        # De a `max_calls` por lectura: más pedidos a la vez desde una misma página hacen que el sitio
         # la limite (Meta: «Rate limit exceeded»). Las lecturas corren a la vez, cada una en su navegador.
-        for i in range(MAX_CALLS, len(batch), MAX_CALLS):
-            threading.Thread(target=self._read, args=(batch[i:i + MAX_CALLS],)).start()
-        self._read(batch[:MAX_CALLS])
+        for i in range(self._max, len(batch), self._max):
+            threading.Thread(target=self._read, args=(batch[i:i + self._max],)).start()
+        self._read(batch[:self._max])
 
     def _read(self, batch: list[tuple[Any, Future[dict[str, Any]]]]) -> None:
+        log.info("firecrawl-lectura|%s|%d pedidos", self._url.split("/")[2], len(batch))
         try:
             data = scrape({
                 "url": self._url,

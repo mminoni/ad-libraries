@@ -65,8 +65,12 @@ const out = await Promise.all(%s.map(async (p) => {
 return JSON.stringify(out);
 })()"""
 # Los pedidos de los competidores llegan desparejos (cada uno termina su ronda a su tiempo): 1 s de espera
-# junta más en cada lectura.
-_BATCH = PageBatch("https://www.facebook.com/ads/library/?active_status=active&ad_type=all&country=US&media_type=all", _RUN, 1500, window=1.0)
+# junta más en cada lectura. De a 4 por página, en varias páginas a la vez: con hasta 10 por página, Meta
+# limitó 25 pedidos en la pasada 1 de la prueba de aceptación (16/12), cada uno una lectura más.
+_BATCH = PageBatch(
+    "https://www.facebook.com/ads/library/?active_status=active&ad_type=all&country=US&media_type=all", _RUN, 1500,
+    window=1.0, max_calls=4,
+)
 # Lecturas por pedido limitado antes de dejar que la librería lo trate como límite.
 FIRECRAWL_TRIES = 4
 

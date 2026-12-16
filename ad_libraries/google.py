@@ -8,6 +8,7 @@ GOOGLE_ADS_TRANSPARENCY_PROXY o el archivo ~/.config/google-ads-transparency/res
 
 from __future__ import annotations
 
+import logging
 import re
 import threading
 import unicodedata
@@ -35,6 +36,8 @@ from .query import (
     shared_domain,
     stem_of,
 )
+
+log = logging.getLogger(__name__)
 
 if TYPE_CHECKING:
     from .playground.cache import DiskCache
@@ -238,6 +241,9 @@ class GoogleSource:
                     del content[k]  # el renderer no trajo el medio: no hay imagen ni video
             if self._previews and (content.get("headline") or content.get("image_url") or content.get("video_url")):
                 self._previews.put(key, content)
+            if not (content.get("image_url") or content.get("video_url")) and fmt != "text":
+                # Para ver después qué renderer no se leyó (5 videos sin medio en la pasada 1, 16/12).
+                log.info("google-sin-medio|%s|%s|%s", r["creative_id"], fmt, link)
             return _format_of(fmt, content), content
 
         with ThreadPoolExecutor(6) as pool:  # a lo sumo 6 vistas previas a la vez
