@@ -496,7 +496,7 @@ function cleanBrand(text) {
 async function runBrand(domain, country, refresh = "") {
   const run = ++brandState.run;
   const typed = cleanBrand(domain);
-  Object.assign(brandState, { domain: typed, typed, country, info: null, rivals: [], sites: [], changing: false });
+  Object.assign(brandState, { domain: typed, typed, country, info: null, rivals: [], sites: [], changing: false, final: false });
   brandState.timing = { t0: performance.now(), meta: 0, google: 0, rivals: 0, end: 0, cached: true };
   tickTiming();
   history.replaceState(null, "", `#${new URLSearchParams({ marca: typed, c: country })}`);
@@ -506,6 +506,33 @@ async function runBrand(domain, country, refresh = "") {
   const what = typed.includes(".") ? typed : `el sitio de «${typed}»`;
   brandStatus(h("span", { class: "loading" }, `Leyendo ${what} y buscando sus competidores en la web. La primera vez tarda cerca de un minuto.`));
   let info;
+  // De a 3 competidores a la vez por fuente (el navegador abre 6 conexiones por servidor); cada uno
+  // se muestra apenas llega. Los que ya se pidieron no se piden de nuevo.
+  const chain = async (src) => {
+    const todo = brandState.rivals.filter((r) => !r.asked[src]);
+    todo.forEach((r) => { r.asked[src] = true; });
+    const worker = async () => {
+      for (let rival; (rival = todo.shift()) && run === brandState.run;) await loadRival(rival, src, refresh ? "1" : "0");
+    };
+    await Promise.all([worker(), worker(), worker()]);
+  };
+  // Mientras se buscan por nombre los competidores sin sitio, los que GPT ya nombró con el suyo
+  // (/api/marca/avance) se muestran y se piden sus anuncios.
+  let final = false;
+  const early = (async () => {
+    while (!final && run === brandState.run) {
+      await new Promise((resolve) => setTimeout(resolve, 1000));
+      if (final || run !== brandState.run) return;
+      const body = await api("/api/marca/avance", { q: typed }).catch(() => null);
+      if (final || run !== brandState.run || !body || !body.competitors.length) continue;
+      brandState.info = { name: body.brand, domain: typed, competitors: body.competitors };
+      brandState.rivals = body.competitors.map((c) => ({ ...c, meta: null, google: null, el: null, asked: {} }));
+      $("#brand-toolbar").hidden = false;
+      renderRivals();
+      await Promise.all([chain("meta"), chain("google")]);
+      return;
+    }
+  })();
   try {
     const body = await api("/api/marca", { q: typed, country, refresh: refresh === "all" ? "1" : "0" });
     info = body.data;
@@ -513,15 +540,22 @@ async function runBrand(domain, country, refresh = "") {
     brandState.timing.rivals = performance.now() - brandState.timing.t0;
     brandState.timing.cached &&= body.from_cache;
   } catch (err) {
+    final = true;
     brandState.timing.stopped = true;
     if (run === brandState.run) brandStatus(err.kind === "entrada" ? inputNotice(err) : notice(err, () => runBrand(domain, country, "all")));
     return;
+  } finally {
+    final = true;
   }
   if (run !== brandState.run) return;
   brandState.info = info;
   brandState.domain = info.domain || typed;
   history.replaceState(null, "", `#${new URLSearchParams({ marca: brandState.domain, c: country })}`);
-  brandState.rivals = info.competitors.map((c) => ({ ...c, meta: null, google: null, el: null }));
+  // La lista final; los del avance siguen con lo que ya trajeron.
+  const shown = new Map(brandState.rivals.map((r) => [r.domain, r]));
+  brandState.rivals = info.competitors.map((c) => shown.has(c.domain)
+    ? Object.assign(shown.get(c.domain), c) : { ...c, meta: null, google: null, el: null, asked: {} });
+  brandState.final = true;
   if (!brandState.rivals.length) {
     brandState.timing.stopped = true;
     brandStatus(h("span", {}, `No se encontraron competidores de ${info.name || brandState.domain}.`));
@@ -529,16 +563,17 @@ async function runBrand(domain, country, refresh = "") {
   }
   $("#brand-toolbar").hidden = false;
   renderRivals();
-  // De a 3 competidores a la vez por fuente (el navegador abre 6 conexiones por servidor); cada uno
-  // se muestra apenas llega.
-  const chain = async (src) => {
-    const todo = [...brandState.rivals];
-    const worker = async () => {
-      for (let rival; (rival = todo.shift()) && run === brandState.run;) await loadRival(rival, src, refresh ? "1" : "0");
-    };
-    await Promise.all([worker(), worker(), worker()]);
-  };
-  await Promise.all([chain("meta"), chain("google")]);
+  checkEnd();
+  await Promise.all([chain("meta"), chain("google"), early]);
+}
+
+/** La búsqueda termina cuando la lista final está y todos sus competidores respondieron en las dos fuentes. */
+function checkEnd() {
+  const t = brandState.timing;
+  if (brandState.final && !t.end && brandState.rivals.every((r) => r.meta && r.google)) {
+    t.end = performance.now() - t.t0;
+    renderRivals();
+  }
 }
 
 async function loadRival(rival, src, refresh = "0") {
@@ -556,8 +591,8 @@ async function loadRival(rival, src, refresh = "0") {
   const t = brandState.timing;
   t[src] = performance.now() - t.t0;  // hasta su último resultado, con errores y reintentos
   t.cached &&= Boolean(rival[src].from_cache);
-  if (brandState.rivals.every((r) => r.meta && r.google)) t.end = performance.now() - t.t0;
   renderRivals();
+  checkEnd();
 }
 
 /** «Usamos havanna.com.ar para «Havanna» · cambiar»: los otros candidatos, a un clic; o escribir otro dominio. */

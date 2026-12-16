@@ -71,15 +71,21 @@ google = GoogleSource(
     # La copia de un anuncio de texto no cambia: 30 días por creativo.
     previews=DiskCache(cache.root / "google-previews", 30 * 86400),
 )
-# La sesión de Meta no es segura entre hilos: 4 hilos, cada uno con la suya. Con 8 a la vez Meta
-# llegó a devolver listas vacías sin error (15/12, con otra corrida en paralelo desde la misma IP).
-# ~/.config/ad-libraries/meta-via con "firecrawl" pide Meta desde la página que abre Firecrawl, como
-# Google (directo si Firecrawl falla). Por defecto, directo: por Firecrawl, una búsqueda nueva costó 12 a
-# 22 créditos y 42 a 104 s (16/12), porque Meta limita la página que hace muchos pedidos.
+# Por dónde sale Meta (~/.config/ad-libraries/meta-via): "proxy" (por defecto si hay proxy), "directo"
+# o "firecrawl". Meta limita una IP tras una ráfaga: por el proxy cada hilo tiene su sesión y su
+# salida (Netsocks da otra IP por conexión), con la pausa de la librería entre pedidos de una misma
+# salida; si una salida falla, otra, y la última vez directo. Por Firecrawl, una búsqueda nueva costó
+# 12 a 22 créditos y 42 a 104 s (16/12), porque Meta limita la página que hace muchos pedidos.
 META_VIA_FILE = Path("~/.config/ad-libraries/meta-via").expanduser()
-META_FIRECRAWL = META_VIA_FILE.exists() and META_VIA_FILE.read_text().strip() == "firecrawl"
-# Por Firecrawl, los 8 competidores a la vez: sus pedidos van en la misma lectura.
-meta_pool = ThreadPoolExecutor(8 if META_FIRECRAWL else 4, thread_name_prefix="meta")
+META_VIA = META_VIA_FILE.read_text().strip() if META_VIA_FILE.exists() else ("proxy" if PROXY_FILE.exists() else "directo")
+META_FIRECRAWL = META_VIA == "firecrawl"
+META_PROXY = PROXY_FILE.read_text().strip() if META_VIA == "proxy" else None
+# La sesión de Meta no es segura entre hilos: cada hilo tiene la suya. Directo, 4 (con 8 desde la misma
+# IP Meta llegó a devolver listas vacías); por el proxy o Firecrawl, los 8 competidores a la vez.
+meta_pool = ThreadPoolExecutor(4 if META_VIA == "directo" else 8, thread_name_prefix="meta")
+# La página de Meta de cada competidor, por mucho tiempo: una búsqueda nueva lista sus anuncios con un
+# solo pedido, sin buscarla. Si un día lista 0, se busca de nuevo.
+meta_page_ids = DiskCache(cache.root / "meta-paginas", 90 * 86400)
 meta_local = threading.local()
 # Intentos ante un corte, un timeout o un 429, cada uno con una sesión nueva.
 TRIES = 3
@@ -89,7 +95,7 @@ MAX_PAGES = 3
 
 def meta() -> MetaSource:
     if not hasattr(meta_local, "source"):
-        meta_local.source = MetaSource(firecrawl=META_FIRECRAWL)
+        meta_local.source = MetaSource(proxy=META_PROXY, firecrawl=META_FIRECRAWL)
     return meta_local.source
 
 
@@ -98,11 +104,11 @@ def retrying(label: str, fn: Callable[[], Any], reset: Callable[[], None], on_bl
     for attempt in range(1, TRIES + 1):
         try:
             return fn()
-        except (BrandInputError, RateLimitError):
-            # Reintentar con Meta limitando alarga el bloqueo de la IP: se corta y se avisa.
+        except BrandInputError:
             raise
         except Exception as exc:
-            if attempt == TRIES or (isinstance(exc, AdsTransparencyBlocked) and not on_block):
+            # Reintentar un bloqueo desde la misma IP lo alarga: solo si el intento siguiente sale por otra.
+            if attempt == TRIES or (isinstance(exc, (AdsTransparencyBlocked, RateLimitError)) and not on_block):
                 raise
             log.warning("%s: intento %d falló (%s: %s); reintento con otra sesión", label, attempt, type(exc).__name__, exc)
             reset()
@@ -213,9 +219,29 @@ async def brand(request: Request) -> JSONResponse:
     """
     country, refresh = args(request)
     domain, sites = await asyncio.to_thread(site_for, request.query_params["q"], country, find_sites)
-    body = await cached(["marca", domain], refresh, lambda: asyncio.to_thread(read_competitors, domain), brands)
+    loop = asyncio.get_running_loop()
+
+    def early(read: dict[str, Any]) -> None:
+        # Los competidores que ya se conocen: la página los muestra (/api/marca/avance) y sus anuncios
+        # se piden ya, mientras se buscan por nombre los demás.
+        early_reads[domain] = read
+        loop.call_soon_threadsafe(prefetch, read["competitors"], country, read["brand"])
+
+    try:
+        body = await cached(["marca", domain], refresh, lambda: asyncio.to_thread(read_competitors, domain, early), brands)
+    finally:
+        early_reads.pop(domain, None)
     prefetch(body["data"]["competitors"], country, body["data"].get("name", ""))
     return JSONResponse({**body, "sites": sites})
+
+
+early_reads: dict[str, dict[str, Any]] = {}
+
+
+async def brand_early(request: Request) -> JSONResponse:
+    """Los competidores ya conocidos de una lectura en curso (`q`: un dominio), o ninguno."""
+    read = early_reads.get(normalize_domain(request.query_params["q"]), {"brand": "", "competitors": []})
+    return JSONResponse(read)
 
 
 async def rival_meta(domain: str, name: str, country: str, refresh: bool, products: list[str]) -> dict[str, Any]:
@@ -230,8 +256,15 @@ async def rival_meta(domain: str, name: str, country: str, refresh: bool, produc
     before = cache.get(key, expired=True)
     had_ads = bool(before and before[0]["ads"] and time.time() - before[1] < 7 * 86400)
 
+    direct: list[MetaSource] = []  # el último intento por el proxy sale directo
+
     def fn() -> dict[str, Any]:
-        m = meta()
+        m = direct[0] if direct else meta()
+        known = meta_page_ids.get([domain, country])
+        if known:
+            page = Advertiser(**known[0])
+            if ads := m.list_ads(page, country, active_only=True, limit=10):
+                return {"page": page.to_dict(), "ads": [a.to_dict() for a in ads], "tried": 1}
         candidates = m.pages_for(domain, name, country)
         tried = set()
         for page in [*candidates[:MAX_PAGES], None]:
@@ -246,19 +279,25 @@ async def rival_meta(domain: str, name: str, country: str, refresh: bool, produc
             if m.third_party(page, ads, domain, name):
                 continue
             if ads:
+                meta_page_ids.put([domain, country], page.to_dict())
                 return {"page": page.to_dict(), "ads": [a.to_dict() for a in ads], "tried": len(tried)}
             if page.ad_count:
                 raise SourceError(f"Meta listó 0 anuncios de {page.name}, que tenía {page.ad_count} activos en la muestra")
         if had_ads:
             raise SourceError(f"Meta devolvió 0 anuncios de {domain}, que la última vez tenía")
-        if tried:
-            m.check_alive()  # «no anuncia» solo si Meta sigue respondiendo
+        m.check_alive()  # «no anuncia» solo si Meta sigue respondiendo
         return {"page": candidates[0].to_dict() if candidates else None, "ads": [], "tried": len(tried)}
 
-    def reset() -> None:
-        meta_local.source = MetaSource(firecrawl=META_FIRECRAWL)
+    resets: list[None] = []
 
-    return await cached(key, refresh, lambda: on_meta(lambda: retrying(f"Meta {domain}", fn, reset)))
+    def reset() -> None:
+        resets.append(None)
+        if META_PROXY and len(resets) == TRIES - 1:
+            direct.append(MetaSource())
+        else:  # otra sesión; por el proxy, otra salida
+            meta_local.source = MetaSource(proxy=META_PROXY, firecrawl=META_FIRECRAWL)
+
+    return await cached(key, refresh, lambda: on_meta(lambda: retrying(f"Meta {domain}", fn, reset, on_block=bool(META_PROXY))))
 
 
 async def rival_google(domain: str, name: str, country: str, refresh: bool, products: list[str]) -> dict[str, Any]:
@@ -368,6 +407,7 @@ app = Starlette(
         Route("/api/google/advertisers", google_advertisers),
         Route("/api/google/ads", google_ads),
         Route("/api/marca", brand),
+        Route("/api/marca/avance", brand_early),
         Route("/api/marca/{src:str}", brand_rival),
         Route("/api/queue", queue_state),
         Route("/api/google/media", google_media),

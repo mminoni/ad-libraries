@@ -6,7 +6,6 @@ import json
 import re
 import unicodedata
 from collections import Counter
-from concurrent.futures import ThreadPoolExecutor
 from dataclasses import dataclass
 from datetime import datetime
 from typing import Any
@@ -83,8 +82,10 @@ class MetaSource:
         de los otros competidores; sin pausas entre páginas (no es nuestra IP)."""
         # Por Firecrawl, la muestra es una sola página de resultados (10): cada página más es otra lectura.
         self._sample = 10 if firecrawl else SAMPLE
+        self._sample_ads: dict[tuple[str, str], list[MetaAd]] = {}
         if not firecrawl:
-            self._collector = MetaAdsCollector(proxy=proxy)
+            # Por el proxy, una salida que no responde se deja rápido: quien llama prueba otra.
+            self._collector = MetaAdsCollector(proxy=proxy, timeout=15, max_retries=1) if proxy else MetaAdsCollector()
             return
         self._collector = MetaAdsCollector(rate_limit_delay=0, jitter=0)
         client = self._collector.client
@@ -160,24 +161,23 @@ class MetaSource:
         Si el nombre es la marca del dominio más otra palabra («Apple Music» en apple.com), el dueño del
         dominio («Apple») anuncia hacia él y el producto tiene página propia, el dominio es compartido:
         solo cuentan las páginas con el nombre completo.
-        Meta frenada devuelve vacío sin error: si la búsqueda del dominio no trae nada, una búsqueda de
-        control lo confirma; si también viene vacía, es una falla (SourceError), no «no anuncia».
+        Meta limita la IP tras una ráfaga: el caso común es un solo pedido. La muestra del dominio (30
+        anuncios en una página de resultados) ya trae los anuncios de la página que lleva a él, y
+        list_ads los usa sin pedir de nuevo; el typeahead se pide solo si la muestra no alcanza.
+        Meta frenada devuelve vacío sin error: «no anuncia» sale después de una búsqueda de control
+        (check_alive, en quien llama).
         """
         domain = normalize_domain(domain)
         stem = stem_of(domain)
-        # Por Firecrawl, la muestra del dominio y el typeahead del nombre a la vez (van en la misma lectura).
-        # Directo, de a uno: la sesión de Meta no es segura entre hilos (a la vez trajo muestras cruzadas).
-        with ThreadPoolExecutor(3 if self._sample != SAMPLE else 1) as pool:
-            sampled = pool.submit(lambda: list(self._collector.search(query=domain, country=country, status="ACTIVE", max_results=self._sample)))
-            pages = list(pool.map(lambda q: self.search_pages(q, country), dict.fromkeys(filter(None, [name, stem]))))
-        sample = sampled.result()
-        if not sample:
-            self.check_alive()
-        linked, store, names = Counter(), Counter(), {}
+        sample = list(self._collector.search(
+            query=domain, country=country, status="ACTIVE", max_results=self._sample, page_size=self._sample))
+        self._sample_ads = {}
+        linked, store, names, info = Counter(), Counter(), {}, {}
         for ad in sample:
             if not ad.page:
                 continue
-            names[ad.page.id] = ad.page.name
+            names[ad.page.id], info[ad.page.id] = ad.page.name, ad.page
+            self._sample_ads.setdefault((ad.page.id, country), []).append(ad)
             links = [c.link_url or "" for c in ad.creatives]
             if any(_on_domain(u, domain) for u in links):
                 linked[ad.page.id] += 1
@@ -191,7 +191,21 @@ class MetaSource:
         own = [pid for pid in linked if named_like(names[pid], domain, name)
                or (not store_domain and linked[pid] * 2 > total and linked[pid] >= MIN_OWN)]
         own.sort(key=lambda pid: (not named_like(names[pid], domain, name), -linked[pid]))
-        typeahead = {p.id: p for found in pages for p in found}
+
+        def from_sample(pid: str) -> Advertiser:
+            page = info[pid]
+            return Advertiser(self.platform, pid, page.name, picture=page.profile_picture_url or "",
+                              likes=page.likes, verified=page.verified, url=f"https://www.facebook.com/{pid}")
+
+        if own and not shared_domain(domain, name):
+            # La página de la marca está en la muestra con sus anuncios: sin typeahead (un pedido menos).
+            out = [from_sample(pid) for pid in own]
+            for page in out:
+                page.ad_count, page.note = linked[page.id], f"sus anuncios llevan a {domain}"
+            return out
+        # El dominio solo si el nombre no es ya la marca del dominio («Naldo» y naldo.com.ar traen lo mismo).
+        queries = [name] if stem in name_keys(name) else [name, stem]
+        typeahead = {p.id: p for q in dict.fromkeys(filter(None, queries)) for p in self.search_pages(q, country)}
         # Sin el país, «Argentina Virtual» queda en «virtual», un pedazo de la marca: no la nombra.
         full = {k for k in name_keys(name) if k == stem or k not in stem}
         exact = [p for p in typeahead.values() if name_keys(p.name) & (full | {stem})]
@@ -200,7 +214,7 @@ class MetaSource:
         owners = [names[pid] for pid in own if stem in name_keys(names[pid])] + [p.name for p in exact if stem in name_keys(p.name)]
         # Páginas con la marca y parte del nombre del producto («Amazon Music») que anuncian hacia el dominio.
         product_pages = [
-            typeahead.get(pid) or Advertiser(self.platform, pid, names[pid], url=f"https://www.facebook.com/{pid}")
+            typeahead.get(pid) or from_sample(pid)
             for pid, _ in linked.most_common() if part_of_name(names[pid], domain, name)
         ] + product_pages
         # Compartido solo si el producto tiene página propia: «HubSpot Campaign Assistant» no la tiene.
@@ -211,19 +225,19 @@ class MetaSource:
             return product_pages
         out: list[Advertiser] = []
         for pid in own:
-            page = typeahead.get(pid) or Advertiser(self.platform, pid, names[pid], url=f"https://www.facebook.com/{pid}")
+            page = typeahead.get(pid) or from_sample(pid)
             page.ad_count, page.note = linked[pid], f"sus anuncios llevan a {domain}"
             out.append(page)
         for pid, n in store.most_common():
             if named_like(names[pid], domain, name):
-                page = typeahead.get(pid) or Advertiser(self.platform, pid, names[pid], url=f"https://www.facebook.com/{pid}")
+                page = typeahead.get(pid) or from_sample(pid)
                 page.ad_count, page.note = n, "sus anuncios llevan a su app en la tienda"
                 out.append(page)
         # Con el nombre de la marca y la mayoría de la muestra, aunque sus anuncios lleven a WhatsApp o a
         # un socio («Buepp.ok» lleva a bancociudad.com.ar).
         for pid, n in Counter(ad.page.id for ad in sample if ad.page).most_common():
             if pid not in linked and n * 2 > len(sample) and named_like(names[pid], domain, name):
-                page = typeahead.get(pid) or Advertiser(self.platform, pid, names[pid], url=f"https://www.facebook.com/{pid}")
+                page = typeahead.get(pid) or from_sample(pid)
                 page.ad_count, page.note = n, f"{n} de {len(sample)} anuncios de la muestra, con su nombre"
                 out.append(page)
         for p in exact:
@@ -271,9 +285,13 @@ class MetaSource:
         return [_page(p) for p in self._collector.search_pages(query=query.strip(), country=country)]
 
     def list_ads(self, advertiser: Advertiser, country: str = "AR", active_only: bool = True, limit: int = 20) -> list[Ad]:
-        ads = self._collector.collect_by_page_id(
+        # Los activos de la página que trajo la muestra de pages_for, si son por lo menos la mitad de los
+        # pedidos: sin otro pedido. Si son menos, puede tener más: se listan.
+        sampled = self._sample_ads.pop((advertiser.id, country), []) if active_only else []
+        ads = sampled if len(sampled) * 2 >= limit else self._collector.collect_by_page_id(
             advertiser.id, country=country, status="ACTIVE" if active_only else "ALL", max_results=limit
         )
+        ads = list(ads)[:limit]
         if country.upper() in EU:
             ads = (self._collector.enrich_ad(ad) for ad in ads)
         return [_to_ad(ad, country) for ad in ads]

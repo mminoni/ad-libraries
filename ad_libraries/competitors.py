@@ -1,8 +1,8 @@
 """Competidores de una marca, con el mismo código que AdsGPT (PR wortise/adsgpt#1470).
 
-No se porta a Python: corre `readPage` del checkout de AdsGPT con Bun (read-competitors.ts),
-como la evaluación de ese PR. Lee el sitio de la marca con Firecrawl, busca su rubro en la web y
-GPT elige hasta 8 competidores con dominio verificado. Cuesta créditos de Firecrawl (~10 por
+No se porta a Python: corre el camino de `readPage` que llega a los competidores, del checkout de
+AdsGPT con Bun (read-competitors.ts). Lee el sitio de la marca con Firecrawl, busca su rubro en la
+web y GPT elige hasta 8 competidores con dominio verificado. Cuesta créditos de Firecrawl (~7 por
 marca) y tokens de OpenAI: el playground guarda el resultado por dominio.
 
 Configuración (variables de entorno, con los valores de la Mac de Matías por defecto):
@@ -18,6 +18,8 @@ import json
 import os
 import subprocess
 import tempfile
+import threading
+from collections.abc import Callable
 from pathlib import Path
 from typing import Any
 
@@ -45,23 +47,38 @@ def firecrawl_key() -> str:
         raise ReaderUnavailable(f"No está la clave de Firecrawl en {FIRECRAWL_KEY_FILE}") from exc
 
 
-def read_competitors(domain: str) -> dict[str, Any]:
-    """{name, domain, country, market, category, summary, competitors: [{name, domain, reason}]}."""
+def read_competitors(domain: str, early: Callable[[list[dict[str, str]]], None] = lambda _: None) -> dict[str, Any]:
+    """{name, domain, country, market, category, summary, competitors: [{name, domain, reason}]}.
+
+    `early` recibe los competidores que GPT nombró con su sitio apenas responde, antes de que se
+    busquen por nombre los que vinieron sin sitio (unos 5 s antes de la lista final)."""
     env = {**os.environ, "ADSGPT_REPO": ADSGPT_REPO, "FIRECRAWL_API_KEY": firecrawl_key()}
     with tempfile.TemporaryDirectory() as tmp:
-        out = Path(tmp) / "brand.json"
-        done = subprocess.run(
-            ["bun", "run", "--preload", PRELOAD, str(RUNNER), f"https://{domain}", str(out)],
-            cwd=Path(ADSGPT_REPO) / "apps" / "server",
-            env=env,
-            capture_output=True,
-            text=True,
-            timeout=300,
-            check=False,
-        )
-        if done.returncode == 3:
-            raise ReaderUnavailable(f"Firecrawl no está disponible al leer {domain}: {done.stderr.strip().splitlines()[-1]}")
-        if done.returncode != 0 or not out.exists():
-            tail = (done.stderr or done.stdout).strip().splitlines()[-3:]
+        out, err = Path(tmp) / "brand.json", Path(tmp) / "stderr.txt"
+        with err.open("w") as err_file:
+            proc = subprocess.Popen(
+                ["bun", "run", "--preload", PRELOAD, str(RUNNER), f"https://{domain}", str(out)],
+                cwd=Path(ADSGPT_REPO) / "apps" / "server",
+                env=env,
+                stdout=subprocess.PIPE,
+                stderr=err_file,
+                text=True,
+            )
+            timer = threading.Timer(300, proc.kill)
+            timer.start()
+            assert proc.stdout is not None
+            lines = []
+            for line in proc.stdout:
+                if line.startswith("avance "):
+                    early(json.loads(line.removeprefix("avance ")))
+                else:
+                    lines.append(line)
+            returncode = proc.wait()
+            timer.cancel()
+        stderr = err.read_text()
+        if returncode == 3:
+            raise ReaderUnavailable(f"Firecrawl no está disponible al leer {domain}: {stderr.strip().splitlines()[-1]}")
+        if returncode != 0 or not out.exists():
+            tail = (stderr or "".join(lines)).strip().splitlines()[-3:]
             raise SourceError(f"AdsGPT no pudo leer {domain}: {' '.join(tail)[:400]}")
         return json.loads(out.read_text())
